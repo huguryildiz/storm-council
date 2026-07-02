@@ -12,10 +12,11 @@
 </p>
 
 <p align="center">
-  <a href="https://claude.ai/code"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude_Code-plugin-111827?style=for-the-badge&logo=claude&logoColor=white"></a>
-  <a href="skills/storm-council/SKILL.md"><img alt="Five research lenses" src="https://img.shields.io/badge/5_lenses-council_mode-111827?style=for-the-badge&logo=googlescholar&logoColor=white"></a>
-  <a href="docs/verification-and-provenance.md"><img alt="Deterministic verifier" src="https://img.shields.io/badge/verifier-stdlib-111827?style=for-the-badge&logo=python&logoColor=white"></a>
-  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache_2.0-111827?style=for-the-badge&logo=apache&logoColor=white"></a>
+  <a href="https://claude.ai/code"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude_Code-plugin-111827?style=for-the-badge&logo=claude&logoColor=D97757&labelColor=111827"></a>
+  <a href="docs/using-with-codex.md"><img alt="Codex compatible" src="https://img.shields.io/badge/Codex-compatible-111827?style=for-the-badge&logo=openai&logoColor=10A37F&labelColor=111827"></a>
+  <a href="skills/storm-council/SKILL.md"><img alt="Five research lenses" src="https://img.shields.io/badge/5_lenses-council_mode-111827?style=for-the-badge&logo=googlescholar&logoColor=4285F4&labelColor=111827"></a>
+  <a href="docs/verification-and-provenance.md"><img alt="Deterministic verifier" src="https://img.shields.io/badge/verifier-stdlib-111827?style=for-the-badge&logo=python&logoColor=FFD43B&labelColor=111827"></a>
+  <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache_2.0-111827?style=for-the-badge&logo=apache&logoColor=D22128&labelColor=111827"></a>
 </p>
 
 <p align="center">
@@ -36,6 +37,12 @@ ledger, a deterministic quality gate, and a self-contained HTML report.
 It is for decisions where a clean answer would be suspicious: contested evidence,
 tradeoffs, architecture choices, policy questions, risk reviews, and research
 direction calls.
+
+## 🌀 How it Works
+
+<p align="center">
+  <img src="assets/workflow.svg" alt="Storm Council six-stage workflow: Decision Frame, Perspective Scan across five lenses, Evidence Plan, Claims and Sources, Contradiction Ledger with a bounded Council Mode cross-examination loop, Synthesis, Adversarial Review, and Render Report, producing storm_council_report.html, the quality gate, and an optional provenance seal." width="100%">
+</p>
 
 ---
 
@@ -84,6 +91,11 @@ Use Storm Council in council mode to evaluate whether a deep-RL controller shoul
 
 MCP retrieval is optional and environment-dependent. Record only tools that
 actually returned evidence.
+
+**Optional API key.** The core workflow needs no API key. For richer academic
+retrieval, copy `.env.example` to `.env` and set `SEMANTIC_SCHOLAR_API_KEY` (or
+the `S2_API_KEY` alias) and/or `OPENALEX_API_KEY` — these only raise retrieval
+rate limits, never gate the workflow. Never commit secrets.
 
 ## 🧪 Example Runs
 
@@ -150,7 +162,7 @@ See [`docs/architecture.md`](docs/architecture.md).
 | 💸 Economist | Costs, incentives, tradeoffs |
 | 🕰️ Historian | Precedent, adoption patterns, institutional memory |
 
-There is no implemented Four Horsemen runtime. See
+These are configurable research lenses, not fixed personas. See
 [`docs/architecture.md`](docs/architecture.md#role-model).
 
 ## 📚 Documentation
@@ -170,9 +182,11 @@ python3 -m pytest tests/
 python3 scripts/benchmark.py
 ```
 
-This repository prefers native arm64 Python on Apple Silicon. On this audit
-machine, `/opt/homebrew/bin/python3.12` is arm64; the default `python3` is
-Anaconda `x86_64` but has pytest installed.
+On Apple Silicon, use a native arm64 Python — verify with
+`python3 -c "import platform; print(platform.machine())"` (must print `arm64`).
+Prefer `/opt/homebrew/bin/python3.12`; avoid the Anaconda `x86_64` `python3`,
+which runs under Rosetta and is silently slow. `pytest` is only required for the
+`python3 -m pytest tests/` path.
 
 ## 🧬 Lineage and License
 
