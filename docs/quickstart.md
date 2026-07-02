@@ -35,6 +35,13 @@ Use Storm Council in council mode to evaluate whether a deep-RL controller shoul
 The skill writes artifacts to the output folder chosen by the run. The committed
 examples use `examples/network_flow_rl/` and `examples/ai_jobs_policy/`.
 
+## Using with Codex
+
+Codex has no plugin install, but the workflow is portable: point Codex at
+`skills/storm-council/SKILL.md` and run the six stages manually — the local
+scripts are agent-agnostic stdlib Python. See
+[`docs/using-with-codex.md`](using-with-codex.md).
+
 ## Verify and Render
 
 ```bash
@@ -73,5 +80,6 @@ rewrite committed example artifacts.
   is configured, then fall back to `WebSearch` / `WebFetch` when no key is
   available; do not commit secrets.
 
-On this audit machine, `/opt/homebrew/bin/python3.12` is native arm64. The
-default `python3` is Anaconda `x86_64` but has pytest installed.
+On Apple Silicon, use a native arm64 Python — verify with
+`python3 -c "import platform; print(platform.machine())"` (must print `arm64`).
+Prefer `/opt/homebrew/bin/python3.12`; avoid the Anaconda `x86_64` `python3`.

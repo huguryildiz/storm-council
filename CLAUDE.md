@@ -11,11 +11,15 @@ The core local scripts require no API key. Optional retrieval tools may use MCP 
 ```text
 skills/storm-council/SKILL.md          # the skill definition (source of truth for the workflow)
 skills/storm-council/prompts/          # stage1–stage6 prompt templates
+skills/storm-council/templates/        # JSON/MD record templates for stage artifacts
 agents/                                # five lens subagents: academic, economist, historian, practitioner, skeptic
 scripts/verify.py                      # deterministic quality-gate scorer, seal, recheck (pure stdlib)
 scripts/metadata_adapters.py           # opt-in publication-identity adapters (stdlib, cache-backed network)
-scripts/render_report.py               # HTML report renderer (pure stdlib, no network)
+scripts/render_report.py               # thin re-export shim; CLI + build() delegate to scripts/report/
+scripts/report/                        # HTML renderer package (components/, layers/, styles.css — pure stdlib)
+scripts/benchmark.py                   # verifier benchmark harness over tests/fixtures/benchmark/
 examples/                              # full example runs (network_flow_rl, ai_jobs_policy)
+tests/                                 # offline regression suite (unittest baseline; pytest optional)
 docs/                                  # methodology, safety-and-limitations, claim-traceability
 .claude-plugin/plugin.json             # plugin manifest
 ```

@@ -2,14 +2,19 @@
 
 ## Python
 
-The scripts use the Python standard library. `python3 scripts/verify.py`,
+The scripts use only the Python standard library — `python3 scripts/verify.py`,
 `python3 scripts/render_report.py`, `python3 scripts/metadata_adapters.py`, and
-`python3 scripts/benchmark.py` ran during the documentation audit.
+`python3 scripts/benchmark.py` all run without third-party packages.
 
-On Apple Silicon, prefer native arm64 Python. On the audit machine:
+On Apple Silicon, prefer a native arm64 Python. Verify with:
 
-- `/opt/homebrew/bin/python3.12` reported `arm64`;
-- default `python3` reported Anaconda `x86_64` but had pytest installed.
+```text
+python3 -c "import platform; print(platform.machine())"   # must print arm64
+```
+
+`/opt/homebrew/bin/python3.12` is native arm64; the Anaconda `x86_64` `python3`
+runs under Rosetta and is silently slow. `pytest` is only needed for the
+`python3 -m pytest tests/` path and may not be present in every interpreter.
 
 ## Tests
 
@@ -30,13 +35,10 @@ python3 -m pytest tests/
 - `paper-search` via `uvx paper-search-mcp`;
 - `fetch` via `uvx mcp-server-fetch`.
 
-During this audit, `semantic-scholar-fastmcp` and `mcp-server-fetch` launched,
-but `uvx paper-search-mcp --help` failed with:
+These servers are optional and environment-dependent. `semantic-scholar-fastmcp`
+and `mcp-server-fetch` launch cleanly through `uvx`; `paper-search-mcp` has been
+observed to fail with `Package 'paper-search-mcp' does not provide any
+executables`, so validate it in your own environment before relying on it.
 
-```text
-Package `paper-search-mcp` does not provide any executables.
-```
-
-Documentation should therefore treat MCP retrieval as optional and environment
-dependent. Runs must record actual retrieval tools used rather than assume every
-configured MCP was available.
+Treat MCP retrieval as optional throughout. Runs must record the retrieval tools
+actually used rather than assume every configured MCP was available.

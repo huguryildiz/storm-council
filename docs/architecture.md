@@ -56,10 +56,6 @@ The current implementation records and renders deliberation logs. It does not
 automatically mutate the original claims after a challenge; the synthesis and
 quality gate must carry unresolved conflicts forward.
 
-This repository does not currently implement a Four Horsemen runtime. If older
-materials mention a Four Horsemen model, treat them as legacy or external
-planning material, not the current default architecture.
-
 ## Module Notes
 
 - `scripts/verify.py` is pure standard library. It checks machine-readable
