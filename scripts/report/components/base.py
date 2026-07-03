@@ -52,6 +52,12 @@ def refs(ids) -> str:
     return "".join(out)
 
 
+def _humanize(label) -> str:
+    """Render a schema field name as a readable label: snake_case -> spaced words.
+    Only the label is touched; the value it describes is always kept verbatim."""
+    return e(str(label).replace("_", " "))
+
+
 def _detail_value(value) -> str:
     if value is None or value == "" or value == [] or value == {}:
         return ""
@@ -69,12 +75,16 @@ def _detail_value(value) -> str:
             return refs(vals).strip()
         return "; ".join(_detail_value(v) for v in vals)
     if isinstance(value, dict):
-        parts = []
+        # A nested object renders as its own stacked definition list (one field per
+        # row with a humanized key) rather than a semicolon-mashed one-liner.
+        rows = []
         for k, v in value.items():
             rendered = _detail_value(v)
             if rendered:
-                parts.append(f"{e(k)}: {rendered}")
-        return "; ".join(parts)
+                rows.append(f"<dt>{_humanize(k)}</dt><dd>{rendered}</dd>")
+        if not rows:
+            return ""
+        return f'<dl class="detail-sub">{"".join(rows)}</dl>'
     return text_refs(value)
 
 
@@ -83,7 +93,7 @@ def _field_details(rows, summary: str = "Details") -> str:
     for label, value in rows:
         val = _detail_value(value)
         if val:
-            rendered.append(f"<dt>{e(label)}</dt><dd>{val}</dd>")
+            rendered.append(f"<dt>{_humanize(label)}</dt><dd>{val}</dd>")
     if not rendered:
         return ""
     return (
