@@ -11,6 +11,9 @@ matching-color `.tag` tone rather than duplicating that class."""
 from __future__ import annotations
 
 from report.components.base import e
+from report.components.labels import (
+    CRITICALITY_LABELS, DECISION_IMPACT_LABELS, EVIDENCE_STATUS_LABELS, EVIDENCE_VERDICT_LABELS,
+)
 
 # (group_title, [(tone, label, gloss), ...])
 LEGEND_GROUPS = [
@@ -25,6 +28,8 @@ LEGEND_GROUPS = [
         ("open", "unsupported", "No source backs it yet."),
         ("open", "contested", "Sources disagree."),
         ("open", "refuted", "Evidence contradicts the claim."),
+        ("hyp", EVIDENCE_STATUS_LABELS["source_needed_hypothesis"],
+         "A flagged, useful idea awaiting a source — not the same as unsupported."),
     ]),
     ("Evidence strength", [
         ("done", "strong", "Multiple solid sources agree."),
@@ -62,10 +67,10 @@ LEGEND_GROUPS = [
         ("kind", "metadata-only", "Only metadata was read."),
     ]),
     ("Entailment verdict", [
-        ("done", "entails", "The passage supports the claim."),
-        ("open", "does_not_entail", "The passage does not support it."),
-        ("part", "partial", "Supports it only in part."),
-        ("part", "uncertain", "Support could not be judged."),
+        ("done", EVIDENCE_VERDICT_LABELS["entails"], "The passage supports the claim."),
+        ("open", EVIDENCE_VERDICT_LABELS["does_not_entail"], "The passage does not support it."),
+        ("part", EVIDENCE_VERDICT_LABELS["partial"], "Supports it only in part."),
+        ("part", EVIDENCE_VERDICT_LABELS["uncertain"], "Support could not be judged."),
         ("part", "scope: narrowed", "Claim is narrower than the source."),
         ("open", "scope: overclaimed", "Claim goes beyond the source."),
     ]),
@@ -84,14 +89,14 @@ LEGEND_GROUPS = [
         ("kind", "not re-checked", "This source was not re-checked."),
     ]),
     ("Decision criticality", [
-        ("open", "pivotal", "Load-bearing; the decision hinges on it."),
-        ("part", "contributing", "Adds weight but is not decisive."),
-        ("kind", "peripheral", "Minor bearing on the decision."),
+        ("open", CRITICALITY_LABELS["pivotal"], "Load-bearing; the decision hinges on it."),
+        ("part", CRITICALITY_LABELS["contributing"], "Adds weight but is not decisive."),
+        ("kind", CRITICALITY_LABELS["peripheral"], "Minor bearing on the decision."),
     ]),
     ("Resolution-plan impact", [
-        ("open", "would_flip", "Settling it could change the decision."),
-        ("part", "might_flip", "Settling it might change the decision."),
-        ("kind", "unlikely_to_change", "Unlikely to change the decision."),
+        ("open", DECISION_IMPACT_LABELS["would_flip"], "Settling it could change the decision."),
+        ("part", DECISION_IMPACT_LABELS["might_flip"], "Settling it might change the decision."),
+        ("kind", DECISION_IMPACT_LABELS["unlikely_to_change"], "Unlikely to change the decision."),
     ]),
     ("Status level", [
         ("done", "pass / verified / source_checked", "Live verification occurred."),

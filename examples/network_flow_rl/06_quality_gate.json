@@ -1,5 +1,6 @@
 {
   "status": "REVISE",
+  "epistemic_validity": "not_established",
   "blocking_issues": [],
   "major_issues": [
     "C-004 relies on superseded source S-002 (needs a visible warning)",
@@ -36,7 +37,20 @@
       "metadata_only": 0,
       "undeclared": 0
     },
-    "full_text_source_pct": 89
+    "full_text_source_pct": 89,
+    "verdict_capped_by_coverage": false
+  },
+  "lens_source_overlap": {
+    "academic_economist": 0.29,
+    "academic_historian": 0.2,
+    "academic_practitioner": 0.5,
+    "academic_skeptic": 0.14,
+    "economist_historian": 0.57,
+    "economist_practitioner": 0.57,
+    "economist_skeptic": 0.62,
+    "historian_practitioner": 0.6,
+    "historian_skeptic": 0.67,
+    "practitioner_skeptic": 0.43
   },
   "review_summary": "REVISE — 0 blocking, 6 major, 5 minor (computed by verify.py over 28 claims, 9 sources, 20 evidence records, 0 support packets, 48 evidence verdicts, 8 contradictions)."
 }

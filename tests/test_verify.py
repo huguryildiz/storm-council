@@ -107,7 +107,7 @@ class BackwardCompatTest(unittest.TestCase):
             )
             gate = verify_mod.verify(base)
             self.assertEqual(gate["blocking_issues"], [])
-            self.assertIn(gate["status"], {"PASS", "PASS_WITH_CAVEATS"})
+            self.assertIn(gate["status"], {"STRUCTURAL_PASS", "STRUCTURAL_PASS_WITH_CAVEATS"})
 
 
 class NegativeControlTest(unittest.TestCase):
@@ -808,9 +808,10 @@ class SourceClassIntegrityTest(unittest.TestCase):
 
     def test_committed_examples_keep_run_log_major(self):
         # The backfilled example bundles raise the run-log-only major. ai_jobs_policy
-        # stays PASS_WITH_CAVEATS; network_flow_rl is REVISE after a --recheck flagged
-        # S-002 superseded. Either way the run-log-provenance major must persist.
-        expected = {"network_flow_rl": "REVISE", "ai_jobs_policy": "PASS_WITH_CAVEATS"}
+        # stays STRUCTURAL_PASS_WITH_CAVEATS; network_flow_rl is REVISE after a
+        # --recheck flagged S-002 superseded. Either way the run-log-provenance
+        # major must persist.
+        expected = {"network_flow_rl": "REVISE", "ai_jobs_policy": "STRUCTURAL_PASS_WITH_CAVEATS"}
         for name, status in expected.items():
             gate = verify_mod.verify(ROOT / "examples" / name)
             self.assertEqual(gate["status"], status, name)

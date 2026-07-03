@@ -1,5 +1,6 @@
 {
-  "status": "PASS_WITH_CAVEATS",
+  "status": "STRUCTURAL_PASS_WITH_CAVEATS",
+  "epistemic_validity": "not_established",
   "blocking_issues": [],
   "major_issues": [
     "Supported claims rest only on run-log provenance (no external source): C-026"
@@ -31,7 +32,20 @@
       "metadata_only": 0,
       "undeclared": 0
     },
-    "full_text_source_pct": 67
+    "full_text_source_pct": 67,
+    "verdict_capped_by_coverage": false
   },
-  "review_summary": "PASS_WITH_CAVEATS — 0 blocking, 1 major, 5 minor (computed by verify.py over 26 claims, 12 sources, 26 evidence records, 0 support packets, 43 evidence verdicts, 8 contradictions)."
+  "lens_source_overlap": {
+    "academic_economist": 0.25,
+    "academic_historian": 0.14,
+    "academic_practitioner": 0.29,
+    "academic_skeptic": 0.36,
+    "economist_historian": 0.0,
+    "economist_practitioner": 0.29,
+    "economist_skeptic": 0.5,
+    "historian_practitioner": 0.0,
+    "historian_skeptic": 0.18,
+    "practitioner_skeptic": 0.4
+  },
+  "review_summary": "STRUCTURAL_PASS_WITH_CAVEATS — 0 blocking, 1 major, 5 minor (computed by verify.py over 26 claims, 12 sources, 26 evidence records, 0 support packets, 43 evidence verdicts, 8 contradictions)."
 }

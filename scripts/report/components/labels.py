@@ -1,0 +1,110 @@
+"""User-facing English display labels. Single source of truth for translating a
+raw schema value (the string stored in the JSON/JSONL artifacts) into readable
+report text — modeled on ``icons.py``'s ``LENS_ICONS`` pattern.
+
+Schema values themselves never change: ``verify.py``, the templates, and the
+cross-file ID checks all depend on the raw strings below staying exactly as
+written in the artifacts. Only the render layer looks values up here. Never add
+a second, divergent label dict elsewhere in ``scripts/report`` — extend the
+matching dict below instead.
+"""
+
+from __future__ import annotations
+
+
+CLAIM_TYPE_LABELS = {
+    "fact": "Fact",
+    "inference": "Inference",
+    "forecast": "Forecast",
+    "assumption": "Assumption",
+    "recommendation": "Recommendation",
+}
+
+EVIDENCE_STATUS_LABELS = {
+    "supported": "Supported",
+    "partially_supported": "Partially Supported",
+    "unsupported": "Unsupported",
+    "contested": "Contested",
+    "source_needed_hypothesis": "Hypothesis (Source Needed)",
+}
+
+FULL_TEXT_STATUS_LABELS = {
+    "full_text": "Full Text Reviewed",
+    "abstract_only": "Abstract/Snippet Only",
+    "metadata_only": "Metadata Only (Not Read)",
+}
+
+CRITICALITY_LABELS = {
+    "pivotal": "Pivotal - Could Flip the Recommendation",
+    "contributing": "Contributing",
+    "peripheral": "Peripheral",
+}
+
+EVIDENCE_VERDICT_LABELS = {
+    "entails": "Supports the Claim",
+    "partial": "Partially Supports",
+    "does_not_entail": "Does Not Support",
+    "uncertain": "Uncertain",
+}
+
+RESOLUTION_STATUS_LABELS = {
+    "resolved": "Resolved",
+    "partially_resolved": "Partially Resolved",
+    "unresolved": "Unresolved",
+    "open": "Open",
+    "leaning": "Leaning (Not Yet Resolved)",
+    "unresolvable_now": "Cannot Be Resolved Now",
+}
+
+APPROX_EFFORT_LABELS = {
+    "low": "Low Effort",
+    "medium": "Medium Effort",
+    "high": "High Effort",
+}
+
+DECISION_IMPACT_LABELS = {
+    "would_flip": "Would Flip the Decision",
+    "might_flip": "Might Flip the Decision",
+    "unlikely_to_change": "Unlikely to Change the Decision",
+}
+
+CHANGE_CLASS_LABELS = {
+    "not_rechecked": "Not Re-checked",
+    "unchanged": "No Change",
+    "retracted": "Retracted",
+    "superseded": "Superseded",
+    "corrected": "Corrected",
+    "unavailable": "Unavailable",
+}
+
+LENS_TONE_LABELS = {
+    "support": "Supportive",
+    "challenge": "Challenging",
+    "caution": "Cautionary",
+    "mixed": "Mixed",
+}
+
+QUALITY_GATE_VERDICT_LABELS = {
+    "STRUCTURAL_PASS": "Structural Check: Passed",
+    "STRUCTURAL_PASS_WITH_CAVEATS": "Structural Check: Passed With Caveats",
+    "REVISE": "Needs Revision",
+    "BLOCKED_PENDING_EVIDENCE": "Blocked - More Evidence Needed",
+}
+
+STATUS_LEVEL_LABELS = {
+    "PASS": "Live-Verified",
+    "ILLUSTRATIVE": "Illustrative (Not Verified)",
+    "UNVERIFIED": "Unverified",
+}
+
+
+def _label_for(mapping: dict, value) -> str:
+    """Look up ``value`` in one of the label dicts above. An unknown or future
+    schema value never crashes the renderer — it falls back to a title-cased
+    rendering of the raw string (``"some_value"`` -> ``"Some Value"``)."""
+    if value is None:
+        return ""
+    key = str(value)
+    if key in mapping:
+        return mapping[key]
+    return key.replace("_", " ").strip().title()

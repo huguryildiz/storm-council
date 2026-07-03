@@ -1,4 +1,4 @@
 {
-  "expected_verdict": "PASS",
+  "expected_verdict": "STRUCTURAL_PASS",
   "failure_mode": "metadata_only_real_doi"
 }

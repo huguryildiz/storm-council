@@ -4,6 +4,7 @@ from __future__ import annotations
 
 
 from report.components.base import e, refs, text_refs
+from report.components.labels import EVIDENCE_STATUS_LABELS, EVIDENCE_VERDICT_LABELS, _label_for
 
 
 _STRENGTH = {"strong": ("s-strong", "evidence: strong"), "moderate": ("s-mod", "evidence: moderate"),
@@ -21,6 +22,10 @@ _EVIDENCE_TAG = {
     "unsupported": ("open", "unsupported"),
     "contested": ("open", "contested"),
     "refuted": ("open", "refuted"),
+    # New (1.2): a flagged-but-unverified hypothesis, distinct from "unsupported"
+    # (a claim that was checked and found wanting) — a bespoke "hyp" tone keeps it
+    # from being conflated with the open/red unsupported chip.
+    "source_needed_hypothesis": ("hyp", EVIDENCE_STATUS_LABELS["source_needed_hypothesis"]),
 }
 
 
@@ -146,7 +151,7 @@ def _verdict_badge_html(v: dict) -> str:
         % (
             refs([claim]) if claim else "",
             cls,
-            e(verdict or "—"),
+            e(_label_for(EVIDENCE_VERDICT_LABELS, verdict) if verdict else "—"),
             e(scope or "—"),
             review,
             (

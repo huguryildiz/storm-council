@@ -12,7 +12,7 @@
   "confidence": 0.0,
   "confidence_basis": "one full-text safe-RL survey; scope-narrowed after M-001",
   "confidence_band": "low|moderate|high",
-  "evidence_status": "supported|partially_supported|unsupported|contested",
+  "evidence_status": "supported|partially_supported|unsupported|contested|source_needed_hypothesis",
   "source_ids": ["S-001"],
   "evidence_ids": ["E-001"],
   "content_verification": {

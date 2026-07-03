@@ -67,7 +67,7 @@ class BenchmarkFixtureTest(unittest.TestCase):
         for fixture in fixtures:
             if fixture.path.name == "missing-locator":
                 label = dict(fixture.label)
-                label["expected_verdict"] = "PASS"
+                label["expected_verdict"] = "STRUCTURAL_PASS"
                 mutated.append(benchmark_mod.Fixture(fixture.path, label))
             else:
                 mutated.append(fixture)

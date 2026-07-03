@@ -120,9 +120,12 @@ optional tripwires get `T-001`. Claims reference sources and each other **only b
 
 Label every claim with a `claim_type`: `fact`, `inference`, `forecast`,
 `assumption`, or `recommendation`, and an `evidence_status`: `supported`,
-`partially_supported`, `unsupported`, or `contested`. Never silently turn weak
-evidence into a conclusion. Record negative evidence and *absence* of evidence
-explicitly.
+`partially_supported`, `unsupported`, `contested`, or `source_needed_hypothesis`.
+`source_needed_hypothesis` marks a deliberately flagged, potentially useful idea
+that has not yet been checked against a source — distinct from `unsupported` (a
+claim that was checked and found wanting); like `unsupported`, it does not require
+a `source_ids` entry. Never silently turn weak evidence into a conclusion. Record
+negative evidence and *absence* of evidence explicitly.
 
 ## 5. Produce all six artifacts
 
@@ -437,7 +440,15 @@ evidence locators, and scope expansion (`some → all`, `simulation → deployme
 `associated with → causes`, `metric A → superior overall`).
 Emit one verdict in `06_quality_gate.json`:
 
-`PASS` · `PASS_WITH_CAVEATS` · `REVISE` · `BLOCKED_PENDING_EVIDENCE`
+`STRUCTURAL_PASS` · `STRUCTURAL_PASS_WITH_CAVEATS` · `REVISE` · `BLOCKED_PENDING_EVIDENCE`
+
+The `STRUCTURAL_` prefix says what actually passed: referential/formal integrity,
+not truth. `06_quality_gate.json` always also carries a constant
+`epistemic_validity: "not_established"` field — a standing caveat, not a
+computed judgement — so the verdict name alone can never be read as an epistemic
+guarantee; see `docs/` and `CLAUDE.md` for the full honesty rationale. This is
+separate from `status.level` (`PASS`/`ILLUSTRATIVE`/`UNVERIFIED`, §7), which is
+never renamed by this.
 
 ## 10. Caveat high-stakes output
 

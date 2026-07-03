@@ -7,6 +7,7 @@ import math
 
 from report.components.base import _md_block, _rich_text, e, text_refs
 from report.components.icons import _LENS_DOT, _lens_icon_ca, _lens_icon_svg
+from report.components.labels import LENS_TONE_LABELS, _label_for
 
 
 def _clamped_score(value) -> float:
@@ -45,10 +46,11 @@ def _lens_snapshot_html(snapshot) -> str:
         name = str(lens.get("name", "")).replace("_", " ").title()
         tone = str(lens.get("tone", "")).lower()
         tone_class = tone if tone in tone_classes else ""
+        tone_title = f' title="{e(_label_for(LENS_TONE_LABELS, tone))}"' if tone_class else ""
         stance = lens.get("stance") or lens.get("note") or ""
         rows += (
             '<div class="lens-row">'
-            f'<span class="lens-name"><span class="lens-tone {e(tone_class)}"></span>{e(name)}</span>'
+            f'<span class="lens-name"><span class="lens-tone {e(tone_class)}"{tone_title}></span>{e(name)}</span>'
             f'<span class="lens-stance">{e(stance)}</span>'
             '</div>'
         )

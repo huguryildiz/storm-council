@@ -81,7 +81,7 @@ class ContentVerificationFixtureTest(unittest.TestCase):
                 all_issues = "\n".join(
                     gate["blocking_issues"] + gate["major_issues"] + gate["minor_issues"]
                 )
-                self.assertNotEqual(gate["status"], "PASS")
+                self.assertNotEqual(gate["status"], "STRUCTURAL_PASS")
                 self.assertIn(expected_text, all_issues)
 
     def test_missing_verdict_on_located_direct_support_cannot_pass(self):
@@ -125,7 +125,7 @@ class ContentVerificationFixtureTest(unittest.TestCase):
                 verdicts=None,
             )
             gate = verify_mod.verify(base)
-            self.assertNotEqual(gate["status"], "PASS")
+            self.assertNotEqual(gate["status"], "STRUCTURAL_PASS")
             self.assertTrue(any("no entailment verdict" in m for m in gate["major_issues"]))
 
     def test_uncertain_verdict_is_nonfatal_downgrade(self):
@@ -178,7 +178,7 @@ class ContentVerificationFixtureTest(unittest.TestCase):
             )
             gate = verify_mod.verify(base)
             self.assertEqual(gate["blocking_issues"], [])
-            self.assertNotEqual(gate["status"], "PASS")
+            self.assertNotEqual(gate["status"], "STRUCTURAL_PASS")
             self.assertTrue(any("uncertain" in m for m in gate["major_issues"]))
 
 

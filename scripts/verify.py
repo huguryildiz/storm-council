@@ -939,10 +939,12 @@ def _retrieval_coverage(d: Path) -> tuple[bool, str | None]:
 
 
 def _full_text_coverage(sources: list, support_packets: list) -> dict:
-    """B2.5 — advisory-only full-text coverage: how much of the evidence base
-    was actually held as full text vs abstract/metadata. Reported as a machine
-    field so runs can be compared before/after the acquisition ladder; never
-    affects scores or the verdict."""
+    """B2.5 — full-text coverage: how much of the evidence base was actually held
+    as full text vs abstract/metadata. Reported as a machine field so runs can be
+    compared before/after the acquisition ladder. The per-tier counts here are
+    still advisory-only (they never change a score); the caller (verify(), 1.3)
+    adds ``verdict_capped_by_coverage`` to this same block, which is the one way
+    this measurement is allowed to move the final verdict."""
     src_counts = {"full_text": 0, "abstract_only": 0, "metadata_only": 0, "undeclared": 0}
     for s in sources:
         tier = _full_text_status(s)
@@ -957,6 +959,78 @@ def _full_text_coverage(sources: list, support_packets: list) -> dict:
         "support_packets": pkt_counts,
         "full_text_source_pct": _pct(src_counts["full_text"], declared),
     }
+
+
+# Threshold for 1.3's verdict soft-cap: below this share of full-text sources
+# backing load-bearing claims, STRUCTURAL_PASS can never be reached outright.
+_LOAD_BEARING_FULL_TEXT_MIN = 0.5
+
+
+def _load_bearing_claim_ids(claims: list, report: dict) -> set:
+    """Claims this run treats as load-bearing for 1.3's coverage cap: the
+    strongest_findings claim set (report_data.json) when present, else every
+    claim marked direct_support or otherwise strong evidence (_claim_is_strong).
+    Empty when neither concept applies — the cap is then skipped, not tripped."""
+    ids = _strongest_finding_claim_ids(report)
+    if ids:
+        return ids
+    out: set = set()
+    for c in claims:
+        cid = c.get("claim_id")
+        if cid and (_claim_direct_support(c) or _claim_is_strong(c)):
+            out.add(cid)
+    return out
+
+
+def _load_bearing_full_text_ratio(claims: list, sources_by_id: dict, load_bearing_ids: set) -> tuple[int, int]:
+    """(full_text_count, declared_count) among the sources cited by load-bearing
+    claims — the same full_text_status tiers _full_text_coverage counts, just
+    restricted to this claim subset. Used only to decide the verdict cap (1.3)."""
+    sids: set = set()
+    for c in claims:
+        if c.get("claim_id") in load_bearing_ids:
+            sids.update(c.get("source_ids") or [])
+    full_text = declared = 0
+    for sid in sids:
+        s = sources_by_id.get(sid)
+        if not s:
+            continue
+        tier = _full_text_status(s)
+        if tier not in _SOURCE_ACCESS_VALUES:
+            continue
+        declared += 1
+        if tier == "full_text":
+            full_text += 1
+    return full_text, declared
+
+
+def _claim_lens(c: dict) -> str | None:
+    p = c.get("perspective")
+    return p if isinstance(p, str) and p.strip() else None
+
+
+def _lens_source_overlap(claims: list) -> dict:
+    """1.4 — advisory-only diagnostic: for every pair of lenses, the Jaccard
+    overlap (|shared sources| / |union|) between the S-### sets their claims
+    cite. Never affects any score or the verdict; it only surfaces how
+    independently the lenses actually searched. source_registry.csv carries no
+    per-lens attribution column, so the association is derived from which
+    lens's claims cite which sources (03_claims.jsonl)."""
+    sources_by_lens: dict = {}
+    for c in claims:
+        lens = _claim_lens(c)
+        if not lens:
+            continue
+        sources_by_lens.setdefault(lens, set()).update(c.get("source_ids") or [])
+    lenses = sorted(l for l, sids in sources_by_lens.items() if sids)
+    overlap: dict = {}
+    for i in range(len(lenses)):
+        for j in range(i + 1, len(lenses)):
+            a, b = sources_by_lens[lenses[i]], sources_by_lens[lenses[j]]
+            union = a | b
+            ratio = round(len(a & b) / len(union), 2) if union else 0.0
+            overlap[f"{lenses[i]}_{lenses[j]}"] = ratio
+    return overlap
 
 
 # --------------------------------------------------------------------------- #
@@ -1442,12 +1516,30 @@ def verify(d: Path) -> dict:
     elif len(major) >= 2:
         verdict = "REVISE"
     elif major or minor:
-        verdict = "PASS_WITH_CAVEATS"
+        verdict = "STRUCTURAL_PASS_WITH_CAVEATS"
     else:
-        verdict = "PASS"
+        verdict = "STRUCTURAL_PASS"
+
+    # 1.3: a soft cap, not a gate. If load-bearing claims (strongest_findings, or
+    # direct_support/strong claims when that concept is absent) are backed mostly
+    # by abstract/metadata-only sources, STRUCTURAL_PASS is not reachable — the
+    # ceiling drops to STRUCTURAL_PASS_WITH_CAVEATS. REVISE/BLOCKED_PENDING_EVIDENCE
+    # are already below that ceiling, so this never touches them.
+    load_bearing_ids = _load_bearing_claim_ids(claims, report)
+    lb_full_text, lb_declared = _load_bearing_full_text_ratio(claims, sources_by_id, load_bearing_ids)
+    verdict_capped_by_coverage = (
+        bool(load_bearing_ids) and lb_declared > 0
+        and (lb_full_text / lb_declared) < _LOAD_BEARING_FULL_TEXT_MIN
+    )
+    if verdict_capped_by_coverage and verdict == "STRUCTURAL_PASS":
+        verdict = "STRUCTURAL_PASS_WITH_CAVEATS"
+
+    full_text_coverage = _full_text_coverage(sources, support_packets)
+    full_text_coverage["verdict_capped_by_coverage"] = verdict_capped_by_coverage
 
     return {
         "status": verdict,
+        "epistemic_validity": "not_established",
         "blocking_issues": blocking,
         "major_issues": major,
         "minor_issues": minor,
@@ -1458,7 +1550,8 @@ def verify(d: Path) -> dict:
         "contradiction_handling_score": contradiction_handling,
         "recommendation_support_score": recommendation,
         "retrieval_partial": retrieval_partial,
-        "full_text_coverage": _full_text_coverage(sources, support_packets),
+        "full_text_coverage": full_text_coverage,
+        "lens_source_overlap": _lens_source_overlap(claims),
         "review_summary": f"{verdict} — {len(blocking)} blocking, {len(major)} major, {len(minor)} minor "
                           f"(computed by verify.py over {len(claims)} claims, {len(sources)} sources, "
                           f"{len(evidence)} evidence records, {len(support_packets)} support packets, "

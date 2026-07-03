@@ -1,4 +1,4 @@
 {
-  "expected_verdict": "PASS_WITH_CAVEATS",
+  "expected_verdict": "STRUCTURAL_PASS_WITH_CAVEATS",
   "failure_mode": "contradiction_carry_through"
 }

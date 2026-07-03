@@ -39,6 +39,7 @@
   .verdict-status-badge.vb-caveats{ background:var(--amber); color:#fff; }
   .verdict-status-badge.vb-fail{ background:var(--red); color:#fff; }
   .verdict-status-badge.vb-unknown{ background:var(--faint); color:#fff; }
+  .verdict-caption{ flex:0 0 100%; margin:2px 0 0; font-size:12px; color:var(--faint); }
   .verdict-divider{ width:1px; height:28px; background:rgba(0,0,0,.1); flex-shrink:0; }
   .verdict-scores{ display:flex; flex-wrap:wrap; gap:6px; }
   .vscore{ display:flex; flex-direction:column; align-items:center; background:rgba(255,255,255,.7); border:1px solid rgba(0,0,0,.08); border-radius:8px; padding:6px 10px; min-width:68px; }
@@ -69,6 +70,9 @@
   p.lead{ margin:0 0 12px; }
   .bottom-line-card{ background:var(--brand-soft); border-radius:14px; padding:24px 28px 24px 32px; box-shadow:inset 4px 0 0 var(--brand); }
   .bottom-line-card p{ font-size:18px; line-height:1.68; font-weight:500; color:var(--ink); margin:0; letter-spacing:-.012em; }
+  .bottom-line-card.refresh-card p{ font-size:14.5px; font-weight:400; line-height:1.6; margin:0 0 8px; letter-spacing:normal; }
+  .bottom-line-card.refresh-card p:last-child{ margin-bottom:0; }
+  .bottom-line-card.refresh-card p b{ font-weight:700; }
   ul.clean{ margin:0; padding-left:20px; } ul.clean li{ margin:7px 0; }
   ul.sub{ margin:4px 0 4px 20px; padding-left:16px; } ul.sub li{ margin:4px 0; font-size:13px; color:var(--muted); }
   .cid{ font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--brand); background:var(--brand-soft); padding:1px 6px; border-radius:5px; white-space:nowrap; }
@@ -77,6 +81,7 @@
   th{ font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--faint); font-weight:700; }
   .tag{ display:inline-block; font-family:ui-monospace,Menlo,monospace; font-size:11px; padding:2px 7px; border-radius:5px; }
   .tag.open{ background:#fdecea; color:var(--red); } .tag.part{ background:#fdf6e3; color:var(--amber); } .tag.done{ background:#e7f6ee; color:var(--green); } .tag.kind{ background:#eef0f3; color:var(--muted); }
+  .tag.hyp{ background:var(--brand-soft); color:var(--brand); }
   .lens-radar{ display:grid; grid-template-columns:minmax(210px,250px) 1fr; gap:20px; align-items:center; margin:0 0 18px;
     padding:17px 18px; border:1px solid var(--line); border-radius:10px; background:var(--card); }
   .lens-radar-plot{ min-width:0; }

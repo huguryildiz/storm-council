@@ -32,7 +32,7 @@
         "label": "live lookup"
       }
     ],
-    "verdict": "PASS_WITH_CAVEATS",
+    "verdict": "STRUCTURAL_PASS_WITH_CAVEATS",
     "scores": {
       "coverage": 100,
       "traceability": 100,
@@ -407,7 +407,7 @@
     }
   ],
   "review": {
-    "verdict": "PASS_WITH_CAVEATS",
+    "verdict": "STRUCTURAL_PASS_WITH_CAVEATS",
     "scores": {
       "coverage": 100,
       "traceability": 100,

@@ -83,11 +83,25 @@ python3 scripts/render_report.py <output_dir>/report_data.json -o <output_dir>/s
 `verify.py` and `render_report.py` are pure Python stdlib. `metadata_adapters.py`
 is also stdlib but may use the network unless `--no-retrieve` is passed.
 
-The quality gate also reports an advisory-only `full_text_coverage` block — per-tier
-counts of sources and support packets (`full_text` / `abstract_only` / `metadata_only`)
-plus the share of declared sources held as full text. It measures how much of the
+The quality gate also reports a `full_text_coverage` block — per-tier counts of
+sources and support packets (`full_text` / `abstract_only` / `metadata_only`) plus
+the share of declared sources held as full text. It measures how much of the
 evidence base was actually read (the outcome of the full-text acquisition ladder in
-`SKILL.md` §7.1) and never changes scores or the verdict.
+`SKILL.md` §7.1). The per-tier counts are still advisory-only and never change any
+*score*. The one exception is the *verdict*: if the full-text share backing
+load-bearing claims (the `strongest_findings` claims, or `direct_support`/strong
+claims when that concept is absent) is below 50%, `STRUCTURAL_PASS` is not
+reachable — the ceiling drops to `STRUCTURAL_PASS_WITH_CAVEATS`. This is recorded
+as `full_text_coverage.verdict_capped_by_coverage: true/false` so the reason is
+always visible; `REVISE`/`BLOCKED_PENDING_EVIDENCE` are already below that ceiling
+and are never affected.
+
+The quality gate also reports `lens_source_overlap` — a **purely advisory**
+Jaccard overlap ratio (`|shared sources| / |union|`) between every pair of lenses,
+derived from which lens's claims in `03_claims.jsonl` cite which `S-###` sources
+(`03_source_registry.csv` carries no per-lens attribution column). It surfaces how
+independently the lenses actually searched; it never affects any score or the
+verdict.
 
 ```bash
 # Aggregate the ablation benchmark (bare vs. search_lite vs. storm_council).
@@ -177,6 +191,23 @@ on a `0 0 24 24` viewBox, drawn in the lens accent via `currentColor`.
   back to `LENS_ICON_FALLBACK`.
 - To change a lens's icon, edit only its entry in `LENS_ICONS`; both the charter and the
   lens-plan renderings update together.
+
+## Display labels (single global source of truth)
+
+User-facing English labels for schema enum values (`claim_type`, `evidence_status`,
+`full_text_status`, criticality, evidence-verdict, `resolution_status`,
+`approx_effort`, `decision_impact`, `change_class`, lens tone, the quality-gate
+verdict, `status.level`) are defined **once**, per family, in
+`scripts/report/components/labels.py` (re-exported by `scripts/render_report.py`).
+The raw schema strings themselves never change — only the render layer translates
+them to readable text via the shared `_label_for(mapping, value)` helper, which
+falls back to a title-cased version of the raw value for anything unrecognized
+(never raises, never crashes on a future value).
+
+- **Never** hardcode a second, divergent label dict anywhere in `scripts/report`.
+  Every render site that shows one of these families must read from `labels.py`.
+- To change a label's wording, edit only its entry in the matching dict in
+  `labels.py`; every render site picks it up automatically.
 
 ## Tests
 

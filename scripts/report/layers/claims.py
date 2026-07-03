@@ -7,6 +7,9 @@ import re
 
 from report.components.badges import _EVIDENCE_TAG, _locator_text
 from report.components.base import _field_details, e, refs, text_refs
+from report.components.labels import (
+    CLAIM_TYPE_LABELS, CRITICALITY_LABELS, EVIDENCE_STATUS_LABELS, FULL_TEXT_STATUS_LABELS, _label_for,
+)
 from report.layers.deliberation import _round_label
 
 
@@ -25,7 +28,8 @@ def _claims_table_html(claims, effects_by_claim=None, full=True) -> str:
         cid = c.get("claim_id") or c.get("id") or ""
         ctype = c.get("claim_type", "")
         status = str(c.get("evidence_status", "")).lower()
-        scls, slbl = _EVIDENCE_TAG.get(status, ("kind", status or "—"))
+        scls, slbl = _EVIDENCE_TAG.get(
+            status, ("kind", _label_for(EVIDENCE_STATUS_LABELS, status) if status else "—"))
         persp = str(c.get("perspective", "")).replace("_", " ")
         text = text_refs(c.get("claim_text") or c.get("text", ""))
         cev = c.get("counterevidence_ids")
@@ -62,7 +66,7 @@ def _claims_table_html(claims, effects_by_claim=None, full=True) -> str:
             crit = str(dc.get("criticality") or "").lower()
             if crit in ("pivotal", "contributing", "peripheral"):
                 meta_chips.append(
-                    f'<span class="claim-chip claim-crit-{crit}">{e(crit)}</span>')
+                    f'<span class="claim-chip claim-crit-{crit}">{e(_label_for(CRITICALITY_LABELS, crit))}</span>')
         eff = effects_by_claim.get(cid)
         if isinstance(eff, dict) and eff.get("before") not in (None, ""):
             rnd = eff.get("round")
@@ -83,9 +87,10 @@ def _claims_table_html(claims, effects_by_claim=None, full=True) -> str:
         verification = c.get("content_verification")
         if isinstance(verification, dict):
             locator = verification.get("evidence_locator")
+            fts = verification.get("full_text_status")
             verification = {
                 "status": verification.get("status"),
-                "full_text_status": verification.get("full_text_status"),
+                "full_text_status": _label_for(FULL_TEXT_STATUS_LABELS, fts) if fts else fts,
                 "entailment_rationale": verification.get("entailment_rationale"),
                 "evidence_locator": _locator_text(locator) if isinstance(locator, dict) else locator,
                 # A4: the per-claim adversarial-check stamp implies scrutiny that the
@@ -125,7 +130,7 @@ def _claims_table_html(claims, effects_by_claim=None, full=True) -> str:
             '%s'
             '</article>'
         ) % (
-            e(lens_slug), e(cid), e(cid), e(persp), e(ctype), scls, e(slbl),
+            e(lens_slug), e(cid), e(cid), e(persp), e(_label_for(CLAIM_TYPE_LABELS, ctype) if ctype else ctype), scls, e(slbl),
             text, cev_html, meta_html, src_block, detail_html,
         )
     return f'<div class="claims-cards">{rows}</div>'

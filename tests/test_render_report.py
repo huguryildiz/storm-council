@@ -681,7 +681,7 @@ class RenderReportTest(unittest.TestCase):
 
         self.assertIn("Topic: Replacement versus augmentation", html)
         self.assertIn("Relationship: scope_difference", html)
-        self.assertIn("Resolution: partially_resolved", html)
+        self.assertIn("Resolution: Partially Resolved", html)
         self.assertIn("Human review required: yes", html)
 
     def test_contradiction_detail_renders_all_structured_fields(self):
@@ -957,7 +957,7 @@ class RenderReportTest(unittest.TestCase):
             }
         )
 
-        self.assertIn("does_not_entail", html)
+        self.assertIn("Does Not Support", html)
         self.assertIn("scope: overclaimed", html)
         self.assertIn("verdict-bad", html)
         self.assertIn("The cited row is a different metric.", html)
@@ -1686,8 +1686,8 @@ class ResolutionPlanRenderTest(unittest.TestCase):
         self.assertNotIn("How to resolve this", html)
         self.assertIn("What would settle them", html)
         self.assertIn("head_to_head_benchmark", html)
-        self.assertIn("Effort: medium", html)
-        self.assertIn("Might flip the decision", html)
+        self.assertIn("Medium Effort", html)
+        self.assertIn("Might Flip the Decision", html)
 
     def test_resolution_plan_absent_renders_nothing_new(self):
         html = render_report.build(self._data({
@@ -1733,7 +1733,7 @@ class ResolutionPlanRenderTest(unittest.TestCase):
             "X-001": {"conflict_id": "X-001", "topic": "T", "resolution_status": "unresolved",
                       "resolution_plan": self._plan(decision_impact="unlikely_to_change")}}))
         self.assertIn("rp-card-muted", html)  # de-emphasized, not hidden
-        self.assertIn("Unlikely to change the decision", html)
+        self.assertIn("Unlikely to Change the Decision", html)
 
     def test_brief_tier_shows_one_summary_line(self):
         data = self._data({

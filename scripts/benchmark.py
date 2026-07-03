@@ -16,9 +16,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import verify
 
 
-EXPECTED_VERDICTS = {"PASS", "PASS_WITH_CAVEATS", "REVISE", "BLOCKED_PENDING_EVIDENCE"}
+EXPECTED_VERDICTS = {"STRUCTURAL_PASS", "STRUCTURAL_PASS_WITH_CAVEATS", "REVISE", "BLOCKED_PENDING_EVIDENCE"}
 BLOCKING_VERDICTS = {"REVISE", "BLOCKED_PENDING_EVIDENCE"}
-DOWNGRADE_VERDICTS = {"PASS_WITH_CAVEATS"}
+DOWNGRADE_VERDICTS = {"STRUCTURAL_PASS_WITH_CAVEATS"}
 
 SOURCE_IDENTITY_MODES = {
     "duplicate_versions",
@@ -103,7 +103,7 @@ def _detected(failure_mode: str, gate: dict) -> dict:
         ),
         "abstract_only_downgrade": (
             failure_mode in {"abstract_only_downgrade", "abstract_only_overclaim"}
-            and actual != "PASS"
+            and actual != "STRUCTURAL_PASS"
             and "abstract" in issues
         ),
         "passage_entailment_clean": (
@@ -169,7 +169,7 @@ def run_benchmark(fixtures: list[Fixture], *, root: Path | None = None) -> dict:
             },
         })
 
-    false_pass_total = sum(1 for c in cases if c["expected_verdict"] != "PASS")
+    false_pass_total = sum(1 for c in cases if c["expected_verdict"] != "STRUCTURAL_PASS")
     false_pass_count = sum(
         1
         for c in cases
@@ -179,13 +179,15 @@ def run_benchmark(fixtures: list[Fixture], *, root: Path | None = None) -> dict:
         )
         or (
             c["expected_verdict"] in DOWNGRADE_VERDICTS
-            and c["actual_verdict"] == "PASS"
+            and c["actual_verdict"] == "STRUCTURAL_PASS"
         )
     )
-    false_block_total = sum(1 for c in cases if c["expected_verdict"] in {"PASS", "PASS_WITH_CAVEATS"})
+    false_block_total = sum(
+        1 for c in cases if c["expected_verdict"] in {"STRUCTURAL_PASS", "STRUCTURAL_PASS_WITH_CAVEATS"}
+    )
     false_block_count = sum(
         1 for c in cases
-        if c["expected_verdict"] in {"PASS", "PASS_WITH_CAVEATS"}
+        if c["expected_verdict"] in {"STRUCTURAL_PASS", "STRUCTURAL_PASS_WITH_CAVEATS"}
         and c["actual_verdict"] in BLOCKING_VERDICTS
     )
 

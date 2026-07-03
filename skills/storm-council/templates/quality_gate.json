@@ -1,5 +1,6 @@
 {
-  "status": "PASS|PASS_WITH_CAVEATS|REVISE|BLOCKED_PENDING_EVIDENCE",
+  "status": "STRUCTURAL_PASS|STRUCTURAL_PASS_WITH_CAVEATS|REVISE|BLOCKED_PENDING_EVIDENCE",
+  "epistemic_validity": "not_established",
   "blocking_issues": [],
   "major_issues": [],
   "minor_issues": [],
@@ -9,5 +10,16 @@
   "argument_support_status": "passage_checked|partial_review|metadata_only|not_checked",
   "contradiction_handling_score": 0,
   "recommendation_support_score": 0,
+  "retrieval_partial": false,
+  "full_text_coverage": {
+    "sources": {"full_text": 0, "abstract_only": 0, "metadata_only": 0, "undeclared": 0},
+    "support_packets": {"full_text": 0, "abstract_only": 0, "metadata_only": 0, "undeclared": 0},
+    "full_text_source_pct": 0,
+    "verdict_capped_by_coverage": false
+  },
+  "lens_source_overlap": {
+    "_note": "OPTIONAL, advisory-only. Jaccard overlap of cited S-### sources per lens pair, e.g. academic_practitioner: 0.4. Never affects any score or the verdict.",
+    "academic_practitioner": 0.0
+  },
   "review_summary": "One paragraph: what passed, what is caveated, what is missing."
 }

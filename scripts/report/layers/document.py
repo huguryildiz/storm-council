@@ -11,6 +11,7 @@ from report.components.badges import _CONFLICT, _STRENGTH, _source_class_badges,
 from report.components.base import _ANCHORS, _EMITTED_CLAIM_TARGETS, _fmt_datetime_html, _md_block, e, refs, text_refs
 from report.components.bib import _parse_bibtex
 from report.components.icons import _logo_svg
+from report.components.labels import CRITICALITY_LABELS, QUALITY_GATE_VERDICT_LABELS, _label_for
 from report.components.legend import legend_html
 from report.layers.argument_map import _argument_map_interactive_html
 from report.layers.claims import _claims_table_html
@@ -396,25 +397,6 @@ def _integrity_line_html(data: dict) -> str:
     return '<p class="integrity-line">' + e(" · ".join(parts)) + "</p>"
 
 
-def _contradiction_howto_item(data: dict, scores: dict) -> str:
-    """A2: the contradiction-score reading note branches on whether disagreements
-    were actually logged. The "50 = no data" wording is only honest when zero were
-    logged; once the ledger has entries, describe how they were handled."""
-    cons = [c for c in (data.get("contradictions") or []) if isinstance(c, dict)]
-    if not cons:
-        return ("<b>A Contradiction score of 50 means no contradictions were logged</b> "
-                "— a neutral \"no data\" reading, not a penalty. It only drops toward 0 "
-                "when logged contradictions are left unresolved.")
-    cdetail = data.get("contradiction_detail") or {}
-    k = len(cons)
-    open_n = sum(1 for c in cons if _cx_is_open(c, cdetail))
-    credited = k - open_n
-    return ("<b>The Contradiction score is not a quality grade.</b> This run logged "
-            f"{k} disagreement{'s' if k != 1 else ''}; {credited} of {k} "
-            f"{'are' if credited != 1 else 'is'} credited as resolved and {open_n} "
-            f"remain open for human review — kept on the record, not forced to a verdict.")
-
-
 def build(data: dict, layer: str = "all") -> str:
     if layer not in _LAYERS:
         layer = "all"
@@ -490,7 +472,7 @@ def build(data: dict, layer: str = "all") -> str:
         if scores and _layer_visible(layer, "appendix"):
             def _verdict_badge_cls(v):
                 vl = str(v).upper()
-                if vl == "PASS": return "vb-pass"
+                if vl == "STRUCTURAL_PASS": return "vb-pass"
                 if "CAVEAT" in vl: return "vb-caveats"
                 if "FAIL" in vl: return "vb-fail"
                 return "vb-unknown"
@@ -514,8 +496,16 @@ def build(data: dict, layer: str = "all") -> str:
                 '<span class="verdict-divider"></span>'
                 '<div class="verdict-scores">%s</div>'
                 '</div>'
-                % (_verdict_badge_cls(verdict), e(verdict), score_html)
+                % (_verdict_badge_cls(verdict), e(_label_for(QUALITY_GATE_VERDICT_LABELS, verdict)), score_html)
             )
+            # 1.1: "STRUCTURAL_PASS*" names exactly what was checked — referential/
+            # formal integrity, not truth. Say so right under the badge so the
+            # verdict name alone can never be read as an epistemic guarantee.
+            if str(verdict).upper() in ("STRUCTURAL_PASS", "STRUCTURAL_PASS_WITH_CAVEATS"):
+                srow += (
+                    '<p class="verdict-caption">Structural/formal check passed; '
+                    'epistemic validity requires separate human review.</p>'
+                )
         crow = ""
         checks = list(st.get("checks") or [])
         # 07a: reflect a sealed provenance bundle as one extra integrity chip.
@@ -536,10 +526,8 @@ def build(data: dict, layer: str = "all") -> str:
 
     howto = data.get("how_to_read") or [
         "<b>The panel is author-constructed.</b> Where the lenses agree, treat it as a strong hypothesis, not independent proof.",
-        "<b>Confidence (0.0-1.0) is separate from evidence status.</b> A high-confidence forecast is still a forecast.",
         "<b>Fact, inference, and recommendation are labelled separately.</b>",
         "<b>Disagreements are kept on the record</b>, not resolved by force.",
-        _contradiction_howto_item(data, scores),
     ]
     a('<div class="howto"><h3>How to read this</h3><ul>' +
       "".join(f"<li>{li}</li>" for li in howto) + "</ul></div>")
@@ -604,7 +592,10 @@ def build(data: dict, layer: str = "all") -> str:
         panels = _refresh_diff_html(rd)
         since = ((rd.get("recheck") or {}).get("since")) or "first check"
         if panels["brief"]:
-            bottom_parts.append(f'<p class="sec-kicker">What changed since {e(since)}</p>{panels["brief"]}')
+            bottom_parts.append(
+                f'<p class="sec-kicker">What changed since {e(since)}</p>'
+                f'<div class="bottom-line-card refresh-card">{panels["brief"]}</div>'
+            )
         refresh_report_html = panels["report"]
         refresh_appendix_html = panels["appendix"]
 
@@ -862,7 +853,7 @@ def build(data: dict, layer: str = "all") -> str:
         if isinstance(xdc, dict):
             xcrit = str(xdc.get("criticality") or "").lower()
             if xcrit in ("pivotal", "contributing", "peripheral"):
-                crit_chip = f' <span class="claim-chip claim-crit-{xcrit}">{e(xcrit)}</span>'
+                crit_chip = f' <span class="claim-chip claim-crit-{xcrit}">{e(_label_for(CRITICALITY_LABELS, xcrit))}</span>'
         return ('<tr id="ref-%s"><td class="mono">%s</td><td><span class="tag kind">%s</span></td>'
                 '<td>%s</td><td><span class="tag %s">%s</span>%s</td></tr>' % (
                     e(c.get("id", "")), e(c.get("id", "")), e(c.get("kind", "")),
@@ -1051,8 +1042,42 @@ def build(data: dict, layer: str = "all") -> str:
             if rev.get("summary") else ""
         )
         body = (f'<div class="scores">{chips}</div>'
-                f'<p class="lead">Verdict <b>{e(verdict)}</b>.</p>{summary}{issues}')
+                f'<p class="lead">Verdict <b>{e(_label_for(QUALITY_GATE_VERDICT_LABELS, verdict))}</b>.</p>'
+                f'{summary}{issues}')
         review_parts.append(body)
+    # 1.3/1.4: full-text coverage (with the verdict-cap reason, when it fired) and
+    # the lens/source-overlap diagnostic — both advisory-only, both computed by
+    # verify.py and folded in verbatim from 06_quality_gate.json. Numeric detail
+    # like this stays appendix-only, matching the score gauges above.
+    qgate = data.get("quality_gate") if isinstance(data.get("quality_gate"), dict) else {}
+    if _layer_visible(layer, "appendix"):
+        ftc = qgate.get("full_text_coverage") if isinstance(qgate.get("full_text_coverage"), dict) else None
+        if isinstance(ftc, dict) and ftc.get("sources"):
+            src = ftc["sources"]
+            cap_note = ""
+            if ftc.get("verdict_capped_by_coverage"):
+                cap_note = (
+                    ' <b>This capped the verdict at Structural Check: Passed With Caveats:</b> '
+                    'fewer than half of the sources backing load-bearing claims are full text.'
+                )
+            review_parts.append(
+                '<p class="lead"><b>Full-text coverage:</b> %s%% of declared sources are full text '
+                '(full_text %s / abstract_only %s / metadata_only %s / undeclared %s).%s</p>'
+                % (e(ftc.get("full_text_source_pct", 0)), e(src.get("full_text", 0)),
+                   e(src.get("abstract_only", 0)), e(src.get("metadata_only", 0)),
+                   e(src.get("undeclared", 0)), cap_note)
+            )
+        lso = qgate.get("lens_source_overlap") if isinstance(qgate.get("lens_source_overlap"), dict) else None
+        if isinstance(lso, dict) and lso:
+            items = "".join(
+                f'<li>{e(str(pair).replace("_", " · "))}: <b>{e(ratio)}</b></li>'
+                for pair, ratio in sorted(lso.items())
+            )
+            review_parts.append(
+                '<p class="lead"><b>Lens/source overlap</b> (advisory — the share of sources '
+                'each pair of lenses drew on in common; never affects the verdict):</p>'
+                f'<ul class="clean">{items}</ul>'
+            )
     if layer != "brief" and refresh_report_html:
         review_parts.append(
             '<p class="sec-kicker">Claim &amp; contradiction effects</p>' + refresh_report_html

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from report.components.badges import _MOVE_TAG
 from report.components.base import _field_details, _fmt_datetime_html, e, refs, text_refs
+from report.components.labels import APPROX_EFFORT_LABELS, DECISION_IMPACT_LABELS, RESOLUTION_STATUS_LABELS, _label_for
 
 
 def _round_label(r) -> str:
@@ -165,13 +166,6 @@ def _deliberation_html(moves) -> str:
     return out
 
 
-_RP_IMPACT_LABEL = {
-    "would_flip": "Would flip the decision",
-    "might_flip": "Might flip the decision",
-    "unlikely_to_change": "Unlikely to change the decision",
-}
-
-
 def _resolution_plan_inner(plan) -> str:
     """Render a contradiction's resolution_plan body (07d): evidence type, the
     proposed experiment/source, ordinal effort + decision-impact chips, and linked
@@ -193,10 +187,11 @@ def _resolution_plan_inner(plan) -> str:
     chips = ""
     effort = plan.get("approx_effort")
     if isinstance(effort, str) and effort.strip():
-        chips += f'<span class="rp-chip rp-effort rp-effort-{e(effort)}">Effort: {e(effort)}</span>'
+        chips += (f'<span class="rp-chip rp-effort rp-effort-{e(effort)}">'
+                  f'{e(_label_for(APPROX_EFFORT_LABELS, effort))}</span>')
     impact = plan.get("decision_impact")
     if isinstance(impact, str) and impact.strip():
-        label = _RP_IMPACT_LABEL.get(impact, impact.replace("_", " "))
+        label = _label_for(DECISION_IMPACT_LABELS, impact)
         chips += f'<span class="rp-chip rp-impact rp-impact-{e(impact)}">{e(label)}</span>'
     if chips:
         rows += f'<p class="rp-chips">{chips}</p>'
@@ -239,7 +234,7 @@ def _cx_detail_html(detail: dict, claim_by_id: dict, show_plan: bool = True) -> 
     if detail.get("relationship"):
         meta.append(f"Relationship: {detail.get('relationship')}")
     if detail.get("resolution_status"):
-        meta.append(f"Resolution: {detail.get('resolution_status')}")
+        meta.append(f"Resolution: {_label_for(RESOLUTION_STATUS_LABELS, detail.get('resolution_status'))}")
     resolution = detail.get("resolution") if isinstance(detail.get("resolution"), dict) else None
     if detail.get("human_review_required") is not None:
         meta.append("Human review required: " + ("yes" if detail.get("human_review_required") else "no"))
