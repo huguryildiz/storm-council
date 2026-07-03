@@ -313,6 +313,42 @@ year. Record any divergence in the source record's
 and `metadata_adapters.cross_check_ss_openalex` populate deterministically) and
 do not silently trust one source over the other.
 
+**Full-text acquisition ladder (hard rule — apply in this exact order).**
+Metadata and abstracts cannot answer "does the paper actually say this?" — for
+every source that backs a `direct_support`, strong, or load-bearing claim, climb
+this ladder until you hold real full text, then store it under
+`source_material/`. Prefer structured text over PDF at every rung: JATS XML and
+HTML extract cleanly; PDF is the fallback format, not the goal.
+
+1. **arXiv ID** (from `externalIds`) → `paper-search` `read_arxiv_paper` /
+   `download_arxiv`. Cleanest source when it exists.
+2. **PMCID / PMID** → PubMed Central full text (`read_pubmed_paper` /
+   `download_pubmed`).
+3. **DOI** → Unpaywall (`search_unpaywall`) → fetch the best OA location it
+   returns.
+4. **OA URL fields** already in hand — OpenAlex `open_access.oa_url`, Semantic
+   Scholar `openAccessPdf` — fetch directly.
+5. **Repositories** — CORE, BASE, HAL, Zenodo, DOAJ via
+   `download_with_fallback`.
+6. **Publisher OA HTML page** via `WebFetch` (many OA papers serve full HTML).
+7. **All rungs failed** → stay at `abstract_only` / `metadata_only` honestly.
+   A documented failure to obtain full text is a finding, not a defect — never
+   paper over it by upgrading the tier.
+
+Bounds and logging (hard rule):
+- **Bounded, not endless.** Attempt each applicable rung at most once per
+  source; skip rungs whose identifier is absent. When the ladder is exhausted,
+  stop — do not retry in a loop.
+- **Log every attempt.** Append one row per rung attempt to
+  `retrieval_log.jsonl` (`source_id`, rung tried, tool, outcome or error) so
+  the acquisition path is auditable. "Full text not obtainable" must be a
+  *documented* outcome, not a silent one.
+- **No Sci-Hub.** Never use `download_scihub` or similar shadow-library rungs;
+  a paywalled source stays `abstract_only` with its access honestly labeled.
+- Store obtained text under `source_material/` (hashed, quoted verbatim in
+  support packets) and set the source's `full_text_status` accordingly —
+  `verify.py` reports the resulting full-text coverage in the quality gate.
+
 ### Tool selection guide
 
 | Goal | Preferred MCP | Tool |

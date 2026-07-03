@@ -108,6 +108,28 @@ equation, clause, or paragraph hint), and a short `evidence_excerpt`. A claim
 marked `direct_support` **must** point at an evidence record that has a concrete
 locator — relevance or topic-similarity alone is not support.
 
+**Climb the full-text acquisition ladder.** Before writing support packets,
+for every source that backs a `direct_support`, strong (comparative / causal /
+quantitative), or load-bearing claim, try to obtain real full text in this
+exact order (SKILL.md §7.1 hard rule) — prefer structured text (JATS XML,
+HTML) over PDF at every rung:
+
+1. arXiv ID → `read_arxiv_paper` / `download_arxiv`
+2. PMCID / PMID → PubMed Central (`read_pubmed_paper` / `download_pubmed`)
+3. DOI → Unpaywall (`search_unpaywall`) → fetch the best OA location
+4. OA URL fields already in hand (OpenAlex `open_access.oa_url`, Semantic
+   Scholar `openAccessPdf`)
+5. Repositories via `download_with_fallback` (CORE, BASE, HAL, Zenodo, DOAJ)
+6. Publisher OA HTML page via `WebFetch`
+7. All rungs failed → stay honestly at `abstract_only` / `metadata_only`
+
+Attempt each applicable rung at most once per source (skip rungs whose
+identifier is absent), and append one row per attempt to `retrieval_log.jsonl`
+(`source_id`, rung, tool, outcome or error) so the acquisition path is
+auditable. Never use Sci-Hub or similar shadow-library tools — a paywalled
+source stays `abstract_only`. Store obtained text under `source_material/` and
+set the source's `full_text_status` to match what you actually hold.
+
 **Build passage support packets.** For every `direct_support`, strong,
 comparative, causal, quantitative, recommendation, or load-bearing finding,
 save the local text material used for the support judgement under

@@ -938,6 +938,27 @@ def _retrieval_coverage(d: Path) -> tuple[bool, str | None]:
     return False, None
 
 
+def _full_text_coverage(sources: list, support_packets: list) -> dict:
+    """B2.5 — advisory-only full-text coverage: how much of the evidence base
+    was actually held as full text vs abstract/metadata. Reported as a machine
+    field so runs can be compared before/after the acquisition ladder; never
+    affects scores or the verdict."""
+    src_counts = {"full_text": 0, "abstract_only": 0, "metadata_only": 0, "undeclared": 0}
+    for s in sources:
+        tier = _full_text_status(s)
+        src_counts[tier if tier in _SOURCE_ACCESS_VALUES else "undeclared"] += 1
+    pkt_counts = {"full_text": 0, "abstract_only": 0, "metadata_only": 0, "undeclared": 0}
+    for p in support_packets:
+        tier = (p.get("source_access") or "").lower()
+        pkt_counts[tier if tier in _SOURCE_ACCESS_VALUES else "undeclared"] += 1
+    declared = sum(v for k, v in src_counts.items() if k != "undeclared")
+    return {
+        "sources": src_counts,
+        "support_packets": pkt_counts,
+        "full_text_source_pct": _pct(src_counts["full_text"], declared),
+    }
+
+
 # --------------------------------------------------------------------------- #
 # Verification
 # --------------------------------------------------------------------------- #
@@ -1437,6 +1458,7 @@ def verify(d: Path) -> dict:
         "contradiction_handling_score": contradiction_handling,
         "recommendation_support_score": recommendation,
         "retrieval_partial": retrieval_partial,
+        "full_text_coverage": _full_text_coverage(sources, support_packets),
         "review_summary": f"{verdict} — {len(blocking)} blocking, {len(major)} major, {len(minor)} minor "
                           f"(computed by verify.py over {len(claims)} claims, {len(sources)} sources, "
                           f"{len(evidence)} evidence records, {len(support_packets)} support packets, "
@@ -2101,6 +2123,12 @@ def main(argv=None) -> int:
           f"argument-support {gate['argument_support_score']} ({gate['argument_support_status']}) · "
           f"contradiction-handling {gate['contradiction_handling_score']} · "
           f"recommendation-support {gate['recommendation_support_score']}")
+    ftc = gate["full_text_coverage"]
+    print(f"  full-text coverage {ftc['full_text_source_pct']}% of declared sources "
+          f"(sources: {ftc['sources']['full_text']} full_text / "
+          f"{ftc['sources']['abstract_only']} abstract_only / "
+          f"{ftc['sources']['metadata_only']} metadata_only / "
+          f"{ftc['sources']['undeclared']} undeclared)")
     for sev in ("blocking_issues", "major_issues", "minor_issues"):
         for msg in gate[sev]:
             print(f"  [{sev.split('_')[0]}] {msg}")

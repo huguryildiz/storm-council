@@ -1,0 +1,44 @@
+{
+  "bare": {
+    "claims_total": 26,
+    "cited_claims": 21,
+    "uncited_claim_share": 0.192,
+    "pairs_audited": 21,
+    "fabrication_rate": 0.048,
+    "entailment_rate": 0.5,
+    "partial_rate": 0.3,
+    "misattribution_rate": 0.0,
+    "uncertain_share": 0.2,
+    "overclaim_rate": 0.0,
+    "full_text_share": 0.35,
+    "human_reviewed_share": 0.0
+  },
+  "search_lite": {
+    "claims_total": 27,
+    "cited_claims": 27,
+    "uncited_claim_share": 0.0,
+    "pairs_audited": 31,
+    "fabrication_rate": 0.0,
+    "entailment_rate": 0.677,
+    "partial_rate": 0.29,
+    "misattribution_rate": 0.032,
+    "uncertain_share": 0.0,
+    "overclaim_rate": 0.097,
+    "full_text_share": 0.355,
+    "human_reviewed_share": 0.0
+  },
+  "storm_council": {
+    "claims_total": 54,
+    "cited_claims": 54,
+    "uncited_claim_share": 0.0,
+    "pairs_audited": 90,
+    "fabrication_rate": 0.022,
+    "entailment_rate": 0.33,
+    "partial_rate": 0.568,
+    "misattribution_rate": 0.034,
+    "uncertain_share": 0.068,
+    "overclaim_rate": 0.034,
+    "full_text_share": 0.273,
+    "human_reviewed_share": 0.0
+  }
+}

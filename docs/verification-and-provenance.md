@@ -25,6 +25,13 @@ It computes `coverage_score`, `traceability_score`,
 `recommendation_support_score`, `argument_support_status`, and a status:
 `PASS`, `PASS_WITH_CAVEATS`, `REVISE`, or `BLOCKED_PENDING_EVIDENCE`.
 
+It also reports an advisory-only `full_text_coverage` block — per-tier counts
+of sources and support packets (`full_text` / `abstract_only` /
+`metadata_only` / undeclared) plus the share of declared sources held as full
+text. This measures how much of the evidence base was actually read (the
+outcome of the full-text acquisition ladder in SKILL.md §7.1); it never
+changes scores or the verdict.
+
 ## What It Does Not Prove
 
 `verify.py` does not prove that:

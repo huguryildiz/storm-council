@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generator_version": "storm-council/verify.py",
-  "sealed_at": "2026-07-03T01:44:53+00:00",
+  "sealed_at": "2026-07-03T08:12:20+00:00",
   "tool": {
     "name": "verify.py",
     "invocation": "seal"
@@ -103,8 +103,8 @@
     },
     {
       "path": "06_quality_gate.json",
-      "sha256": "c413aa6566c2ffdbc2debff0e0c0895addd7d5530ba93e5bcf7888c9723b4d4a",
-      "bytes": 1046
+      "sha256": "09dd7b6a373a92ae10c920f56c5cb73839bc1cb5b87305dbe8905647473e049e",
+      "bytes": 1386
     },
     {
       "path": "decision_criticality.json",
@@ -118,8 +118,8 @@
     },
     {
       "path": "report_data.json",
-      "sha256": "e8f21ec50a2f9a9dbe8ecd9a7c12c8c58a4c6cd66f50e19102257497b8ee14c3",
-      "bytes": 13811
+      "sha256": "6a2eecb9110b981a2e29db1e33200b2bf018f13603c4944cfbdaec3dce69a790",
+      "bytes": 13843
     },
     {
       "path": "run_manifest.json",

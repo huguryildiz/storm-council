@@ -416,6 +416,7 @@
       "recommendation": 100
     },
     "argument_support_status": "not_checked",
+    "retrieval_partial": false,
     "blocking": [],
     "major": [
       "Supported claims rest only on run-log provenance (no external source): C-026"

@@ -25,6 +25,9 @@ site/
 /out/
 *.local.*
 
+# Ablation-audit byproduct: full-text PDFs fetched by auditor agents
+/downloads/
+
 # OS / editor
 .DS_Store
 **/.DS_Store

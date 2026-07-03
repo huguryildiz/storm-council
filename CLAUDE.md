@@ -18,7 +18,9 @@ scripts/metadata_adapters.py           # opt-in publication-identity adapters (s
 scripts/render_report.py               # thin re-export shim; CLI + build() delegate to scripts/report/
 scripts/report/                        # HTML renderer package (components/, layers/, styles.css — pure stdlib)
 scripts/benchmark.py                   # verifier benchmark harness over tests/fixtures/benchmark/
+scripts/ablation.py                    # ablation-benchmark aggregator (pure stdlib; counts audit records)
 examples/                              # full example runs (network_flow_rl, ai_jobs_policy)
+benchmarks/ablation/                   # bare vs. search_lite vs. storm_council honesty benchmark (PROTOCOL.md, runs/, FINDINGS.md)
 tests/                                 # offline regression suite (unittest baseline; pytest optional)
 docs/                                  # methodology, safety-and-limitations, claim-traceability
 .claude-plugin/plugin.json             # plugin manifest
@@ -80,6 +82,18 @@ python3 scripts/render_report.py <output_dir>/report_data.json -o <output_dir>/s
 
 `verify.py` and `render_report.py` are pure Python stdlib. `metadata_adapters.py`
 is also stdlib but may use the network unless `--no-retrieve` is passed.
+
+The quality gate also reports an advisory-only `full_text_coverage` block — per-tier
+counts of sources and support packets (`full_text` / `abstract_only` / `metadata_only`)
+plus the share of declared sources held as full text. It measures how much of the
+evidence base was actually read (the outcome of the full-text acquisition ladder in
+`SKILL.md` §7.1) and never changes scores or the verdict.
+
+```bash
+# Aggregate the ablation benchmark (bare vs. search_lite vs. storm_council).
+# Counts audit records only; never judges content. See benchmarks/ablation/PROTOCOL.md:
+python3 scripts/ablation.py benchmarks/ablation --write
+```
 
 **Sealing is integrity, not authenticity.** `--seal` hashes the artifacts and copies
 the verdict `verify.py --write` already computed; it never re-scores. `--check-seal`

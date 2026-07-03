@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generator_version": "storm-council/verify.py",
-  "sealed_at": "2026-07-03T01:44:53+00:00",
+  "sealed_at": "2026-07-03T08:12:20+00:00",
   "tool": {
     "name": "verify.py",
     "invocation": "seal"
@@ -103,8 +103,8 @@
     },
     {
       "path": "06_quality_gate.json",
-      "sha256": "c6deeb834d2e37b4abe7bedbf83989a78befc8ef07a6d84fe1148c862300735c",
-      "bytes": 1052
+      "sha256": "3fcc63015ff398fa172610984bca3923a2e4656931469fe85c0d63a1686cbe5c",
+      "bytes": 1568
     },
     {
       "path": "decision_criticality.json",
@@ -118,8 +118,8 @@
     },
     {
       "path": "report_data.json",
-      "sha256": "fc9e78d5f85a387974e631d125f98b43494b3e1211d757aa4c7928c22209af40",
-      "bytes": 11931
+      "sha256": "7e92d31ab293f9cdf170961517ec50f8d92689df044e0dd8024ee7025b37282a",
+      "bytes": 12141
     },
     {
       "path": "run_manifest.json",
@@ -128,8 +128,8 @@
     },
     {
       "path": "storm_council_report.html",
-      "sha256": "80e47d3a46b4ca8dbebc6b80bba93d16707edc3b27ce4f6349d4d9822bd4bc42",
-      "bytes": 522322
+      "sha256": "32127cc15a5fe7b7c0422c2af4c87f82b185ad8bdeb8d36d8cd89e5de9dbb151",
+      "bytes": 522547
     }
   ],
   "signature": null,

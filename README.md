@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD033 MD041 -->
 
 <p align="center">
-  <img src="assets/icon.svg" alt="Storm Council" width="132">
+  <img src="assets/logo.png" alt="Storm Council" width="132">
 </p>
 
 <h1 align="center">Storm Council</h1>
@@ -136,7 +136,10 @@ python3 scripts/verify.py <output_dir> --recheck --offline
 ```
 
 `--seal` is local integrity, not authenticity. `--recheck` is point-in-time
-refresh, not monitoring. See
+refresh, not monitoring. The gate also reports advisory-only **full-text
+coverage** — how much of the evidence base was read as full text vs. abstract or
+metadata (the outcome of the full-text acquisition ladder in
+[`SKILL.md`](skills/storm-council/SKILL.md) §7.1). See
 [`docs/verification-and-provenance.md`](docs/verification-and-provenance.md).
 
 ## 🏛️ Architecture
@@ -148,6 +151,7 @@ refresh, not monitoring. See
 | `scripts/verify.py` | Quality gate, seal, recheck |
 | `scripts/metadata_adapters.py` | Publication identity adapters |
 | `scripts/render_report.py`, `scripts/report/` | HTML renderer |
+| `scripts/ablation.py`, `benchmarks/ablation/` | Honesty benchmark (bare vs. search vs. full workflow) |
 | `tests/` | Offline regression suite |
 
 See [`docs/architecture.md`](docs/architecture.md).
@@ -180,7 +184,15 @@ These are configurable research lenses, not fixed personas. See
 python3 -m unittest discover -s tests
 python3 -m pytest tests/
 python3 scripts/benchmark.py
+python3 scripts/ablation.py benchmarks/ablation --write
 ```
+
+The **ablation benchmark** (`benchmarks/ablation/`) is the project's own honesty
+test: it asks the same question three ways — bare model, single-pass search, and
+the full workflow — and audits every claim's citation for existence, entailment,
+and scope. See [`benchmarks/ablation/PROTOCOL.md`](benchmarks/ablation/PROTOCOL.md)
+and the pilot [`FINDINGS.md`](benchmarks/ablation/FINDINGS.md) (PILOT / LLM-assisted
+audit — read the design limitations before quoting any number).
 
 On Apple Silicon, use a native arm64 Python — verify with
 `python3 -c "import platform; print(platform.machine())"` (must print `arm64`).

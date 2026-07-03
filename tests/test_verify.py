@@ -1739,5 +1739,58 @@ class WorkflowHonestyAdvisoryTest(unittest.TestCase):
         self.assertFalse(gate["retrieval_partial"])
 
 
+class FullTextCoverageTest(unittest.TestCase):
+    """B2.5 — advisory-only full-text coverage counts. Never affects verdict."""
+
+    def test_counts_sources_and_packets_by_tier(self):
+        sources = [
+            {"source_id": "S-001", "full_text_status": "full_text"},
+            {"source_id": "S-002", "full_text_status": "abstract_only"},
+            {"source_id": "S-003", "full_text_status": "metadata_only"},
+            {"source_id": "S-004"},  # undeclared
+        ]
+        packets = [
+            {"packet_id": "P-001", "source_access": "full_text"},
+            {"packet_id": "P-002", "source_access": "abstract_only"},
+            {"packet_id": "P-003"},  # undeclared
+        ]
+        ftc = verify_mod._full_text_coverage(sources, packets)
+        self.assertEqual(ftc["sources"], {"full_text": 1, "abstract_only": 1,
+                                          "metadata_only": 1, "undeclared": 1})
+        self.assertEqual(ftc["support_packets"], {"full_text": 1, "abstract_only": 1,
+                                                  "metadata_only": 0, "undeclared": 1})
+        # 1 full_text of 3 declared sources -> 33%
+        self.assertEqual(ftc["full_text_source_pct"], 33)
+
+    def test_empty_inputs_give_zero_pct(self):
+        ftc = verify_mod._full_text_coverage([], [])
+        self.assertEqual(ftc["full_text_source_pct"], 0)
+        self.assertEqual(sum(ftc["sources"].values()), 0)
+
+    def test_verify_exposes_full_text_coverage_field(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            _write_run(
+                base,
+                claims=[{"claim_id": "C-001", "perspective": "academic",
+                         "claim_text": "Solvers are mature.", "claim_type": "fact",
+                         "evidence_status": "supported", "source_ids": ["S-001"]}],
+                sources=[{"source_id": "S-001", "title": "OR-Tools",
+                          "url": "https://developers.google.com/optimization",
+                          "source_type": "industry", "credibility_notes": "Official",
+                          "full_text_status": "abstract_only"}],
+                contradictions=[],
+            )
+            gate = verify_mod.verify(base)
+            ftc = gate["full_text_coverage"]
+            self.assertEqual(ftc["sources"]["abstract_only"], 1)
+            self.assertEqual(ftc["full_text_source_pct"], 0)
+
+    def test_committed_example_verdict_unchanged(self):
+        gate = verify_mod.verify(ROOT / "examples" / "network_flow_rl")
+        self.assertIn("full_text_coverage", gate)
+        self.assertEqual(gate["status"], "PASS_WITH_CAVEATS")
+
+
 if __name__ == "__main__":
     unittest.main()
