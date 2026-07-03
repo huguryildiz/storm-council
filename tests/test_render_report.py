@@ -1123,12 +1123,16 @@ class LayerRenderingTest(unittest.TestCase):
         self.assertNotIn("Cytoscape Consortium", html)
         self.assertNotIn("am-cy-data", html)  # the interactive-map data script
 
-    def test_report_layer_keeps_frame_and_ledger_drops_cytoscape(self):
+    def test_report_layer_keeps_frame_ledger_and_adds_dynamic_appendix(self):
         html = render_report.build(self._rich_data(), "report")
         self.assertIn("The question and the council", html)
         self.assertIn("Raw stage markdown.", html)
         self.assertIn("Full claims &amp; evidence ledger", html)
-        self.assertNotIn("Cytoscape Consortium", html)
+        # The report layer now carries a dedicated Appendix section with the
+        # dynamic (interactive Cytoscape) knowledge map.
+        self.assertIn('id="sec-appendix"', html)
+        self.assertIn("Cytoscape Consortium", html)
+        # Heavier appendix-only artifacts still stay out of the report layer.
         self.assertNotIn("Run manifest", html)
 
     def test_report_layer_merges_findings_ledger_and_sources(self):
@@ -1143,7 +1147,10 @@ class LayerRenderingTest(unittest.TestCase):
         self.assertIn("Full claims &amp; evidence ledger (1 claims)", html)
         self.assertIn("Sources (1)", html)
         self.assertIn('<details class="block-detail"><summary>Full claims', html)
-        self.assertIn('<details class="block-detail"><summary>Sources (1)</summary>', html)
+        # The report layer moves the source list into its dedicated Appendix
+        # section (as a kicker-labelled block, not the inline sec-03 details).
+        self.assertIn('id="sec-appendix"', html)
+        self.assertIn('<p class="sec-kicker">Sources (1)</p>', html)
         self.assertNotIn("Strongest evidence-backed findings", html)
         self.assertNotIn("<span>Claims &amp; evidence ledger</span>", html)
         self.assertNotIn("<span>Sources</span>", html)
@@ -1247,7 +1254,9 @@ class LayerRenderingTest(unittest.TestCase):
         html = render_report.build(data, "report")
         sections = re.findall(r'<section id="sec-\d\d">', html)
 
-        self.assertEqual(len(sections), 7)
+        # Seven reader-path sections plus the dedicated Appendix (sources + map).
+        self.assertEqual(len(sections), 8)
+        self.assertIn('id="sec-appendix"', html)
         self.assertIn("Where the council disagrees — and what would settle it", html)
         self.assertIn("What would settle them", html)
         self.assertIn("Options and next moves", html)

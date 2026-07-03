@@ -791,7 +791,9 @@ def build(data: dict, layer: str = "all") -> str:
                 '<details class="block-detail"><summary>Full claims &amp; evidence ledger '
                 f'({claim_count} claims)</summary>{confidence_kpi}{claims_html}</details>'
             )
-        if source_body:
+        if source_body and layer != "report":
+            # The report layer moves the source list into its dedicated Appendix
+            # section (below), so it is not duplicated inline here.
             source_count = len(srcs)
             evidence_parts.append(
                 f'<details class="block-detail"><summary>Sources ({source_count})</summary>'
@@ -1062,6 +1064,24 @@ def build(data: dict, layer: str = "all") -> str:
             )
         sec("How this brief was checked", "".join(review_parts), "brief")
 
+    # Report-layer appendix: the standalone reader path bundles the source list
+    # and a dynamic (interactive) argument map into one visible "Appendix"
+    # section at the end. --layer all already exposes these through the sec-03
+    # source list and the dedicated Argument map section, so this is report-only.
+    if layer == "report":
+        appx_parts = []
+        if source_body:
+            appx_parts.append(
+                f'<p class="sec-kicker">Sources ({len(srcs)})</p>{source_body}'
+            )
+        report_argmap = _argument_map_interactive_html(data.get("argument_map"), data)
+        if report_argmap:
+            appx_parts.append(
+                '<p class="sec-kicker">Knowledge map</p>' + report_argmap
+            )
+        if appx_parts:
+            sec("Appendix", "".join(appx_parts), "report", slug="appendix")
+
     a('<footer><p><b>Storm Council</b> is inspired by research-first knowledge-curation systems, '
       'especially Stanford OVAL\'s STORM line of work. For context, see '
       '<a href="https://oval.cs.stanford.edu/">Stanford OVAL</a>, '
@@ -1237,7 +1257,9 @@ def _fold_in_artifacts(data: dict, base: Path, layer: str = "all") -> None:
             if verdicts:
                 data["evidence_verdicts"] = verdicts
 
-    if want_appendix and not data.get("argument_map"):
+    # The report layer also renders the argument map (in its Appendix section),
+    # so hydrate it for any layer except the print-minimal brief.
+    if layer != "brief" and not data.get("argument_map"):
         f = base / "05_argument_map.mmd"
         if f.exists():
             data["argument_map"] = f.read_text(encoding="utf-8")
