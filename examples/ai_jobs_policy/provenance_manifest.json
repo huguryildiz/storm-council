@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generator_version": "storm-council/verify.py",
-  "sealed_at": "2026-07-03T09:18:36+00:00",
+  "sealed_at": "2026-07-03T10:14:17+00:00",
   "tool": {
     "name": "verify.py",
     "invocation": "seal"
@@ -153,8 +153,8 @@
     },
     {
       "path": "storm_council_report.html",
-      "sha256": "2f4d3f4e2ace6d2dd5b17c8118b0e5b26cc1a8c8b6393ece848180b001425da4",
-      "bytes": 541567
+      "sha256": "91c6d208d49a6787ddb27d621c37bba0a15bbec95e42fb49387f2ae64040a8cb",
+      "bytes": 551993
     }
   ],
   "signature": null,
