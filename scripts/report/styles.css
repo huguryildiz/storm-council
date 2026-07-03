@@ -116,15 +116,22 @@
   .tripwire-table td{ font-size:13.5px; }
   .tripwire-table .tw-threshold{ margin-top:5px; color:var(--muted); font-size:12.5px; line-height:1.45; }
   .tripwire-table .tw-source,.tripwire-table .tw-option,.tripwire-table .tw-dir{ display:inline-block; margin-top:4px; color:var(--muted); font-size:12px; }
-  .src{ list-style:none; padding:0; margin:0; }
-  .src li{ padding:9px 0; border-bottom:1px solid var(--line); font-size:13.5px; }
-  .src .sid{ font-family:ui-monospace,Menlo,monospace; color:var(--brand); margin-right:8px; }
+  .src{ list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .src li{ position:relative; padding:15px 18px 15px 20px; border:1px solid var(--line); border-radius:12px;
+    background:var(--card); box-shadow:0 1px 2px rgba(20,22,26,.04); font-size:14px; line-height:1.5;
+    transition:box-shadow .18s ease, border-color .18s ease, transform .18s ease; }
+  .src li:hover{ box-shadow:0 8px 24px rgba(20,22,26,.09); border-color:var(--brand-soft); transform:translateY(-1px); }
+  .src li::before{ content:""; position:absolute; left:0; top:15px; bottom:15px; width:3px; border-radius:0 3px 3px 0;
+    background:var(--brand); opacity:.55; }
+  .src .sid{ display:inline-block; font-family:ui-monospace,Menlo,monospace; font-size:11.5px; font-weight:600;
+    color:var(--brand); background:var(--brand-soft); padding:2px 8px; border-radius:6px; margin-right:9px; letter-spacing:.01em; vertical-align:1px; }
   .src .ty{ font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--faint); }
   .src .syn{ color:var(--red); font-weight:600; }
-  .src .slink{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--brand-soft); }
+  .src .slink{ color:var(--ink); font-weight:600; text-decoration:none; border-bottom:1px solid var(--brand-soft); }
   .src .slink:hover{ border-bottom-color:var(--brand); }
-  .src .source-meta{ display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:4px; color:var(--faint); font-size:12px; }
-  .src .source-meta b{ color:var(--muted); font-weight:600; }
+  .src .source-meta{ display:grid; gap:5px; margin-top:12px; padding-top:11px; border-top:1px solid var(--line); font-size:12px; }
+  .src .source-meta span{ display:grid; grid-template-columns:96px 1fr; gap:12px; align-items:baseline; color:var(--muted); }
+  .src .source-meta b{ color:var(--faint); font-weight:600; font-size:10px; letter-spacing:.05em; text-transform:uppercase; }
   .bibtex-detail,.block-detail{ margin-top:14px; border:1px solid var(--line); border-radius:10px; background:var(--card); padding:10px 12px; }
   .bibtex-detail summary,.block-detail summary{ cursor:pointer; font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--brand); }
   .bibtex-detail pre,.block-detail pre{ margin:10px 0 0; overflow:auto; white-space:pre; font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--muted); }
@@ -134,7 +141,7 @@
   a.cid.clink:hover{ background:var(--brand); color:#fff; }
   :target{ scroll-margin-top:16px; }
   [id^="ref-"]:focus,.section-anchor:focus{ outline:2px solid var(--brand); outline-offset:3px; }
-  .src .note{ display:block; color:var(--faint); font-size:12.5px; margin-top:2px; }
+  .src .note{ display:block; color:var(--muted); font-size:13px; margin-top:9px; line-height:1.5; }
   .findings{ display:flex; flex-direction:column; gap:16px; }
   .fcard{ position:relative; border:1px solid var(--line); border-radius:14px; padding:22px 26px; background:#fff; }
   .fcard.contested{ background:#fdf9f2; border-color:#efe2cf; }

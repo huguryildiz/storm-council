@@ -833,14 +833,14 @@ class RenderReportTest(unittest.TestCase):
         # APA citation rendered from BibTeX
         self.assertIn("Google Developers. (2026). OR-Tools.", html)
         self.assertIn('href="https://example.test/flow"', html)
-        # Source registry metadata
-        self.assertIn("Publisher: Google Developers", html)
-        self.assertIn("Published: 2026-01-02", html)
+        # Source registry metadata (labels are wrapped in <b> for the aligned meta grid)
+        self.assertIn("<b>Publisher</b> Google Developers", html)
+        self.assertIn("<b>Published</b> 2026-01-02", html)
         # accessed_at has a time component → wrapped in <time class="ts-local">
         self.assertIn('data-ts="2026-06-30T00:00:00+03:00"', html)
         self.assertIn('class="ts-local"', html)
-        self.assertIn("Credibility: Official solver documentation", html)
-        self.assertIn("Relevance: Establishes mature tooling.", html)
+        self.assertIn("<b>Credibility</b> Official solver documentation", html)
+        self.assertIn("<b>Relevance</b> Establishes mature tooling.", html)
         # Raw BibTeX still available in the accordion
         self.assertIn("BibTeX records", html)
         self.assertIn("author = {{Google Developers}}", html)

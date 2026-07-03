@@ -754,7 +754,7 @@ def build(data: dict, layer: str = "all") -> str:
                         val_html = _fmt_datetime_html(str(val))
                     else:
                         val_html = text_refs(val)
-                    meta_bits.append(f"<span>{label_name}: {val_html}</span>")
+                    meta_bits.append(f"<span><b>{label_name}</b> {val_html}</span>")
             source_meta = f'<span class="source-meta">{"".join(meta_bits)}</span>' if meta_bits else ""
             identity = " ".join(b for b in (_source_class_badges(s), _source_identity_badges(s)) if b)
             identity_html = (" " + identity) if identity else ""

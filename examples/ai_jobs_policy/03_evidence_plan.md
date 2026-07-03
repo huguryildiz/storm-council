@@ -38,7 +38,7 @@ Live web retrieval was used because the question depends on current policy analy
 - `ILO Generative AI and Jobs global analysis potential effects job quantity quality 2023`: result_count=3
   - selected/top result: Generative AI and Jobs: A Global Analysis of Potential Effects on Job Quantity and Quality | authors: Gmyrek, P.; Berg, J.; Bescond, D. | venue: ILO Working Paper | paperId=ILO-WP-96 | year=2023 | citationCount=not_reported_by_web_tool
 - `IMF Broadening the Gains from Generative AI Role of Fiscal Policies AI-specific taxes`: result_count=3
-  - selected/top result: Broadening the Gains from Generative AI: The Role of Fiscal Policies | authors: Dabla-Norris, E.; De Mooij, R.; Hodge, A.; Grinberg, F.; Mano, R.; Kinda, T.; Nguyen, A.; Unteroberdoerster, O. | venue: IMF Staff Discussion Note | paperId=10.5089/9798400277177.006 | year=2024 | citationCount=not_reported_by_web_tool
+  - selected/top result: Broadening the Gains from Generative AI: The Role of Fiscal Policies | authors: Brollo, F. | venue: IMF Staff Discussion Note | paperId=10.5089/9798400277177.006 | year=2024 | citationCount=not_reported_by_web_tool
 - `Should Robots Be Taxed Guerreiro Rebelo Teles Review of Economic Studies`: result_count=3
   - selected/top result: Should Robots Be Taxed? | authors: Guerreiro, J.; Rebelo, S.; Teles, P. | venue: The Review of Economic Studies | paperId=10.1093/restud/rdab019 | year=2022 | citationCount=not_reported_by_web_tool
 - `evaluated AI automation tax protected jobs evidence`: result_count=3

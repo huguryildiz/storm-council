@@ -45,8 +45,27 @@ title, content all correct) but the **author list stored in
 affected) and S-006/IMF note in ai_jobs_policy (9 claims affected, plus a
 transliterated author name on S-011). This is precisely the failure the
 SKILL.md §7.1 Semantic Scholar × OpenAlex metadata double-check targets; these
-bundles predate that rule. Action: re-run `verify.py --recheck` with adapters
-on these bundles and fix the registries.
+bundles predate that rule.
+
+**Correction applied (2026-07-03).** Author lists were re-verified against
+Crossref, Semantic Scholar, and OpenAlex, then fixed in each bundle's
+`03_source_registry.csv`, `03_sources.bib`, and (where present)
+`03_evidence_plan.md`, and the reports were re-rendered and re-sealed:
+
+- **S-001 / Teal** → Zhiying Xu; Francis Y. Yan; Rachee Singh; Justin T. Chiu;
+  Alexander M. Rush; Minlan Yu (was an unrelated 12-name list).
+- **S-011 / Hötte et al.** → Kerstin Hötte (was the transliteration
+  "Kirsten Hotte").
+- **S-006 / IMF SDN 2024/002** → Fernanda Brollo. All three databases credit
+  only Brollo as the registered author for DOI `10.5089/9798400277177.006`; the
+  prior eight-name list named people not credited to that DOI, and a fuller
+  team roster could not be independently verified (IMF cover page returns 403),
+  so the correction uses the verified lead author rather than an unverifiable
+  list.
+
+The Arm-C `claims.jsonl` snapshots under `runs/` are deliberately left
+**unchanged** — they record the citations exactly as the audited run produced
+them, which is the evidence for this finding.
 
 ## What this pilot does and does not establish
 
