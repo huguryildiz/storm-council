@@ -17,6 +17,26 @@ cd storm-council
 bash setup.sh
 ```
 
+Start a local CLI scaffold:
+
+```bash
+./storm-council "Should a deep-RL controller replace rule-based routing in an underwater sensor network?"
+```
+
+This creates `out/<question-slug>/` with the Storm Council artifact bundle
+started, plus `NEXT_STEPS.md`. It is a CLI entrypoint, not a plugin by itself.
+Claude Code and Codex plugins can use the same underlying workflow.
+
+To let the CLI ask the OpenAI API to draft an illustrative no-retrieval bundle,
+use your own API key:
+
+```bash
+OPENAI_API_KEY=... ./storm-council run "Should we replace X with Y?" --provider openai
+```
+
+The provider mode does not retrieve sources or make verification true by itself;
+it writes artifacts, runs the deterministic gate, and renders the report.
+
 Then in Claude Code:
 
 ```text

@@ -83,6 +83,23 @@ cd storm-council
 bash setup.sh
 ```
 
+Run locally from the terminal:
+
+```bash
+./storm-council "Should a deep-RL controller replace rule-based routing in an underwater sensor network?"
+```
+
+This is the CLI, not the plugin itself. It creates a Storm Council artifact
+bundle under `out/` that Claude Code, Codex, or a human reviewer can continue.
+For an API-backed draft, users can run:
+
+```bash
+OPENAI_API_KEY=... ./storm-council run "Should we replace X with Y?" --provider openai
+```
+
+The OpenAI provider mode uses the user's API key, does not retrieve sources, and
+must not be described as source-verified unless later artifacts prove it.
+
 Run in Claude Code:
 
 ```text
