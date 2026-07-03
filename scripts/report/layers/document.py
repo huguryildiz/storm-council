@@ -9,8 +9,9 @@ from pathlib import Path
 
 from report.components.badges import _CONFLICT, _STRENGTH, _source_class_badges, _source_identity_badges
 from report.components.base import _ANCHORS, _EMITTED_CLAIM_TARGETS, _fmt_datetime_html, _md_block, e, refs, text_refs
-from report.components.bib import _format_apa_html, _parse_bibtex
+from report.components.bib import _parse_bibtex
 from report.components.icons import _logo_svg
+from report.components.legend import legend_html
 from report.layers.argument_map import _argument_map_interactive_html
 from report.layers.claims import _claims_table_html
 from report.layers.deliberation import _claim_effects_from_deliberation, _cx_detail_html, _deliberation_html, _resolution_plan_inner, _run_manifest_html
@@ -724,17 +725,18 @@ def build(data: dict, layer: str = "all") -> str:
         items = ""
         for s in srcs:
             sid = s.get("id", "")
-            url = s.get("url")
-            bib = bib_entries.get(sid)
-            if bib:
-                display = _format_apa_html(bib, url or "")
-                if s.get("synthetic"):
-                    display = f'<span class="syn">{display}</span>'
+            bib = bib_entries.get(sid) or {}
+            # The source line shows only the (linked) title; authors, year, venue,
+            # publisher, DOI, etc. already appear in the meta block below. Fall back
+            # to the BibTeX record when the registry omits a title or URL.
+            url = s.get("url") or bib.get("url") or ""
+            label = e(s.get("title") or bib.get("title") or sid)
+            if s.get("synthetic"):
+                display = f'<span class="syn">{label}</span>'
+            elif url:
+                display = f'<a class="slink" href="{e(url)}" target="_blank" rel="noopener">{label}</a>'
             else:
-                label = e(s.get("title", ""))
-                if url and not s.get("synthetic"):
-                    label = f'<a class="slink" href="{e(url)}" target="_blank" rel="noopener">{label}</a>'
-                display = f'<span class="syn">{label}</span>' if s.get("synthetic") else label
+                display = label
             note = f'<span class="note">{text_refs(s["note"])}</span>' if s.get("note") else ""
             meta_bits = []
             for label_name, key in (
@@ -1090,6 +1092,8 @@ def build(data: dict, layer: str = "all") -> str:
             )
         if appx_parts:
             sec("Appendix", "".join(appx_parts), "report", slug="appendix")
+
+    sec("Chip legend", legend_html(), "report")
 
     a('<footer><p><b>Storm Council</b> is inspired by research-first knowledge-curation systems, '
       'especially Stanford OVAL\'s STORM line of work. For context, see '

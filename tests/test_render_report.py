@@ -14,6 +14,13 @@ render_report = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(render_report)
 
 
+def _content_before_legend(html):
+    """The report body up to the chip-legend reference panel. The legend always
+    lists the full chip vocabulary (labels and concept words), so assertions that
+    a chip/concept is absent from the *content* must exclude the legend key."""
+    return html.split('<details class="legend">', 1)[0]
+
+
 class RenderReportTest(unittest.TestCase):
     def test_report_includes_brand_logo_and_project_links(self):
         html = render_report.build({"title": "A decision", "bottom_line": "Use care."})
@@ -32,6 +39,20 @@ class RenderReportTest(unittest.TestCase):
         self.assertNotIn("Anthropic", html)
         self.assertNotIn("Claude Code", html)
         self.assertNotIn("YouMind", html)
+
+    def test_report_includes_chip_legend(self):
+        html = render_report.build({"title": "A decision"})
+        # Present, and collapsed by default (no `open` attribute).
+        self.assertIn('<details class="legend">', html)
+        self.assertNotIn('<details class="legend" open', html)
+        self.assertIn("Chip legend", html)
+        # A known label + its gloss, and the swatch reuses a real .tag class.
+        self.assertIn('<span class="tag open">unresolved</span>', html)
+        self.assertIn("Open disagreement, not yet settled.", html)
+
+    def test_chip_legend_absent_from_brief_layer(self):
+        html = render_report.build({"title": "A decision"}, layer="brief")
+        self.assertNotIn('class="legend"', html)
 
     def test_report_omits_lens_radar_without_snapshot_data(self):
         html = render_report.build(
@@ -396,8 +417,9 @@ class RenderReportTest(unittest.TestCase):
         # Back-compat: a source with no source_class shows no provenance badge.
         html = render_report.build(
             {"title": "A decision", "sources": [{"id": "S-001", "title": "Paper"}]})
-        self.assertNotIn("gray literature", html)
-        self.assertNotIn("abstract-only", html)
+        content = _content_before_legend(html)
+        self.assertNotIn("gray literature", content)
+        self.assertNotIn("abstract-only", content)
 
     def test_argument_map_renders_inline_svg_with_links(self):
         mmd = (
@@ -433,6 +455,21 @@ class RenderReportTest(unittest.TestCase):
         self.assertIn(("C020", "S010"), solid)
         self.assertIn(("X001", "C020"), solid)
         self.assertIn(("C020", "C004"), dotted)
+
+    def test_argument_map_parses_unquoted_node_labels(self):
+        # Mermaid allows labels without surrounding double quotes. The parser
+        # must read them as labels, not collapse every node to its bare id.
+        nodes, solid, _ = render_report._parse_mmd(
+            "graph TD\n"
+            "  Q[Should governments tax or slow AI automation?]\n"
+            "  Q --> A[Automation can harm exposed workers C-001 C-020]\n"
+            "  A --> S001[S-001 Robots and Jobs]\n"
+        )
+        self.assertEqual(nodes["Q"], "Should governments tax or slow AI automation?")
+        self.assertEqual(nodes["A"], "Automation can harm exposed workers C-001 C-020")
+        self.assertEqual(nodes["S001"], "S-001 Robots and Jobs")
+        self.assertIn(("Q", "A"), solid)
+        self.assertIn(("A", "S001"), solid)
 
     def test_argument_map_degrades_on_unparseable_input(self):
         self.assertEqual(render_report._argument_map_svg("not a graph at all"), "")
@@ -830,9 +867,11 @@ class RenderReportTest(unittest.TestCase):
             render_report._fold_in_artifacts(data, base)
             html = render_report.build(data)
 
-        # APA citation rendered from BibTeX
-        self.assertIn("Google Developers. (2026). OR-Tools.", html)
-        self.assertIn('href="https://example.test/flow"', html)
+        # Source line shows only the linked title; details live in the meta block below
+        self.assertIn(
+            '<a class="slink" href="https://example.test/flow" target="_blank" rel="noopener">OR-Tools</a>',
+            html,
+        )
         # Source registry metadata (labels are wrapped in <b> for the aligned meta grid)
         self.assertIn("<b>Publisher</b> Google Developers", html)
         self.assertIn("<b>Published</b> 2026-01-02", html)
@@ -867,8 +906,9 @@ class RenderReportTest(unittest.TestCase):
 
         nums = re.findall(r'<span class="num">(\d+)</span>', html)
         self.assertEqual(nums, [f"{i:02d}" for i in range(1, len(nums) + 1)])
-        # A7 adds an appendix "Lens charters — full" section (10 -> 11 in --layer all).
-        self.assertEqual(len(nums), 11)
+        # A7 adds an appendix "Lens charters — full" section (10 -> 11 in --layer all);
+        # the always-on "Chip legend" section makes it 12.
+        self.assertEqual(len(nums), 12)
 
     def test_evidence_registry_renders_locators_and_excerpts(self):
         html = render_report.build(
@@ -1053,7 +1093,7 @@ class RenderReportTest(unittest.TestCase):
         )
         self.assertIn("Passage-level support checks", html)
         self.assertIn("not checked", html)
-        self.assertNotIn("passage-checked", html)
+        self.assertNotIn("passage-checked", _content_before_legend(html))
 
     def test_evidence_source_status_badges(self):
         ev_abstract = {"evidence_id": "E-001", "source_id": "S-001", "extraction_method": "abstract"}
@@ -1186,8 +1226,9 @@ class LayerRenderingTest(unittest.TestCase):
         report_html = render_report.build(data, "report")
         appendix_html = render_report.build(data, "appendix")
 
-        self.assertNotIn("Argument support", report_html)
-        self.assertNotIn("Evidence registry", report_html)
+        report_body = _content_before_legend(report_html)
+        self.assertNotIn("Argument support", report_body)
+        self.assertNotIn("Evidence registry", report_body)
         self.assertIn("Passage-level support checks", appendix_html)
         self.assertIn("partial/review", appendix_html)
         self.assertIn("Evidence registry", appendix_html)
@@ -1254,8 +1295,9 @@ class LayerRenderingTest(unittest.TestCase):
         html = render_report.build(data, "report")
         sections = re.findall(r'<section id="sec-\d\d">', html)
 
-        # Seven reader-path sections plus the dedicated Appendix (sources + map).
-        self.assertEqual(len(sections), 8)
+        # Seven reader-path sections, the dedicated Appendix (sources + map), and
+        # the always-on Chip legend.
+        self.assertEqual(len(sections), 9)
         self.assertIn('id="sec-appendix"', html)
         self.assertIn("Where the council disagrees — and what would settle it", html)
         self.assertIn("What would settle them", html)
@@ -1446,10 +1488,12 @@ class RefreshDiffPanelTest(unittest.TestCase):
         ])
         html = render_report.build({"title": "A decision", "refresh_diff": diff}, "all")
         self.assertIn("could not be re-verified", html.lower())
-        # No confirmation tone for a not_rechecked-only run.
-        self.assertNotIn("confirmed", html.lower())
-        self.assertNotIn("still valid", html.lower())
-        self.assertNotIn('tag done">unchanged', html)  # no calm/positive "unchanged" badge
+        # No confirmation tone for a not_rechecked-only run. Exclude the legend key,
+        # which lists refresh badges and the word "confirmed" in its glosses.
+        content = _content_before_legend(html)
+        self.assertNotIn("confirmed", content.lower())
+        self.assertNotIn("still valid", content.lower())
+        self.assertNotIn('tag done">unchanged', content)  # no calm/positive "unchanged" badge
 
     def test_refresh_diff_absent_renders_nothing(self):
         html = render_report.build({"title": "A decision"})
@@ -1510,9 +1554,10 @@ class DecisionCriticalityRenderTest(unittest.TestCase):
         # styles); the invariant is that no APPLIED markup appears — no brief
         # sentence, no chip on a claim row, no pivotal node class on a rendered node.
         html = render_report.build({"title": "A decision", "bottom_line": "Use care."})
-        self.assertNotIn("If one assumption is wrong", html)
-        self.assertNotIn("load-bearing", html.lower())
-        self.assertNotIn('claim-chip claim-crit-', html)
+        content = _content_before_legend(html)
+        self.assertNotIn("If one assumption is wrong", content)
+        self.assertNotIn("load-bearing", content.lower())
+        self.assertNotIn('claim-chip claim-crit-', content)
 
     def test_argument_map_pivotal_node_gets_distinct_class(self):
         mmd = "graph TD\n  Q[Q]\n  Q --> A[Claim A C-001]\n"
