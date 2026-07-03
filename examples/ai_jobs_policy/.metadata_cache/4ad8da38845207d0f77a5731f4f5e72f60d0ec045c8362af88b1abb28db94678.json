@@ -1,0 +1,1103 @@
+{
+  "id": "https://openalex.org/W2922903482",
+  "doi": "https://doi.org/10.1257/jep.33.2.3",
+  "title": "Automation and New Tasks: How Technology Displaces and Reinstates Labor",
+  "display_name": "Automation and New Tasks: How Technology Displaces and Reinstates Labor",
+  "publication_year": 2019,
+  "publication_date": "2019-05-01",
+  "ids": {
+    "openalex": "https://openalex.org/W2922903482",
+    "doi": "https://doi.org/10.1257/jep.33.2.3",
+    "mag": "2922903482"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1257/jep.33.2.3",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1257/jep.33.2.3",
+    "pdf_url": "https://www.aeaweb.org/articles/pdf/doi/10.1257/jep.33.2.3",
+    "source": {
+      "id": "https://openalex.org/S72880728",
+      "display_name": "The Journal of Economic Perspectives",
+      "issn_l": "0895-3309",
+      "issn": [
+        "0895-3309",
+        "1944-7965"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": true,
+      "host_organization": "https://openalex.org/P4310315912",
+      "host_organization_name": "American Economic Association",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310315912"
+      ],
+      "host_organization_lineage_names": [
+        "American Economic Association"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Journal of Economic Perspectives",
+    "raw_type": "journal-article"
+  },
+  "type": "article",
+  "indexed_in": [
+    "crossref"
+  ],
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "diamond",
+    "oa_url": "https://www.aeaweb.org/articles/pdf/doi/10.1257/jep.33.2.3",
+    "any_repository_has_fulltext": true
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5012301204",
+        "display_name": "Daron Acemoğlu",
+        "orcid": null
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I63966007",
+          "display_name": "Massachusetts Institute of Technology",
+          "ror": "https://ror.org/042nb2s44",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I63966007"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Daron Acemoglu",
+      "raw_affiliation_strings": [
+        "Daron Acemoglu is Elizabeth and James Killian Professor of Economics, Massachusetts Institute of Technology, Cambridge, Massachusetts"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Daron Acemoglu is Elizabeth and James Killian Professor of Economics, Massachusetts Institute of Technology, Cambridge, Massachusetts",
+          "institution_ids": [
+            "https://openalex.org/I63966007"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": "https://openalex.org/A5011062401",
+        "display_name": "Pascual Restrepo",
+        "orcid": null
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I33434090",
+          "display_name": "University of Massachusetts Boston",
+          "ror": "https://ror.org/04ydmy275",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I33434090"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Pascual Restrepo",
+      "raw_affiliation_strings": [
+        "Pascual Restrepo is Assistant Professor of Economics, Boston University, Boston, Massachusetts"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Pascual Restrepo is Assistant Professor of Economics, Boston University, Boston, Massachusetts",
+          "institution_ids": [
+            "https://openalex.org/I33434090"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 1,
+  "institutions_distinct_count": 2,
+  "corresponding_author_ids": [],
+  "corresponding_institution_ids": [],
+  "apc_list": null,
+  "apc_paid": null,
+  "fwci": 241.31,
+  "has_fulltext": true,
+  "cited_by_count": 2198,
+  "citation_normalized_percentile": {
+    "value": 0.99994869,
+    "is_in_top_1_percent": true,
+    "is_in_top_10_percent": true
+  },
+  "cited_by_percentile_year": {
+    "min": 89,
+    "max": 100
+  },
+  "biblio": {
+    "volume": "33",
+    "issue": "2",
+    "first_page": "3",
+    "last_page": "30"
+  },
+  "is_retracted": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T10393",
+    "display_name": "Economic Growth and Productivity",
+    "score": 0.9950000047683716,
+    "subfield": {
+      "id": "https://openalex.org/subfields/2002",
+      "display_name": "Economics and Econometrics"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/20",
+      "display_name": "Economics, Econometrics and Finance"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/2",
+      "display_name": "Social Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T10393",
+      "display_name": "Economic Growth and Productivity",
+      "score": 0.9950000047683716,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2002",
+        "display_name": "Economics and Econometrics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/20",
+        "display_name": "Economics, Econometrics and Finance"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T11014",
+      "display_name": "Regional Economics and Spatial Analysis",
+      "score": 0.9911999702453613,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2002",
+        "display_name": "Economics and Econometrics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/20",
+        "display_name": "Economics, Econometrics and Finance"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10208",
+      "display_name": "Labor market dynamics and wage inequality",
+      "score": 0.9864000082015991,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2002",
+        "display_name": "Economics and Econometrics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/20",
+        "display_name": "Economics, Econometrics and Finance"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/productivity",
+      "display_name": "Productivity",
+      "score": 0.685784637928009
+    },
+    {
+      "id": "https://openalex.org/keywords/labour-economics",
+      "display_name": "Labour economics",
+      "score": 0.6389754414558411
+    },
+    {
+      "id": "https://openalex.org/keywords/automation",
+      "display_name": "Automation",
+      "score": 0.6033449769020081
+    },
+    {
+      "id": "https://openalex.org/keywords/production",
+      "display_name": "Production (economics)",
+      "score": 0.5973923206329346
+    },
+    {
+      "id": "https://openalex.org/keywords/economics",
+      "display_name": "Economics",
+      "score": 0.5811800360679626
+    },
+    {
+      "id": "https://openalex.org/keywords/task",
+      "display_name": "Task (project management)",
+      "score": 0.5479927659034729
+    },
+    {
+      "id": "https://openalex.org/keywords/capital",
+      "display_name": "Capital (architecture)",
+      "score": 0.5212576985359192
+    },
+    {
+      "id": "https://openalex.org/keywords/technological-change",
+      "display_name": "Technological change",
+      "score": 0.4913741648197174
+    },
+    {
+      "id": "https://openalex.org/keywords/labor-demand",
+      "display_name": "Labor demand",
+      "score": 0.45271173119544983
+    },
+    {
+      "id": "https://openalex.org/keywords/industrial-organization",
+      "display_name": "Industrial organization",
+      "score": 0.4362828731536865
+    },
+    {
+      "id": "https://openalex.org/keywords/microeconomics",
+      "display_name": "Microeconomics",
+      "score": 0.2708030641078949
+    },
+    {
+      "id": "https://openalex.org/keywords/wage",
+      "display_name": "Wage",
+      "score": 0.2510072588920593
+    },
+    {
+      "id": "https://openalex.org/keywords/engineering",
+      "display_name": "Engineering",
+      "score": 0.16629984974861145
+    },
+    {
+      "id": "https://openalex.org/keywords/economic-growth",
+      "display_name": "Economic growth",
+      "score": 0.1376868486404419
+    },
+    {
+      "id": "https://openalex.org/keywords/management",
+      "display_name": "Management",
+      "score": 0.11497887969017029
+    },
+    {
+      "id": "https://openalex.org/keywords/macroeconomics",
+      "display_name": "Macroeconomics",
+      "score": 0.10171744227409363
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C204983608",
+      "wikidata": "https://www.wikidata.org/wiki/Q2111958",
+      "display_name": "Productivity",
+      "level": 2,
+      "score": 0.685784637928009
+    },
+    {
+      "id": "https://openalex.org/C145236788",
+      "wikidata": "https://www.wikidata.org/wiki/Q28161",
+      "display_name": "Labour economics",
+      "level": 1,
+      "score": 0.6389754414558411
+    },
+    {
+      "id": "https://openalex.org/C115901376",
+      "wikidata": "https://www.wikidata.org/wiki/Q184199",
+      "display_name": "Automation",
+      "level": 2,
+      "score": 0.6033449769020081
+    },
+    {
+      "id": "https://openalex.org/C2778348673",
+      "wikidata": "https://www.wikidata.org/wiki/Q739302",
+      "display_name": "Production (economics)",
+      "level": 2,
+      "score": 0.5973923206329346
+    },
+    {
+      "id": "https://openalex.org/C162324750",
+      "wikidata": "https://www.wikidata.org/wiki/Q8134",
+      "display_name": "Economics",
+      "level": 0,
+      "score": 0.5811800360679626
+    },
+    {
+      "id": "https://openalex.org/C2780451532",
+      "wikidata": "https://www.wikidata.org/wiki/Q759676",
+      "display_name": "Task (project management)",
+      "level": 2,
+      "score": 0.5479927659034729
+    },
+    {
+      "id": "https://openalex.org/C83646750",
+      "wikidata": "https://www.wikidata.org/wiki/Q193893",
+      "display_name": "Capital (architecture)",
+      "level": 2,
+      "score": 0.5212576985359192
+    },
+    {
+      "id": "https://openalex.org/C137996800",
+      "wikidata": "https://www.wikidata.org/wiki/Q762702",
+      "display_name": "Technological change",
+      "level": 2,
+      "score": 0.4913741648197174
+    },
+    {
+      "id": "https://openalex.org/C2779739803",
+      "wikidata": "https://www.wikidata.org/wiki/Q2355320",
+      "display_name": "Labor demand",
+      "level": 3,
+      "score": 0.45271173119544983
+    },
+    {
+      "id": "https://openalex.org/C40700",
+      "wikidata": "https://www.wikidata.org/wiki/Q1411783",
+      "display_name": "Industrial organization",
+      "level": 1,
+      "score": 0.4362828731536865
+    },
+    {
+      "id": "https://openalex.org/C175444787",
+      "wikidata": "https://www.wikidata.org/wiki/Q39072",
+      "display_name": "Microeconomics",
+      "level": 1,
+      "score": 0.2708030641078949
+    },
+    {
+      "id": "https://openalex.org/C2777388388",
+      "wikidata": "https://www.wikidata.org/wiki/Q6821213",
+      "display_name": "Wage",
+      "level": 2,
+      "score": 0.2510072588920593
+    },
+    {
+      "id": "https://openalex.org/C127413603",
+      "wikidata": "https://www.wikidata.org/wiki/Q11023",
+      "display_name": "Engineering",
+      "level": 0,
+      "score": 0.16629984974861145
+    },
+    {
+      "id": "https://openalex.org/C50522688",
+      "wikidata": "https://www.wikidata.org/wiki/Q189833",
+      "display_name": "Economic growth",
+      "level": 1,
+      "score": 0.1376868486404419
+    },
+    {
+      "id": "https://openalex.org/C187736073",
+      "wikidata": "https://www.wikidata.org/wiki/Q2920921",
+      "display_name": "Management",
+      "level": 1,
+      "score": 0.11497887969017029
+    },
+    {
+      "id": "https://openalex.org/C139719470",
+      "wikidata": "https://www.wikidata.org/wiki/Q39680",
+      "display_name": "Macroeconomics",
+      "level": 1,
+      "score": 0.10171744227409363
+    },
+    {
+      "id": "https://openalex.org/C78519656",
+      "wikidata": "https://www.wikidata.org/wiki/Q101333",
+      "display_name": "Mechanical engineering",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C95457728",
+      "wikidata": "https://www.wikidata.org/wiki/Q309",
+      "display_name": "History",
+      "level": 0,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C166957645",
+      "wikidata": "https://www.wikidata.org/wiki/Q23498",
+      "display_name": "Archaeology",
+      "level": 1,
+      "score": 0.0
+    }
+  ],
+  "mesh": [],
+  "locations_count": 3,
+  "locations": [
+    {
+      "id": "doi:10.1257/jep.33.2.3",
+      "is_oa": true,
+      "landing_page_url": "https://doi.org/10.1257/jep.33.2.3",
+      "pdf_url": "https://www.aeaweb.org/articles/pdf/doi/10.1257/jep.33.2.3",
+      "source": {
+        "id": "https://openalex.org/S72880728",
+        "display_name": "The Journal of Economic Perspectives",
+        "issn_l": "0895-3309",
+        "issn": [
+          "0895-3309",
+          "1944-7965"
+        ],
+        "is_oa": true,
+        "is_in_doaj": false,
+        "is_core": true,
+        "host_organization": "https://openalex.org/P4310315912",
+        "host_organization_name": "American Economic Association",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310315912"
+        ],
+        "host_organization_lineage_names": [
+          "American Economic Association"
+        ],
+        "type": "journal"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Journal of Economic Perspectives",
+      "raw_type": "journal-article"
+    },
+    {
+      "id": "pmh:oai:dspace.mit.edu:1721.1/128829",
+      "is_oa": true,
+      "landing_page_url": "https://dspace.mit.edu/bitstream/1721.1/128829/2/jep.33.2.3.pdf",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306400425",
+        "display_name": "DSpace@MIT (Massachusetts Institute of Technology)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I63966007",
+        "host_organization_name": "Massachusetts Institute of Technology",
+        "host_organization_lineage": [
+          "https://openalex.org/I63966007"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "cc-by-nc",
+      "license_id": "https://openalex.org/licenses/cc-by-nc",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "American Economic Association",
+      "raw_type": "Article"
+    },
+    {
+      "id": "pmh:oai:RePEc:aea:jecper:v:33:y:2019:i:2:p:3-30",
+      "is_oa": false,
+      "landing_page_url": "https://www.aeaweb.org/doi/10.1257/jep.33.2.3",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401271",
+        "display_name": "RePEc: Research Papers in Economics",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I77793887",
+        "host_organization_name": "Federal Reserve Bank of St. Louis",
+        "host_organization_lineage": [
+          "https://openalex.org/I77793887"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "article"
+    }
+  ],
+  "best_oa_location": {
+    "id": "doi:10.1257/jep.33.2.3",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1257/jep.33.2.3",
+    "pdf_url": "https://www.aeaweb.org/articles/pdf/doi/10.1257/jep.33.2.3",
+    "source": {
+      "id": "https://openalex.org/S72880728",
+      "display_name": "The Journal of Economic Perspectives",
+      "issn_l": "0895-3309",
+      "issn": [
+        "0895-3309",
+        "1944-7965"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": true,
+      "host_organization": "https://openalex.org/P4310315912",
+      "host_organization_name": "American Economic Association",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310315912"
+      ],
+      "host_organization_lineage_names": [
+        "American Economic Association"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Journal of Economic Perspectives",
+    "raw_type": "journal-article"
+  },
+  "sustainable_development_goals": [
+    {
+      "display_name": "Decent work and economic growth",
+      "score": 0.7400000095367432,
+      "id": "https://metadata.un.org/sdg/8"
+    }
+  ],
+  "awards": [],
+  "funders": [],
+  "has_content": {
+    "grobid_xml": true,
+    "pdf": true
+  },
+  "content_urls": {
+    "pdf": "https://content.openalex.org/works/W2922903482.pdf",
+    "grobid_xml": "https://content.openalex.org/works/W2922903482.grobid-xml"
+  },
+  "referenced_works_count": 8,
+  "referenced_works": [
+    "https://openalex.org/W2006558343",
+    "https://openalex.org/W2023509749",
+    "https://openalex.org/W2062536681",
+    "https://openalex.org/W2067638638",
+    "https://openalex.org/W2089447324",
+    "https://openalex.org/W2883023246",
+    "https://openalex.org/W3123021420",
+    "https://openalex.org/W3123880321"
+  ],
+  "related_works": [
+    "https://openalex.org/W1507391374",
+    "https://openalex.org/W3089328266",
+    "https://openalex.org/W1975722309",
+    "https://openalex.org/W3124024737",
+    "https://openalex.org/W2056691577",
+    "https://openalex.org/W3122237629",
+    "https://openalex.org/W1995718701",
+    "https://openalex.org/W2918781159",
+    "https://openalex.org/W3123561687",
+    "https://openalex.org/W2026330770"
+  ],
+  "abstract_inverted_index": {
+    "We": [
+      0,
+      148
+    ],
+    "present": [
+      1
+    ],
+    "a": [
+      2,
+      75,
+      79,
+      116,
+      136,
+      199
+    ],
+    "framework": [
+      3,
+      37
+    ],
+    "for": [
+      4,
+      188
+    ],
+    "understanding": [
+      5
+    ],
+    "the": [
+      6,
+      29,
+      33,
+      39,
+      66,
+      84,
+      107,
+      125,
+      142,
+      151,
+      156,
+      176,
+      182,
+      193
+    ],
+    "effects": [
+      7,
+      101
+    ],
+    "of": [
+      8,
+      13,
+      35,
+      41,
+      49,
+      69,
+      74,
+      102,
+      109,
+      121,
+      128,
+      132,
+      135,
+      153,
+      159,
+      179,
+      206
+    ],
+    "automation": [
+      9,
+      81,
+      103,
+      162
+    ],
+    "and": [
+      10,
+      19,
+      45,
+      90,
+      139,
+      145,
+      163,
+      203
+    ],
+    "other": [
+      11
+    ],
+    "types": [
+      12
+    ],
+    "technological": [
+      14
+    ],
+    "changes": [
+      15,
+      24,
+      124,
+      154
+    ],
+    "on": [
+      16
+    ],
+    "labor": [
+      17,
+      57,
+      72,
+      85,
+      93,
+      114,
+      133,
+      143,
+      146
+    ],
+    "demand,": [
+      18
+    ],
+    "use": [
+      20
+    ],
+    "it": [
+      21,
+      60,
+      97
+    ],
+    "to": [
+      22,
+      43,
+      55,
+      161
+    ],
+    "interpret": [
+      23
+    ],
+    "in": [
+      25,
+      58,
+      87,
+      112,
+      130,
+      155,
+      192,
+      197,
+      209
+    ],
+    "US": [
+      26
+    ],
+    "employment": [
+      27,
+      180
+    ],
+    "over": [
+      28,
+      181
+    ],
+    "recent": [
+      30
+    ],
+    "past.": [
+      31
+    ],
+    "At": [
+      32
+    ],
+    "center": [
+      34
+    ],
+    "our": [
+      36
+    ],
+    "is": [
+      38,
+      186
+    ],
+    "allocation": [
+      40
+    ],
+    "tasks": [
+      42,
+      59,
+      111,
+      123
+    ],
+    "capital": [
+      44,
+      54
+    ],
+    "labor—the": [
+      46
+    ],
+    "task": [
+      47,
+      67,
+      126,
+      157
+    ],
+    "content": [
+      48,
+      68,
+      127,
+      158
+    ],
+    "production.": [
+      50
+    ],
+    "Automation,": [
+      51
+    ],
+    "which": [
+      52,
+      113
+    ],
+    "enables": [
+      53
+    ],
+    "replace": [
+      56
+    ],
+    "was": [
+      61
+    ],
+    "previously": [
+      62
+    ],
+    "engaged": [
+      63
+    ],
+    "in,": [
+      64
+    ],
+    "shifts": [
+      65
+    ],
+    "production": [
+      70,
+      129
+    ],
+    "against": [
+      71
+    ],
+    "because": [
+      73,
+      134
+    ],
+    "displacement": [
+      76,
+      194
+    ],
+    "effect.": [
+      77
+    ],
+    "As": [
+      78
+    ],
+    "result,": [
+      80
+    ],
+    "always": [
+      82,
+      140
+    ],
+    "reduces": [
+      83
+    ],
+    "share": [
+      86,
+      144
+    ],
+    "value": [
+      88
+    ],
+    "added": [
+      89
+    ],
+    "may": [
+      91
+    ],
+    "reduce": [
+      92
+    ],
+    "demand": [
+      94
+    ],
+    "even": [
+      95
+    ],
+    "as": [
+      96
+    ],
+    "raises": [
+      98,
+      141
+    ],
+    "productivity.": [
+      99
+    ],
+    "The": [
+      100,
+      119
+    ],
+    "are": [
+      104
+    ],
+    "counterbalanced": [
+      105
+    ],
+    "by": [
+      106,
+      189
+    ],
+    "creation": [
+      108
+    ],
+    "new": [
+      110,
+      122,
+      164
+    ],
+    "has": [
+      115
+    ],
+    "comparative": [
+      117
+    ],
+    "advantage.": [
+      118
+    ],
+    "introduction": [
+      120
+    ],
+    "favor": [
+      131
+    ],
+    "reinstatement": [
+      137,
+      201
+    ],
+    "effect,": [
+      138,
+      195,
+      202
+    ],
+    "demand.": [
+      147
+    ],
+    "show": [
+      149
+    ],
+    "how": [
+      150
+    ],
+    "role": [
+      152
+    ],
+    "production—due": [
+      160
+    ],
+    "tasks—can": [
+      165
+    ],
+    "be": [
+      166
+    ],
+    "inferred": [
+      167
+    ],
+    "from": [
+      168
+    ],
+    "industry-level": [
+      169
+    ],
+    "data.": [
+      170
+    ],
+    "Our": [
+      171
+    ],
+    "empirical": [
+      172
+    ],
+    "decomposition": [
+      173
+    ],
+    "suggests": [
+      174
+    ],
+    "that": [
+      175
+    ],
+    "slower": [
+      177,
+      204
+    ],
+    "growth": [
+      178,
+      205
+    ],
+    "last": [
+      183
+    ],
+    "three": [
+      184
+    ],
+    "decades": [
+      185
+    ],
+    "accounted": [
+      187
+    ],
+    "an": [
+      190
+    ],
+    "acceleration": [
+      191
+    ],
+    "especially": [
+      196
+    ],
+    "manufacturing,": [
+      198
+    ],
+    "weaker": [
+      200
+    ],
+    "productivity": [
+      207
+    ],
+    "than": [
+      208
+    ],
+    "previous": [
+      210
+    ],
+    "decades.": [
+      211
+    ]
+  },
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 363
+    },
+    {
+      "year": 2025,
+      "cited_by_count": 647
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 457
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 282
+    },
+    {
+      "year": 2022,
+      "cited_by_count": 208
+    },
+    {
+      "year": 2021,
+      "cited_by_count": 139
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 71
+    },
+    {
+      "year": 2019,
+      "cited_by_count": 22
+    },
+    {
+      "year": 2018,
+      "cited_by_count": 3
+    },
+    {
+      "year": 2017,
+      "cited_by_count": 2
+    },
+    {
+      "year": 2013,
+      "cited_by_count": 1
+    }
+  ],
+  "updated_date": "2026-07-02T09:51:11.867554",
+  "created_date": "2025-10-10T00:00:00"
+}

@@ -1,0 +1,122 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        6,
+        30
+      ]
+    ],
+    "date-time": "2026-06-30T22:57:50Z",
+    "timestamp": 1782860270676,
+    "version": "3.54.5"
+  },
+  "reference-count": 0,
+  "publisher": "International Monetary Fund (IMF)",
+  "issue": "001",
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2024,
+        1
+      ]
+    ]
+  },
+  "DOI": "10.5089/9798400262548.006",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2024,
+        1,
+        16
+      ]
+    ],
+    "date-time": "2024-01-16T17:52:46Z",
+    "timestamp": 1705427566000
+  },
+  "page": "1",
+  "source": "Crossref",
+  "is-referenced-by-count": 140,
+  "title": "Gen-AI",
+  "prefix": "10.5089",
+  "volume": "2024",
+  "author": [
+    {
+      "given": "Mauro",
+      "family": "Cazzaniga",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "3029",
+  "container-title": "Staff Discussion Notes",
+  "original-title": [],
+  "language": "en",
+  "deposited": {
+    "date-parts": [
+      [
+        2024,
+        1,
+        16
+      ]
+    ],
+    "date-time": "2024-01-16T17:52:48Z",
+    "timestamp": 1705427568000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://elibrary.imf.org/openurl?genre=journal&issn=2617-6750&volume=2024&issue=001&cid=542379-com-dsp-crossref"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2024,
+        1
+      ]
+    ]
+  },
+  "references-count": 0,
+  "journal-issue": {
+    "issue": "001",
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          1
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "006A001"
+  ],
+  "URL": "http://dx.doi.org/10.5089/9798400262548.006",
+  "relation": {},
+  "ISSN": [
+    "2617-6750"
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2024,
+        1
+      ]
+    ]
+  }
+}

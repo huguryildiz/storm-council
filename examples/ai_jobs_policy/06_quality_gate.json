@@ -8,7 +8,8 @@
     "Verdicts not individually reasoned: 43 evidence verdicts share one identical rationale (verification may be rubber-stamping).",
     "Open contradictions remain for human review: X-002, X-005, X-007, X-008",
     "Contradictions marked resolved without an evidence/move basis (not counted as handled): X-006",
-    "Verification did not push back: on a contested topic no evidence verdict is does_not_entail and no claim is unsupported."
+    "Verification did not push back: on a contested topic no evidence verdict is does_not_entail and no claim is unsupported.",
+    "Retrieval was rate-limited (retrieval_log shows a 429/throttle) — coverage is partial; treat absence claims as run-scoped, not established gaps."
   ],
   "coverage_score": 100,
   "traceability_score": 100,
@@ -16,7 +17,7 @@
   "argument_support_status": "not_checked",
   "contradiction_handling_score": 38,
   "recommendation_support_score": 100,
-  "retrieval_partial": false,
+  "retrieval_partial": true,
   "full_text_coverage": {
     "sources": {
       "full_text": 8,
@@ -32,5 +33,5 @@
     },
     "full_text_source_pct": 67
   },
-  "review_summary": "PASS_WITH_CAVEATS — 0 blocking, 1 major, 4 minor (computed by verify.py over 26 claims, 12 sources, 26 evidence records, 0 support packets, 43 evidence verdicts, 8 contradictions)."
+  "review_summary": "PASS_WITH_CAVEATS — 0 blocking, 1 major, 5 minor (computed by verify.py over 26 claims, 12 sources, 26 evidence records, 0 support packets, 43 evidence verdicts, 8 contradictions)."
 }

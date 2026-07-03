@@ -82,9 +82,12 @@ class HelperTest(unittest.TestCase):
 
 
 class BackwardCompatTest(unittest.TestCase):
-    def test_committed_example_remains_pass_with_caveats(self):
+    def test_committed_example_is_revise_after_recheck(self):
+        # network_flow_rl was downgraded to REVISE when a --recheck pass flagged
+        # S-002 as superseded (a version relation), weakening the claims it backs.
+        # Non-blocking: the downgrade is weakened support, not a hard gate.
         gate = verify_mod.verify(ROOT / "examples" / "network_flow_rl")
-        self.assertEqual(gate["status"], "PASS_WITH_CAVEATS")
+        self.assertEqual(gate["status"], "REVISE")
         self.assertEqual(gate["blocking_issues"], [])
 
     def test_v1_clean_run_passes(self):
@@ -803,12 +806,14 @@ class SourceClassIntegrityTest(unittest.TestCase):
             gate = verify_mod.verify(base)
             self.assertFalse(any("run-log provenance" in m for m in gate["major_issues"]))
 
-    def test_committed_examples_stay_pass_with_caveats(self):
-        # The backfilled example bundles raise the run-log-only major but the
-        # verdict tier must remain PASS_WITH_CAVEATS.
-        for name in ("network_flow_rl", "ai_jobs_policy"):
+    def test_committed_examples_keep_run_log_major(self):
+        # The backfilled example bundles raise the run-log-only major. ai_jobs_policy
+        # stays PASS_WITH_CAVEATS; network_flow_rl is REVISE after a --recheck flagged
+        # S-002 superseded. Either way the run-log-provenance major must persist.
+        expected = {"network_flow_rl": "REVISE", "ai_jobs_policy": "PASS_WITH_CAVEATS"}
+        for name, status in expected.items():
             gate = verify_mod.verify(ROOT / "examples" / name)
-            self.assertEqual(gate["status"], "PASS_WITH_CAVEATS", name)
+            self.assertEqual(gate["status"], status, name)
             self.assertTrue(any("run-log provenance" in m for m in gate["major_issues"]), name)
 
 
@@ -1732,9 +1737,10 @@ class WorkflowHonestyAdvisoryTest(unittest.TestCase):
 
     def test_advisories_stay_minor_on_committed_example(self):
         # The committed example has no retrieval_log / support packets, so the new
-        # advisories must not change its verdict or emit a partial-retrieval flag.
+        # advisories must not emit a partial-retrieval flag or add a blocking issue.
+        # (The REVISE tier itself comes from S-002's supersession, not these advisories.)
         gate = verify_mod.verify(ROOT / "examples" / "network_flow_rl")
-        self.assertEqual(gate["status"], "PASS_WITH_CAVEATS")
+        self.assertEqual(gate["status"], "REVISE")
         self.assertEqual(gate["blocking_issues"], [])
         self.assertFalse(gate["retrieval_partial"])
 
@@ -1787,9 +1793,11 @@ class FullTextCoverageTest(unittest.TestCase):
             self.assertEqual(ftc["full_text_source_pct"], 0)
 
     def test_committed_example_verdict_unchanged(self):
+        # The full_text_coverage block is advisory-only: it must not move the verdict.
+        # network_flow_rl's tier is REVISE (from S-002 supersession), set independently.
         gate = verify_mod.verify(ROOT / "examples" / "network_flow_rl")
         self.assertIn("full_text_coverage", gate)
-        self.assertEqual(gate["status"], "PASS_WITH_CAVEATS")
+        self.assertEqual(gate["status"], "REVISE")
 
 
 if __name__ == "__main__":

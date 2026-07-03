@@ -416,7 +416,7 @@
       "recommendation": 100
     },
     "argument_support_status": "not_checked",
-    "retrieval_partial": false,
+    "retrieval_partial": true,
     "blocking": [],
     "major": [
       "Supported claims rest only on run-log provenance (no external source): C-026"
@@ -425,7 +425,8 @@
       "Verdicts not individually reasoned: 43 evidence verdicts share one identical rationale (verification may be rubber-stamping).",
       "Open contradictions remain for human review: X-002, X-005, X-007, X-008",
       "Contradictions marked resolved without an evidence/move basis (not counted as handled): X-006",
-      "Verification did not push back: on a contested topic no evidence verdict is does_not_entail and no claim is unsupported."
+      "Verification did not push back: on a contested topic no evidence verdict is does_not_entail and no claim is unsupported.",
+      "Retrieval was rate-limited (retrieval_log shows a 429/throttle) — coverage is partial; treat absence claims as run-scoped, not established gaps."
     ]
   }
 }

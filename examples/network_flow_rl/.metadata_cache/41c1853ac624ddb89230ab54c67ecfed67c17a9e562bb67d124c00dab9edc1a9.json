@@ -1,0 +1,801 @@
+{
+  "id": "https://openalex.org/W4386385565",
+  "doi": "https://doi.org/10.1145/3603269.3604857",
+  "title": "Teal: Learning-Accelerated Optimization of WAN Traffic Engineering",
+  "display_name": "Teal: Learning-Accelerated Optimization of WAN Traffic Engineering",
+  "publication_year": 2023,
+  "publication_date": "2023-09-01",
+  "ids": {
+    "openalex": "https://openalex.org/W4386385565",
+    "doi": "https://doi.org/10.1145/3603269.3604857"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1145/3603269.3604857",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1145/3603269.3604857",
+    "pdf_url": null,
+    "source": null,
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the ACM SIGCOMM 2023 Conference",
+    "raw_type": "proceedings-article"
+  },
+  "type": "article",
+  "indexed_in": [
+    "crossref"
+  ],
+  "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5065947399",
+        "display_name": "Zhiying Xu",
+        "orcid": "https://orcid.org/0000-0002-5326-6908"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I2801851002",
+          "display_name": "Harvard University Press",
+          "ror": "https://ror.org/006v7bf86",
+          "country_code": "US",
+          "type": "other",
+          "lineage": [
+            "https://openalex.org/I136199984",
+            "https://openalex.org/I2801851002"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Zhiying Xu",
+      "raw_affiliation_strings": [
+        "Harvard University, Cambridge, United States of America"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-5326-6908",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Harvard University, Cambridge, United States of America",
+          "institution_ids": [
+            "https://openalex.org/I2801851002"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5012964991",
+        "display_name": "Francis Y. Yan",
+        "orcid": "https://orcid.org/0000-0002-2123-4258"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I1290206253",
+          "display_name": "Microsoft (United States)",
+          "ror": "https://ror.org/00d0nc645",
+          "country_code": "US",
+          "type": "company",
+          "lineage": [
+            "https://openalex.org/I1290206253"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Francis Y. Yan",
+      "raw_affiliation_strings": [
+        "Microsoft Research, Redmond, United States of America"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-2123-4258",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Microsoft Research, Redmond, United States of America",
+          "institution_ids": [
+            "https://openalex.org/I1290206253"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5071694147",
+        "display_name": "Rachee Singh",
+        "orcid": "https://orcid.org/0000-0002-8118-3026"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I205783295",
+          "display_name": "Cornell University",
+          "ror": "https://ror.org/05bnh6r87",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I205783295"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Rachee Singh",
+      "raw_affiliation_strings": [
+        "Cornell University, Ithaca, United States of America"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-8118-3026",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Cornell University, Ithaca, United States of America",
+          "institution_ids": [
+            "https://openalex.org/I205783295"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5090130877",
+        "display_name": "Justin Chiu",
+        "orcid": "https://orcid.org/0009-0000-9304-216X"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I205783295",
+          "display_name": "Cornell University",
+          "ror": "https://ror.org/05bnh6r87",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I205783295"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Justin T. Chiu",
+      "raw_affiliation_strings": [
+        "Cornell University, NYC, USA"
+      ],
+      "raw_orcid": "https://orcid.org/0009-0000-9304-216X",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Cornell University, NYC, USA",
+          "institution_ids": [
+            "https://openalex.org/I205783295"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5062546146",
+        "display_name": "Alexander M. Rush",
+        "orcid": "https://orcid.org/0000-0002-9900-1606"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I205783295",
+          "display_name": "Cornell University",
+          "ror": "https://ror.org/05bnh6r87",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I205783295"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Alexander M. Rush",
+      "raw_affiliation_strings": [
+        "Cornell University, NYC, USA"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-9900-1606",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Cornell University, NYC, USA",
+          "institution_ids": [
+            "https://openalex.org/I205783295"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": "https://openalex.org/A5035157838",
+        "display_name": "Minlan Yu",
+        "orcid": "https://orcid.org/0000-0002-2381-0212"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I2801851002",
+          "display_name": "Harvard University Press",
+          "ror": "https://ror.org/006v7bf86",
+          "country_code": "US",
+          "type": "other",
+          "lineage": [
+            "https://openalex.org/I136199984",
+            "https://openalex.org/I2801851002"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Minlan Yu",
+      "raw_affiliation_strings": [
+        "Harvard University, Cambridge, United States of America"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-2381-0212",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Harvard University, Cambridge, United States of America",
+          "institution_ids": [
+            "https://openalex.org/I2801851002"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 1,
+  "institutions_distinct_count": 6,
+  "corresponding_author_ids": [],
+  "corresponding_institution_ids": [],
+  "apc_list": null,
+  "apc_paid": null,
+  "fwci": 13.9261,
+  "has_fulltext": false,
+  "cited_by_count": 74,
+  "citation_normalized_percentile": {
+    "value": 0.99215266,
+    "is_in_top_1_percent": true,
+    "is_in_top_10_percent": true
+  },
+  "cited_by_percentile_year": {
+    "min": 97,
+    "max": 100
+  },
+  "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": "378",
+    "last_page": "393"
+  },
+  "is_retracted": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T10714",
+    "display_name": "Software-Defined Networks and 5G",
+    "score": 1.0,
+    "subfield": {
+      "id": "https://openalex.org/subfields/1705",
+      "display_name": "Computer Networks and Communications"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/17",
+      "display_name": "Computer Science"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T10714",
+      "display_name": "Software-Defined Networks and 5G",
+      "score": 1.0,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1705",
+        "display_name": "Computer Networks and Communications"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10138",
+      "display_name": "Network Traffic and Congestion Control",
+      "score": 0.9990000128746033,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1705",
+        "display_name": "Computer Networks and Communications"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10847",
+      "display_name": "Advanced Optical Network Technologies",
+      "score": 0.9988999962806702,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2208",
+        "display_name": "Electrical and Electronic Engineering"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/22",
+        "display_name": "Engineering"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/computer-science",
+      "display_name": "Computer science",
+      "score": 0.7698534727096558
+    },
+    {
+      "id": "https://openalex.org/keywords/cloud-computing",
+      "display_name": "Cloud computing",
+      "score": 0.6605226993560791
+    },
+    {
+      "id": "https://openalex.org/keywords/distributed-computing",
+      "display_name": "Distributed computing",
+      "score": 0.5906929969787598
+    },
+    {
+      "id": "https://openalex.org/keywords/traffic-engineering",
+      "display_name": "Traffic engineering",
+      "score": 0.5560879111289978
+    },
+    {
+      "id": "https://openalex.org/keywords/acceleration",
+      "display_name": "Acceleration",
+      "score": 0.5285075306892395
+    },
+    {
+      "id": "https://openalex.org/keywords/scale",
+      "display_name": "Scale (ratio)",
+      "score": 0.4343968629837036
+    },
+    {
+      "id": "https://openalex.org/keywords/optimization-problem",
+      "display_name": "Optimization problem",
+      "score": 0.41181617975234985
+    },
+    {
+      "id": "https://openalex.org/keywords/mathematical-optimization",
+      "display_name": "Mathematical optimization",
+      "score": 0.3689550757408142
+    },
+    {
+      "id": "https://openalex.org/keywords/computer-network",
+      "display_name": "Computer network",
+      "score": 0.3283323645591736
+    },
+    {
+      "id": "https://openalex.org/keywords/algorithm",
+      "display_name": "Algorithm",
+      "score": 0.0816473662853241
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C41008148",
+      "wikidata": "https://www.wikidata.org/wiki/Q21198",
+      "display_name": "Computer science",
+      "level": 0,
+      "score": 0.7698534727096558
+    },
+    {
+      "id": "https://openalex.org/C79974875",
+      "wikidata": "https://www.wikidata.org/wiki/Q483639",
+      "display_name": "Cloud computing",
+      "level": 2,
+      "score": 0.6605226993560791
+    },
+    {
+      "id": "https://openalex.org/C120314980",
+      "wikidata": "https://www.wikidata.org/wiki/Q180634",
+      "display_name": "Distributed computing",
+      "level": 1,
+      "score": 0.5906929969787598
+    },
+    {
+      "id": "https://openalex.org/C16160715",
+      "wikidata": "https://www.wikidata.org/wiki/Q1640676",
+      "display_name": "Traffic engineering",
+      "level": 2,
+      "score": 0.5560879111289978
+    },
+    {
+      "id": "https://openalex.org/C117896860",
+      "wikidata": "https://www.wikidata.org/wiki/Q11376",
+      "display_name": "Acceleration",
+      "level": 2,
+      "score": 0.5285075306892395
+    },
+    {
+      "id": "https://openalex.org/C2778755073",
+      "wikidata": "https://www.wikidata.org/wiki/Q10858537",
+      "display_name": "Scale (ratio)",
+      "level": 2,
+      "score": 0.4343968629837036
+    },
+    {
+      "id": "https://openalex.org/C137836250",
+      "wikidata": "https://www.wikidata.org/wiki/Q984063",
+      "display_name": "Optimization problem",
+      "level": 2,
+      "score": 0.41181617975234985
+    },
+    {
+      "id": "https://openalex.org/C126255220",
+      "wikidata": "https://www.wikidata.org/wiki/Q141495",
+      "display_name": "Mathematical optimization",
+      "level": 1,
+      "score": 0.3689550757408142
+    },
+    {
+      "id": "https://openalex.org/C31258907",
+      "wikidata": "https://www.wikidata.org/wiki/Q1301371",
+      "display_name": "Computer network",
+      "level": 1,
+      "score": 0.3283323645591736
+    },
+    {
+      "id": "https://openalex.org/C11413529",
+      "wikidata": "https://www.wikidata.org/wiki/Q8366",
+      "display_name": "Algorithm",
+      "level": 1,
+      "score": 0.0816473662853241
+    },
+    {
+      "id": "https://openalex.org/C62520636",
+      "wikidata": "https://www.wikidata.org/wiki/Q944",
+      "display_name": "Quantum mechanics",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C111919701",
+      "wikidata": "https://www.wikidata.org/wiki/Q9135",
+      "display_name": "Operating system",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C33923547",
+      "wikidata": "https://www.wikidata.org/wiki/Q395",
+      "display_name": "Mathematics",
+      "level": 0,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C74650414",
+      "wikidata": "https://www.wikidata.org/wiki/Q11397",
+      "display_name": "Classical mechanics",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C121332964",
+      "wikidata": "https://www.wikidata.org/wiki/Q413",
+      "display_name": "Physics",
+      "level": 0,
+      "score": 0.0
+    }
+  ],
+  "mesh": [],
+  "locations_count": 1,
+  "locations": [
+    {
+      "id": "doi:10.1145/3603269.3604857",
+      "is_oa": false,
+      "landing_page_url": "https://doi.org/10.1145/3603269.3604857",
+      "pdf_url": null,
+      "source": null,
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Proceedings of the ACM SIGCOMM 2023 Conference",
+      "raw_type": "proceedings-article"
+    }
+  ],
+  "best_oa_location": null,
+  "sustainable_development_goals": [],
+  "awards": [
+    {
+      "id": "https://openalex.org/G4598397689",
+      "display_name": "CNS Core: Medium: Approximation and Randomization in the Programmable Data Plane",
+      "funder_award_id": "2107078",
+      "funder_id": "https://openalex.org/F4320306076",
+      "funder_display_name": "National Science Foundation"
+    }
+  ],
+  "funders": [
+    {
+      "id": "https://openalex.org/F4320306076",
+      "display_name": "National Science Foundation",
+      "ror": "https://ror.org/021nxhr62"
+    }
+  ],
+  "has_content": {
+    "grobid_xml": false,
+    "pdf": false
+  },
+  "content_urls": null,
+  "referenced_works_count": 54,
+  "referenced_works": [
+    "https://openalex.org/W95608104",
+    "https://openalex.org/W1669104078",
+    "https://openalex.org/W2099119623",
+    "https://openalex.org/W2117595194",
+    "https://openalex.org/W2118404561",
+    "https://openalex.org/W2145858411",
+    "https://openalex.org/W2155027007",
+    "https://openalex.org/W2157104063",
+    "https://openalex.org/W2157444450",
+    "https://openalex.org/W2161061197",
+    "https://openalex.org/W2165030634",
+    "https://openalex.org/W2395575420",
+    "https://openalex.org/W2414504425",
+    "https://openalex.org/W2476411542",
+    "https://openalex.org/W2492794003",
+    "https://openalex.org/W2743636887",
+    "https://openalex.org/W2768254111",
+    "https://openalex.org/W2782675250",
+    "https://openalex.org/W2887715205",
+    "https://openalex.org/W2907492528",
+    "https://openalex.org/W2914721378",
+    "https://openalex.org/W2946348792",
+    "https://openalex.org/W2950094539",
+    "https://openalex.org/W2970971581",
+    "https://openalex.org/W2973863646",
+    "https://openalex.org/W2975425489",
+    "https://openalex.org/W2982627017",
+    "https://openalex.org/W2998113761",
+    "https://openalex.org/W3006895970",
+    "https://openalex.org/W3019817166",
+    "https://openalex.org/W3030846862",
+    "https://openalex.org/W3048783198",
+    "https://openalex.org/W3081583143",
+    "https://openalex.org/W3102762136",
+    "https://openalex.org/W3103263926",
+    "https://openalex.org/W3111451340",
+    "https://openalex.org/W3139047626",
+    "https://openalex.org/W3176360194",
+    "https://openalex.org/W3196433188",
+    "https://openalex.org/W3198212763",
+    "https://openalex.org/W3203600045",
+    "https://openalex.org/W4236202168",
+    "https://openalex.org/W4292363360",
+    "https://openalex.org/W4308966099",
+    "https://openalex.org/W4322358105",
+    "https://openalex.org/W6674709125",
+    "https://openalex.org/W6675079795",
+    "https://openalex.org/W6683195989",
+    "https://openalex.org/W6736685754",
+    "https://openalex.org/W6737849119",
+    "https://openalex.org/W6742782355",
+    "https://openalex.org/W6799766414",
+    "https://openalex.org/W6998637822",
+    "https://openalex.org/W7006157906"
+  ],
+  "related_works": [
+    "https://openalex.org/W4244478748",
+    "https://openalex.org/W4223488648",
+    "https://openalex.org/W2134969820",
+    "https://openalex.org/W2251605416",
+    "https://openalex.org/W1997222214",
+    "https://openalex.org/W2560439919",
+    "https://openalex.org/W4389340727",
+    "https://openalex.org/W3150465815",
+    "https://openalex.org/W2802581102",
+    "https://openalex.org/W4205786897"
+  ],
+  "abstract_inverted_index": {
+    "The": [
+      0
+    ],
+    "rapid": [
+      1
+    ],
+    "expansion": [
+      2
+    ],
+    "of": [
+      3
+    ],
+    "global": [
+      4
+    ],
+    "cloud": [
+      5
+    ],
+    "wide-area": [
+      6
+    ],
+    "networks": [
+      7
+    ],
+    "(WANs)": [
+      8
+    ],
+    "has": [
+      9
+    ],
+    "posed": [
+      10
+    ],
+    "a": [
+      11
+    ],
+    "challenge": [
+      12
+    ],
+    "for": [
+      13
+    ],
+    "commercial": [
+      14
+    ],
+    "optimization": [
+      15,
+      32
+    ],
+    "engines": [
+      16
+    ],
+    "to": [
+      17,
+      41
+    ],
+    "efficiently": [
+      18
+    ],
+    "solve": [
+      19
+    ],
+    "network": [
+      20
+    ],
+    "traffic": [
+      21
+    ],
+    "engineering": [
+      22
+    ],
+    "(TE)": [
+      23
+    ],
+    "problems": [
+      24
+    ],
+    "at": [
+      25
+    ],
+    "scale.": [
+      26
+    ],
+    "Existing": [
+      27
+    ],
+    "acceleration": [
+      28
+    ],
+    "strategies": [
+      29
+    ],
+    "decompose": [
+      30
+    ],
+    "TE": [
+      31
+    ],
+    "into": [
+      33
+    ],
+    "concurrent": [
+      34
+    ],
+    "subproblems": [
+      35
+    ],
+    "but": [
+      36
+    ],
+    "realize": [
+      37
+    ],
+    "limited": [
+      38
+    ],
+    "parallelism": [
+      39
+    ],
+    "due": [
+      40
+    ],
+    "an": [
+      42
+    ],
+    "inherent": [
+      43
+    ],
+    "tradeoff": [
+      44
+    ],
+    "between": [
+      45
+    ],
+    "run": [
+      46
+    ],
+    "time": [
+      47
+    ],
+    "and": [
+      48
+    ],
+    "allocation": [
+      49
+    ],
+    "performance.": [
+      50
+    ]
+  },
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 5
+    },
+    {
+      "year": 2025,
+      "cited_by_count": 40
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 25
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 4
+    }
+  ],
+  "updated_date": "2026-06-22T08:00:12.763002",
+  "created_date": "2025-10-10T00:00:00"
+}

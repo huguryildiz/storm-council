@@ -1,0 +1,1096 @@
+{
+  "id": "https://openalex.org/W3153980883",
+  "doi": "https://doi.org/10.1093/restud/rdab019",
+  "title": "Should Robots Be Taxed?",
+  "display_name": "Should Robots Be Taxed?",
+  "publication_year": 2021,
+  "publication_date": "2021-04-09",
+  "ids": {
+    "openalex": "https://openalex.org/W3153980883",
+    "doi": "https://doi.org/10.1093/restud/rdab019",
+    "mag": "3153980883"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1093/restud/rdab019",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1093/restud/rdab019",
+    "pdf_url": "https://academic.oup.com/restud/advance-article-pdf/doi/10.1093/restud/rdab019/39282353/rdab019.pdf",
+    "source": {
+      "id": "https://openalex.org/S88935262",
+      "display_name": "The Review of Economic Studies",
+      "issn_l": "0034-6527",
+      "issn": [
+        "0034-6527",
+        "1467-937X"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "host_organization": "https://openalex.org/P4310311648",
+      "host_organization_name": "Oxford University Press",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310311648",
+        "https://openalex.org/P4310311647"
+      ],
+      "host_organization_lineage_names": [
+        "Oxford University Press",
+        "University of Oxford"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "The Review of Economic Studies",
+    "raw_type": "journal-article"
+  },
+  "type": "preprint",
+  "indexed_in": [
+    "crossref"
+  ],
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "bronze",
+    "oa_url": "https://academic.oup.com/restud/advance-article-pdf/doi/10.1093/restud/rdab019/39282353/rdab019.pdf",
+    "any_repository_has_fulltext": true
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5056433232",
+        "display_name": "João Guerreiro",
+        "orcid": "https://orcid.org/0000-0002-0952-8368"
+      },
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "raw_author_name": "Joao Guerreiro",
+      "raw_affiliation_strings": [
+        "Northwestern University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Northwestern University",
+          "institution_ids": []
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5102627651",
+        "display_name": "Sérgio Rebelo",
+        "orcid": "https://orcid.org/0000-0001-7097-8184"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I1279858714",
+          "display_name": "Center for Economic and Policy Research",
+          "ror": "https://ror.org/01vqjmx11",
+          "country_code": "US",
+          "type": "nonprofit",
+          "lineage": [
+            "https://openalex.org/I1279858714"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Sergio Rebelo",
+      "raw_affiliation_strings": [
+        "Northwestern University, NBER and CEPR",
+        "Northwestern University, NBER, and CEPR"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Northwestern University, NBER and CEPR",
+          "institution_ids": [
+            "https://openalex.org/I1279858714"
+          ]
+        },
+        {
+          "raw_affiliation_string": "Northwestern University, NBER, and CEPR",
+          "institution_ids": [
+            "https://openalex.org/I1279858714"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": "https://openalex.org/A5081593694",
+        "display_name": "Pedro Teles",
+        "orcid": "https://orcid.org/0000-0002-1352-4917"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I50310733",
+          "display_name": "Banco de Portugal",
+          "ror": "https://ror.org/05hz4mv11",
+          "country_code": "PT",
+          "type": "other",
+          "lineage": [
+            "https://openalex.org/I50310733"
+          ]
+        }
+      ],
+      "countries": [
+        "PT"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Pedro Teles",
+      "raw_affiliation_strings": [
+        "Banco de Portugal, Catolica-Lisbon School of Business & Economics, and CEPR"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Banco de Portugal, Catolica-Lisbon School of Business & Economics, and CEPR",
+          "institution_ids": [
+            "https://openalex.org/I50310733"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 2,
+  "institutions_distinct_count": 2,
+  "corresponding_author_ids": [],
+  "corresponding_institution_ids": [],
+  "apc_list": {
+    "value": 4535,
+    "currency": "GBP",
+    "value_usd": 5562
+  },
+  "apc_paid": null,
+  "fwci": 0.2908,
+  "has_fulltext": true,
+  "cited_by_count": 5,
+  "citation_normalized_percentile": {
+    "value": 0.7290577,
+    "is_in_top_1_percent": false,
+    "is_in_top_10_percent": false
+  },
+  "cited_by_percentile_year": {
+    "min": 89,
+    "max": 97
+  },
+  "biblio": {
+    "volume": "89",
+    "issue": "1",
+    "first_page": "279",
+    "last_page": "311"
+  },
+  "is_retracted": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T11770",
+    "display_name": "Fiscal Policy and Economic Growth",
+    "score": 0.9988999962806702,
+    "subfield": {
+      "id": "https://openalex.org/subfields/2002",
+      "display_name": "Economics and Econometrics"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/20",
+      "display_name": "Economics, Econometrics and Finance"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/2",
+      "display_name": "Social Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T11770",
+      "display_name": "Fiscal Policy and Economic Growth",
+      "score": 0.9988999962806702,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2002",
+        "display_name": "Economics and Econometrics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/20",
+        "display_name": "Economics, Econometrics and Finance"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T13387",
+      "display_name": "Politics, Economics, and Education Policy",
+      "score": 0.9900000095367432,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2002",
+        "display_name": "Economics and Econometrics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/20",
+        "display_name": "Economics, Econometrics and Finance"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T13825",
+      "display_name": "Economic Policies and Impacts",
+      "score": 0.9884999990463257,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2002",
+        "display_name": "Economics and Econometrics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/20",
+        "display_name": "Economics, Econometrics and Finance"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/robot",
+      "display_name": "Robot",
+      "score": 0.7045886516571045
+    },
+    {
+      "id": "https://openalex.org/keywords/economics",
+      "display_name": "Economics",
+      "score": 0.6232559680938721
+    },
+    {
+      "id": "https://openalex.org/keywords/inequality",
+      "display_name": "Inequality",
+      "score": 0.6048610210418701
+    },
+    {
+      "id": "https://openalex.org/keywords/automation",
+      "display_name": "Automation",
+      "score": 0.5960626006126404
+    },
+    {
+      "id": "https://openalex.org/keywords/microeconomics",
+      "display_name": "Microeconomics",
+      "score": 0.46721068024635315
+    },
+    {
+      "id": "https://openalex.org/keywords/ad-valorem-tax",
+      "display_name": "Ad valorem tax",
+      "score": 0.45998328924179077
+    },
+    {
+      "id": "https://openalex.org/keywords/income-tax",
+      "display_name": "Income tax",
+      "score": 0.4586408734321594
+    },
+    {
+      "id": "https://openalex.org/keywords/economic-inequality",
+      "display_name": "Economic inequality",
+      "score": 0.45226114988327026
+    },
+    {
+      "id": "https://openalex.org/keywords/compromise",
+      "display_name": "Compromise",
+      "score": 0.4423214793205261
+    },
+    {
+      "id": "https://openalex.org/keywords/public-economics",
+      "display_name": "Public economics",
+      "score": 0.410916268825531
+    },
+    {
+      "id": "https://openalex.org/keywords/labour-economics",
+      "display_name": "Labour economics",
+      "score": 0.3553662896156311
+    },
+    {
+      "id": "https://openalex.org/keywords/double-taxation",
+      "display_name": "Double taxation",
+      "score": 0.2985900640487671
+    },
+    {
+      "id": "https://openalex.org/keywords/computer-science",
+      "display_name": "Computer science",
+      "score": 0.29410094022750854
+    },
+    {
+      "id": "https://openalex.org/keywords/engineering",
+      "display_name": "Engineering",
+      "score": 0.23691189289093018
+    },
+    {
+      "id": "https://openalex.org/keywords/mathematics",
+      "display_name": "Mathematics",
+      "score": 0.09592044353485107
+    },
+    {
+      "id": "https://openalex.org/keywords/artificial-intelligence",
+      "display_name": "Artificial intelligence",
+      "score": 0.0840640664100647
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C90509273",
+      "wikidata": "https://www.wikidata.org/wiki/Q11012",
+      "display_name": "Robot",
+      "level": 2,
+      "score": 0.7045886516571045
+    },
+    {
+      "id": "https://openalex.org/C162324750",
+      "wikidata": "https://www.wikidata.org/wiki/Q8134",
+      "display_name": "Economics",
+      "level": 0,
+      "score": 0.6232559680938721
+    },
+    {
+      "id": "https://openalex.org/C45555294",
+      "wikidata": "https://www.wikidata.org/wiki/Q28113351",
+      "display_name": "Inequality",
+      "level": 2,
+      "score": 0.6048610210418701
+    },
+    {
+      "id": "https://openalex.org/C115901376",
+      "wikidata": "https://www.wikidata.org/wiki/Q184199",
+      "display_name": "Automation",
+      "level": 2,
+      "score": 0.5960626006126404
+    },
+    {
+      "id": "https://openalex.org/C175444787",
+      "wikidata": "https://www.wikidata.org/wiki/Q39072",
+      "display_name": "Microeconomics",
+      "level": 1,
+      "score": 0.46721068024635315
+    },
+    {
+      "id": "https://openalex.org/C55214782",
+      "wikidata": "https://www.wikidata.org/wiki/Q46257",
+      "display_name": "Ad valorem tax",
+      "level": 3,
+      "score": 0.45998328924179077
+    },
+    {
+      "id": "https://openalex.org/C165786947",
+      "wikidata": "https://www.wikidata.org/wiki/Q179222",
+      "display_name": "Income tax",
+      "level": 2,
+      "score": 0.4586408734321594
+    },
+    {
+      "id": "https://openalex.org/C513380476",
+      "wikidata": "https://www.wikidata.org/wiki/Q5055020",
+      "display_name": "Economic inequality",
+      "level": 3,
+      "score": 0.45226114988327026
+    },
+    {
+      "id": "https://openalex.org/C46355384",
+      "wikidata": "https://www.wikidata.org/wiki/Q726686",
+      "display_name": "Compromise",
+      "level": 2,
+      "score": 0.4423214793205261
+    },
+    {
+      "id": "https://openalex.org/C100001284",
+      "wikidata": "https://www.wikidata.org/wiki/Q2248246",
+      "display_name": "Public economics",
+      "level": 1,
+      "score": 0.410916268825531
+    },
+    {
+      "id": "https://openalex.org/C145236788",
+      "wikidata": "https://www.wikidata.org/wiki/Q28161",
+      "display_name": "Labour economics",
+      "level": 1,
+      "score": 0.3553662896156311
+    },
+    {
+      "id": "https://openalex.org/C51303962",
+      "wikidata": "https://www.wikidata.org/wiki/Q1242836",
+      "display_name": "Double taxation",
+      "level": 2,
+      "score": 0.2985900640487671
+    },
+    {
+      "id": "https://openalex.org/C41008148",
+      "wikidata": "https://www.wikidata.org/wiki/Q21198",
+      "display_name": "Computer science",
+      "level": 0,
+      "score": 0.29410094022750854
+    },
+    {
+      "id": "https://openalex.org/C127413603",
+      "wikidata": "https://www.wikidata.org/wiki/Q11023",
+      "display_name": "Engineering",
+      "level": 0,
+      "score": 0.23691189289093018
+    },
+    {
+      "id": "https://openalex.org/C33923547",
+      "wikidata": "https://www.wikidata.org/wiki/Q395",
+      "display_name": "Mathematics",
+      "level": 0,
+      "score": 0.09592044353485107
+    },
+    {
+      "id": "https://openalex.org/C154945302",
+      "wikidata": "https://www.wikidata.org/wiki/Q11660",
+      "display_name": "Artificial intelligence",
+      "level": 1,
+      "score": 0.0840640664100647
+    },
+    {
+      "id": "https://openalex.org/C78519656",
+      "wikidata": "https://www.wikidata.org/wiki/Q101333",
+      "display_name": "Mechanical engineering",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C144024400",
+      "wikidata": "https://www.wikidata.org/wiki/Q21201",
+      "display_name": "Sociology",
+      "level": 0,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C134306372",
+      "wikidata": "https://www.wikidata.org/wiki/Q7754",
+      "display_name": "Mathematical analysis",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C36289849",
+      "wikidata": "https://www.wikidata.org/wiki/Q34749",
+      "display_name": "Social science",
+      "level": 1,
+      "score": 0.0
+    }
+  ],
+  "mesh": [],
+  "locations_count": 7,
+  "locations": [
+    {
+      "id": "doi:10.1093/restud/rdab019",
+      "is_oa": true,
+      "landing_page_url": "https://doi.org/10.1093/restud/rdab019",
+      "pdf_url": "https://academic.oup.com/restud/advance-article-pdf/doi/10.1093/restud/rdab019/39282353/rdab019.pdf",
+      "source": {
+        "id": "https://openalex.org/S88935262",
+        "display_name": "The Review of Economic Studies",
+        "issn_l": "0034-6527",
+        "issn": [
+          "0034-6527",
+          "1467-937X"
+        ],
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": true,
+        "host_organization": "https://openalex.org/P4310311648",
+        "host_organization_name": "Oxford University Press",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310311648",
+          "https://openalex.org/P4310311647"
+        ],
+        "host_organization_lineage_names": [
+          "Oxford University Press",
+          "University of Oxford"
+        ],
+        "type": "journal"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "The Review of Economic Studies",
+      "raw_type": "journal-article"
+    },
+    {
+      "id": "pmh:oai:ddd.uab.cat:196778",
+      "is_oa": true,
+      "landing_page_url": "https://ddd.uab.cat/record/196778",
+      "pdf_url": "https://ddd.uab.cat/record/196778",
+      "source": {
+        "id": "https://openalex.org/S4306400380",
+        "display_name": "Dipòsit Digital de Documents de la UAB (Universitat Autònoma de Barcelona)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I123044942",
+        "host_organization_name": "Universitat Autònoma de Barcelona",
+        "host_organization_lineage": [
+          "https://openalex.org/I123044942"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "other-oa",
+      "license_id": "https://openalex.org/licenses/other-oa",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "",
+      "raw_type": "Working paper"
+    },
+    {
+      "id": "pmh:oai:recercat.cat:2072/318788",
+      "is_oa": true,
+      "landing_page_url": "http://hdl.handle.net/10230/34457",
+      "pdf_url": "http://hdl.handle.net/10230/34457",
+      "source": {
+        "id": "https://openalex.org/S4306402147",
+        "display_name": "RECERCAT (Consorci de Serveis Universitaris de Catalunya)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I4210090028",
+        "host_organization_name": "Consorci de Serveis Universitaris de Catalunya",
+        "host_organization_lineage": [
+          "https://openalex.org/I4210090028"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "other-oa",
+      "license_id": "https://openalex.org/licenses/other-oa",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "",
+      "raw_type": "info:eu-repo/semantics/workingPaper"
+    },
+    {
+      "id": "pmh:oai:RePEc:cpr:ceprdp:12238",
+      "is_oa": false,
+      "landing_page_url": "http://www.cepr.org/active/publications/discussion_papers/dp.php?dpno=12238",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401271",
+        "display_name": "RePEc: Research Papers in Economics",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I77793887",
+        "host_organization_name": "Federal Reserve Bank of St. Louis",
+        "host_organization_lineage": [
+          "https://openalex.org/I77793887"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "preprint"
+    },
+    {
+      "id": "pmh:oai:RePEc:nbr:nberwo:23806",
+      "is_oa": false,
+      "landing_page_url": null,
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401271",
+        "display_name": "RePEc: Research Papers in Economics",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I77793887",
+        "host_organization_name": "Federal Reserve Bank of St. Louis",
+        "host_organization_lineage": [
+          "https://openalex.org/I77793887"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "preprint"
+    },
+    {
+      "id": "pmh:oai:RePEc:oup:restud:v:89:y:2022:i:1:p:279-311.",
+      "is_oa": false,
+      "landing_page_url": "http://hdl.handle.net/10.1093/restud/rdab019",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401271",
+        "display_name": "RePEc: Research Papers in Economics",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I77793887",
+        "host_organization_name": "Federal Reserve Bank of St. Louis",
+        "host_organization_lineage": [
+          "https://openalex.org/I77793887"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "article"
+    },
+    {
+      "id": "pmh:oai:repositorio.ucp.pt:10400.14/36577",
+      "is_oa": true,
+      "landing_page_url": "http://hdl.handle.net/10400.14/36577",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306402433",
+        "display_name": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "other-oa",
+      "license_id": "https://openalex.org/licenses/other-oa",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "journal article"
+    }
+  ],
+  "best_oa_location": {
+    "id": "doi:10.1093/restud/rdab019",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1093/restud/rdab019",
+    "pdf_url": "https://academic.oup.com/restud/advance-article-pdf/doi/10.1093/restud/rdab019/39282353/rdab019.pdf",
+    "source": {
+      "id": "https://openalex.org/S88935262",
+      "display_name": "The Review of Economic Studies",
+      "issn_l": "0034-6527",
+      "issn": [
+        "0034-6527",
+        "1467-937X"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "host_organization": "https://openalex.org/P4310311648",
+      "host_organization_name": "Oxford University Press",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310311648",
+        "https://openalex.org/P4310311647"
+      ],
+      "host_organization_lineage_names": [
+        "Oxford University Press",
+        "University of Oxford"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "The Review of Economic Studies",
+    "raw_type": "journal-article"
+  },
+  "sustainable_development_goals": [
+    {
+      "score": 0.7699999809265137,
+      "id": "https://metadata.un.org/sdg/1",
+      "display_name": "No poverty"
+    }
+  ],
+  "awards": [
+    {
+      "id": "https://openalex.org/G6055218902",
+      "display_name": "A Dynamic Economic and Monetary Union",
+      "funder_award_id": "649396",
+      "funder_id": "https://openalex.org/F4320320300",
+      "funder_display_name": "European Commission"
+    },
+    {
+      "id": "https://openalex.org/G7842005466",
+      "display_name": null,
+      "funder_award_id": "Horizon 2020",
+      "funder_id": "https://openalex.org/F4320320300",
+      "funder_display_name": "European Commission"
+    }
+  ],
+  "funders": [
+    {
+      "id": "https://openalex.org/F4320320300",
+      "display_name": "European Commission",
+      "ror": "https://ror.org/00k4n6c32"
+    },
+    {
+      "id": "https://openalex.org/F4320334779",
+      "display_name": "Fundação para a Ciência e a Tecnologia",
+      "ror": "https://ror.org/00snfqn58"
+    }
+  ],
+  "has_content": {
+    "pdf": true,
+    "grobid_xml": true
+  },
+  "content_urls": {
+    "pdf": "https://content.openalex.org/works/W3153980883.pdf",
+    "grobid_xml": "https://content.openalex.org/works/W3153980883.grobid-xml"
+  },
+  "referenced_works_count": 52,
+  "referenced_works": [
+    "https://openalex.org/W112034175",
+    "https://openalex.org/W1564926856",
+    "https://openalex.org/W1710068425",
+    "https://openalex.org/W1980544129",
+    "https://openalex.org/W2000952798",
+    "https://openalex.org/W2003495498",
+    "https://openalex.org/W2005262825",
+    "https://openalex.org/W2036230917",
+    "https://openalex.org/W2048838151",
+    "https://openalex.org/W2058579243",
+    "https://openalex.org/W2078579738",
+    "https://openalex.org/W2083818924",
+    "https://openalex.org/W2089087496",
+    "https://openalex.org/W2112054233",
+    "https://openalex.org/W2117735259",
+    "https://openalex.org/W2118638744",
+    "https://openalex.org/W2127238399",
+    "https://openalex.org/W2133599527",
+    "https://openalex.org/W2138992063",
+    "https://openalex.org/W2145126829",
+    "https://openalex.org/W2166568676",
+    "https://openalex.org/W2168838273",
+    "https://openalex.org/W2180308125",
+    "https://openalex.org/W2259948959",
+    "https://openalex.org/W2271709013",
+    "https://openalex.org/W2299321323",
+    "https://openalex.org/W2565589711",
+    "https://openalex.org/W2625719715",
+    "https://openalex.org/W2783386352",
+    "https://openalex.org/W2892380133",
+    "https://openalex.org/W2893190778",
+    "https://openalex.org/W2922903482",
+    "https://openalex.org/W2985688480",
+    "https://openalex.org/W3019462292",
+    "https://openalex.org/W3021644002",
+    "https://openalex.org/W3121144466",
+    "https://openalex.org/W3121179969",
+    "https://openalex.org/W3122924543",
+    "https://openalex.org/W3123275472",
+    "https://openalex.org/W3124404638",
+    "https://openalex.org/W3124630894",
+    "https://openalex.org/W3124869892",
+    "https://openalex.org/W3125006894",
+    "https://openalex.org/W4231059206",
+    "https://openalex.org/W4299318632",
+    "https://openalex.org/W6607514868",
+    "https://openalex.org/W6633117799",
+    "https://openalex.org/W6656389952",
+    "https://openalex.org/W6675995790",
+    "https://openalex.org/W6754547789",
+    "https://openalex.org/W6888010739",
+    "https://openalex.org/W7051293031"
+  ],
+  "related_works": [
+    "https://openalex.org/W3188377703",
+    "https://openalex.org/W2901812508",
+    "https://openalex.org/W2911452216",
+    "https://openalex.org/W2380700799",
+    "https://openalex.org/W3189750696",
+    "https://openalex.org/W3124496843",
+    "https://openalex.org/W2910096374",
+    "https://openalex.org/W277629964",
+    "https://openalex.org/W2142437114",
+    "https://openalex.org/W3123470170",
+    "https://openalex.org/W2557684414",
+    "https://openalex.org/W30585908",
+    "https://openalex.org/W3122703844",
+    "https://openalex.org/W2100255802",
+    "https://openalex.org/W1025890186",
+    "https://openalex.org/W3195034326",
+    "https://openalex.org/W3202581323",
+    "https://openalex.org/W3019462292",
+    "https://openalex.org/W2073604579",
+    "https://openalex.org/W3131764013"
+  ],
+  "abstract_inverted_index": {
+    "Abstract": [
+      0
+    ],
+    "Using": [
+      1
+    ],
+    "a": [
+      2,
+      24,
+      33
+    ],
+    "quantitative": [
+      3
+    ],
+    "model": [
+      4
+    ],
+    "that": [
+      5,
+      50
+    ],
+    "features": [
+      6
+    ],
+    "technical": [
+      7
+    ],
+    "progress": [
+      8
+    ],
+    "in": [
+      9,
+      27,
+      36,
+      45,
+      74
+    ],
+    "automation": [
+      10,
+      28
+    ],
+    "and": [
+      11
+    ],
+    "endogenous": [
+      12
+    ],
+    "skill": [
+      13
+    ],
+    "choice,": [
+      14
+    ],
+    "we": [
+      15
+    ],
+    "show": [
+      16
+    ],
+    "that,": [
+      17
+    ],
+    "given": [
+      18
+    ],
+    "the": [
+      19,
+      41,
+      58,
+      75
+    ],
+    "current": [
+      20,
+      59
+    ],
+    "U.S.": [
+      21
+    ],
+    "tax": [
+      22,
+      43,
+      55
+    ],
+    "system,": [
+      23
+    ],
+    "sustained": [
+      25
+    ],
+    "fall": [
+      26
+    ],
+    "costs": [
+      29
+    ],
+    "can": [
+      30,
+      65
+    ],
+    "lead": [
+      31
+    ],
+    "to": [
+      32,
+      54,
+      69
+    ],
+    "massive": [
+      34
+    ],
+    "rise": [
+      35
+    ],
+    "income": [
+      37
+    ],
+    "inequality.": [
+      38
+    ],
+    "We": [
+      39,
+      48
+    ],
+    "characterize": [
+      40
+    ],
+    "optimal": [
+      42,
+      53,
+      82
+    ],
+    "system": [
+      44
+    ],
+    "this": [
+      46
+    ],
+    "model.": [
+      47
+    ],
+    "find": [
+      49
+    ],
+    "it": [
+      51
+    ],
+    "is": [
+      52
+    ],
+    "robots": [
+      56
+    ],
+    "while": [
+      57
+    ],
+    "generations": [
+      60
+    ],
+    "of": [
+      61
+    ],
+    "routine": [
+      62
+    ],
+    "workers,": [
+      63
+    ],
+    "who": [
+      64
+    ],
+    "no": [
+      66
+    ],
+    "longer": [
+      67
+    ],
+    "move": [
+      68
+    ],
+    "non-routine": [
+      70
+    ],
+    "occupations,": [
+      71
+    ],
+    "are": [
+      72,
+      85
+    ],
+    "active": [
+      73
+    ],
+    "labour": [
+      76
+    ],
+    "force.": [
+      77
+    ],
+    "Once": [
+      78
+    ],
+    "these": [
+      79
+    ],
+    "workers": [
+      80
+    ],
+    "retire,": [
+      81
+    ],
+    "robot": [
+      83
+    ],
+    "taxes": [
+      84
+    ],
+    "zero.": [
+      86
+    ]
+  },
+  "counts_by_year": [
+    {
+      "year": 2021,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2018,
+      "cited_by_count": 3
+    }
+  ],
+  "updated_date": "2026-07-02T09:51:11.867554",
+  "created_date": "2025-10-10T00:00:00"
+}

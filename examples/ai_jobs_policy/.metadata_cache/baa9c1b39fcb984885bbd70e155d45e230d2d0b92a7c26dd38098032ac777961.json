@@ -1,0 +1,1139 @@
+{
+  "id": "https://openalex.org/W3019462292",
+  "doi": "https://doi.org/10.3386/w27052",
+  "title": "Does the US Tax Code Favor Automation?",
+  "display_name": "Does the US Tax Code Favor Automation?",
+  "publication_year": 2020,
+  "publication_date": "2020-04-01",
+  "ids": {
+    "openalex": "https://openalex.org/W3019462292",
+    "doi": "https://doi.org/10.3386/w27052",
+    "mag": "3019462292"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.3386/w27052",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3386/w27052",
+    "pdf_url": "https://doi.org/10.3386/w27052",
+    "source": {
+      "id": "https://openalex.org/S2809516038",
+      "display_name": "National Bureau of Economic Research",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization": null,
+      "host_organization_name": null,
+      "host_organization_lineage": [
+        "https://openalex.org/P4322614461"
+      ],
+      "host_organization_lineage_names": [
+        "National Bureau of Economic Research"
+      ],
+      "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "National Bureau of Economic Research",
+    "raw_type": "report"
+  },
+  "type": "report",
+  "indexed_in": [
+    "crossref"
+  ],
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "green",
+    "oa_url": "https://doi.org/10.3386/w27052",
+    "any_repository_has_fulltext": true
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5012301204",
+        "display_name": "Daron Acemoğlu",
+        "orcid": null
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I111088046",
+          "display_name": "Boston University",
+          "ror": "https://ror.org/05qwgg493",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I111088046"
+          ]
+        },
+        {
+          "id": "https://openalex.org/I1321305853",
+          "display_name": "National Bureau of Economic Research",
+          "ror": "https://ror.org/04grmx538",
+          "country_code": "US",
+          "type": "nonprofit",
+          "lineage": [
+            "https://openalex.org/I1321305853"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Daron Acemoglu",
+      "raw_affiliation_strings": [
+        "Department of Economics MIT 50 Memorial Drive Cambridge, MA 02142-1347 and NBER",
+        "NATIONAL BUREAU OF ECONOMIC RESEARCH 1050 Massachusetts Avenue Cambridge, MA 02138",
+        "Department of Economics Boston University 270 Bay State Rd Boston, MA 02215 and Cowles Foundation,"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Economics MIT 50 Memorial Drive Cambridge, MA 02142-1347 and NBER",
+          "institution_ids": []
+        },
+        {
+          "raw_affiliation_string": "NATIONAL BUREAU OF ECONOMIC RESEARCH 1050 Massachusetts Avenue Cambridge, MA 02138",
+          "institution_ids": [
+            "https://openalex.org/I1321305853"
+          ]
+        },
+        {
+          "raw_affiliation_string": "Department of Economics Boston University 270 Bay State Rd Boston, MA 02215 and Cowles Foundation,",
+          "institution_ids": [
+            "https://openalex.org/I111088046"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5063938074",
+        "display_name": "Andrea Manera",
+        "orcid": "https://orcid.org/0000-0003-2829-0065"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I111088046",
+          "display_name": "Boston University",
+          "ror": "https://ror.org/05qwgg493",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I111088046"
+          ]
+        },
+        {
+          "id": "https://openalex.org/I1321305853",
+          "display_name": "National Bureau of Economic Research",
+          "ror": "https://ror.org/04grmx538",
+          "country_code": "US",
+          "type": "nonprofit",
+          "lineage": [
+            "https://openalex.org/I1321305853"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Andrea Manera",
+      "raw_affiliation_strings": [
+        "NATIONAL BUREAU OF ECONOMIC RESEARCH 1050 Massachusetts Avenue Cambridge, MA 02138",
+        "Department of Economics Boston University 270 Bay State Rd Boston, MA 02215 and Cowles Foundation,",
+        "Department of Economics MIT 50 Memorial Drive Cambridge, MA 02142-1347 and NBER"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "NATIONAL BUREAU OF ECONOMIC RESEARCH 1050 Massachusetts Avenue Cambridge, MA 02138",
+          "institution_ids": [
+            "https://openalex.org/I1321305853"
+          ]
+        },
+        {
+          "raw_affiliation_string": "Department of Economics Boston University 270 Bay State Rd Boston, MA 02215 and Cowles Foundation,",
+          "institution_ids": [
+            "https://openalex.org/I111088046"
+          ]
+        },
+        {
+          "raw_affiliation_string": "Department of Economics MIT 50 Memorial Drive Cambridge, MA 02142-1347 and NBER",
+          "institution_ids": []
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": "https://openalex.org/A5011062401",
+        "display_name": "Pascual Restrepo",
+        "orcid": null
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I111088046",
+          "display_name": "Boston University",
+          "ror": "https://ror.org/05qwgg493",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I111088046"
+          ]
+        },
+        {
+          "id": "https://openalex.org/I1321305853",
+          "display_name": "National Bureau of Economic Research",
+          "ror": "https://ror.org/04grmx538",
+          "country_code": "US",
+          "type": "nonprofit",
+          "lineage": [
+            "https://openalex.org/I1321305853"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Pascual Restrepo",
+      "raw_affiliation_strings": [
+        "NATIONAL BUREAU OF ECONOMIC RESEARCH 1050 Massachusetts Avenue Cambridge, MA 02138",
+        "Department of Economics MIT 50 Memorial Drive Cambridge, MA 02142-1347 and NBER",
+        "Department of Economics Boston University 270 Bay State Rd Boston, MA 02215 and Cowles Foundation,"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "NATIONAL BUREAU OF ECONOMIC RESEARCH 1050 Massachusetts Avenue Cambridge, MA 02138",
+          "institution_ids": [
+            "https://openalex.org/I1321305853"
+          ]
+        },
+        {
+          "raw_affiliation_string": "Department of Economics MIT 50 Memorial Drive Cambridge, MA 02142-1347 and NBER",
+          "institution_ids": []
+        },
+        {
+          "raw_affiliation_string": "Department of Economics Boston University 270 Bay State Rd Boston, MA 02215 and Cowles Foundation,",
+          "institution_ids": [
+            "https://openalex.org/I111088046"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 1,
+  "institutions_distinct_count": 2,
+  "corresponding_author_ids": [],
+  "corresponding_institution_ids": [],
+  "apc_list": null,
+  "apc_paid": null,
+  "fwci": null,
+  "has_fulltext": true,
+  "cited_by_count": 56,
+  "citation_normalized_percentile": null,
+  "cited_by_percentile_year": null,
+  "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+  },
+  "is_retracted": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T11770",
+    "display_name": "Fiscal Policy and Economic Growth",
+    "score": 0.9955000281333923,
+    "subfield": {
+      "id": "https://openalex.org/subfields/2002",
+      "display_name": "Economics and Econometrics"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/20",
+      "display_name": "Economics, Econometrics and Finance"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/2",
+      "display_name": "Social Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T11770",
+      "display_name": "Fiscal Policy and Economic Growth",
+      "score": 0.9955000281333923,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2002",
+        "display_name": "Economics and Econometrics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/20",
+        "display_name": "Economics, Econometrics and Finance"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T11257",
+      "display_name": "Taxation and Compliance Studies",
+      "score": 0.9524999856948853,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2002",
+        "display_name": "Economics and Econometrics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/20",
+        "display_name": "Economics, Econometrics and Finance"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T11544",
+      "display_name": "Gender, Labor, and Family Dynamics",
+      "score": 0.9509000182151794,
+      "subfield": {
+        "id": "https://openalex.org/subfields/3318",
+        "display_name": "Gender Studies"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/33",
+        "display_name": "Social Sciences"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/code",
+      "display_name": "Code (set theory)",
+      "score": 0.5844636559486389
+    },
+    {
+      "id": "https://openalex.org/keywords/computer-science",
+      "display_name": "Computer science",
+      "score": 0.5507661700248718
+    },
+    {
+      "id": "https://openalex.org/keywords/automation",
+      "display_name": "Automation",
+      "score": 0.48478811979293823
+    },
+    {
+      "id": "https://openalex.org/keywords/business",
+      "display_name": "Business",
+      "score": 0.336017370223999
+    },
+    {
+      "id": "https://openalex.org/keywords/programming-language",
+      "display_name": "Programming language",
+      "score": 0.31867292523384094
+    },
+    {
+      "id": "https://openalex.org/keywords/engineering",
+      "display_name": "Engineering",
+      "score": 0.124595046043396
+    },
+    {
+      "id": "https://openalex.org/keywords/set",
+      "display_name": "Set (abstract data type)",
+      "score": 0.07355272769927979
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C2776760102",
+      "wikidata": "https://www.wikidata.org/wiki/Q5139990",
+      "display_name": "Code (set theory)",
+      "level": 3,
+      "score": 0.5844636559486389
+    },
+    {
+      "id": "https://openalex.org/C41008148",
+      "wikidata": "https://www.wikidata.org/wiki/Q21198",
+      "display_name": "Computer science",
+      "level": 0,
+      "score": 0.5507661700248718
+    },
+    {
+      "id": "https://openalex.org/C115901376",
+      "wikidata": "https://www.wikidata.org/wiki/Q184199",
+      "display_name": "Automation",
+      "level": 2,
+      "score": 0.48478811979293823
+    },
+    {
+      "id": "https://openalex.org/C144133560",
+      "wikidata": "https://www.wikidata.org/wiki/Q4830453",
+      "display_name": "Business",
+      "level": 0,
+      "score": 0.336017370223999
+    },
+    {
+      "id": "https://openalex.org/C199360897",
+      "wikidata": "https://www.wikidata.org/wiki/Q9143",
+      "display_name": "Programming language",
+      "level": 1,
+      "score": 0.31867292523384094
+    },
+    {
+      "id": "https://openalex.org/C127413603",
+      "wikidata": "https://www.wikidata.org/wiki/Q11023",
+      "display_name": "Engineering",
+      "level": 0,
+      "score": 0.124595046043396
+    },
+    {
+      "id": "https://openalex.org/C177264268",
+      "wikidata": "https://www.wikidata.org/wiki/Q1514741",
+      "display_name": "Set (abstract data type)",
+      "level": 2,
+      "score": 0.07355272769927979
+    },
+    {
+      "id": "https://openalex.org/C78519656",
+      "wikidata": "https://www.wikidata.org/wiki/Q101333",
+      "display_name": "Mechanical engineering",
+      "level": 1,
+      "score": 0.0
+    }
+  ],
+  "mesh": [],
+  "locations_count": 5,
+  "locations": [
+    {
+      "id": "doi:10.3386/w27052",
+      "is_oa": true,
+      "landing_page_url": "https://doi.org/10.3386/w27052",
+      "pdf_url": "https://doi.org/10.3386/w27052",
+      "source": {
+        "id": "https://openalex.org/S2809516038",
+        "display_name": "National Bureau of Economic Research",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [
+          "https://openalex.org/P4322614461"
+        ],
+        "host_organization_lineage_names": [
+          "National Bureau of Economic Research"
+        ],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "National Bureau of Economic Research",
+      "raw_type": "report"
+    },
+    {
+      "id": "pmh:oai:muse.jhu.edu:/article/787104",
+      "is_oa": false,
+      "landing_page_url": "https://muse.jhu.edu/article/787104",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4377196299",
+        "display_name": "Project Muse (Johns Hopkins University)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I145311948",
+        "host_organization_name": "Johns Hopkins University",
+        "host_organization_lineage": [
+          "https://openalex.org/I145311948"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "",
+      "raw_type": "text"
+    },
+    {
+      "id": "pmh:oai:RePEc:bin:bpeajo:v:51:y:2020:i:2020-01:p:231-285",
+      "is_oa": false,
+      "landing_page_url": "https://www.brookings.edu/articles/does-the-u-s-tax-code-favor-automation/",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401271",
+        "display_name": "RePEc: Research Papers in Economics",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I77793887",
+        "host_organization_name": "Federal Reserve Bank of St. Louis",
+        "host_organization_lineage": [
+          "https://openalex.org/I77793887"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "article"
+    },
+    {
+      "id": "pmh:oai:RePEc:nbr:nberwo:27052",
+      "is_oa": false,
+      "landing_page_url": null,
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401271",
+        "display_name": "RePEc: Research Papers in Economics",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I77793887",
+        "host_organization_name": "Federal Reserve Bank of St. Louis",
+        "host_organization_lineage": [
+          "https://openalex.org/I77793887"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "preprint"
+    },
+    {
+      "id": "pmh:oai:dspace.mit.edu:1721.1/144421",
+      "is_oa": true,
+      "landing_page_url": "https://hdl.handle.net/1721.1/144421",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306400425",
+        "display_name": "DSpace@MIT (Massachusetts Institute of Technology)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/I63966007",
+        "host_organization_name": "Massachusetts Institute of Technology",
+        "host_organization_lineage": [
+          "https://openalex.org/I63966007"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "cc-by-nc-sa",
+      "license_id": "https://openalex.org/licenses/cc-by-nc-sa",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "SSRN",
+      "raw_type": "Article"
+    }
+  ],
+  "best_oa_location": {
+    "id": "doi:10.3386/w27052",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.3386/w27052",
+    "pdf_url": "https://doi.org/10.3386/w27052",
+    "source": {
+      "id": "https://openalex.org/S2809516038",
+      "display_name": "National Bureau of Economic Research",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization": null,
+      "host_organization_name": null,
+      "host_organization_lineage": [
+        "https://openalex.org/P4322614461"
+      ],
+      "host_organization_lineage_names": [
+        "National Bureau of Economic Research"
+      ],
+      "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "National Bureau of Economic Research",
+    "raw_type": "report"
+  },
+  "sustainable_development_goals": [
+    {
+      "score": 0.7799999713897705,
+      "id": "https://metadata.un.org/sdg/8",
+      "display_name": "Decent work and economic growth"
+    }
+  ],
+  "awards": [],
+  "funders": [
+    {
+      "id": "https://openalex.org/F4320306076",
+      "display_name": "National Science Foundation",
+      "ror": "https://ror.org/021nxhr62"
+    },
+    {
+      "id": "https://openalex.org/F4320306151",
+      "display_name": "Alfred P. Sloan Foundation",
+      "ror": "https://ror.org/052csg198"
+    },
+    {
+      "id": "https://openalex.org/F4320306491",
+      "display_name": "Smith Richardson Foundation",
+      "ror": "https://ror.org/01ma57r88"
+    },
+    {
+      "id": "https://openalex.org/F4320306492",
+      "display_name": "Sid W. Richardson Foundation",
+      "ror": "https://ror.org/027d4fk93"
+    }
+  ],
+  "has_content": {
+    "grobid_xml": true,
+    "pdf": true
+  },
+  "content_urls": {
+    "pdf": "https://content.openalex.org/works/W3019462292.pdf",
+    "grobid_xml": "https://content.openalex.org/works/W3019462292.grobid-xml"
+  },
+  "referenced_works_count": 82,
+  "referenced_works": [
+    "https://openalex.org/W1483106487",
+    "https://openalex.org/W1513621389",
+    "https://openalex.org/W1535661855",
+    "https://openalex.org/W1543743696",
+    "https://openalex.org/W1561324832",
+    "https://openalex.org/W1590085748",
+    "https://openalex.org/W1964352664",
+    "https://openalex.org/W1986131508",
+    "https://openalex.org/W1992237160",
+    "https://openalex.org/W2006558343",
+    "https://openalex.org/W2028648573",
+    "https://openalex.org/W2029038602",
+    "https://openalex.org/W2089087496",
+    "https://openalex.org/W2097916756",
+    "https://openalex.org/W2101208594",
+    "https://openalex.org/W2106022734",
+    "https://openalex.org/W2118638744",
+    "https://openalex.org/W2119044790",
+    "https://openalex.org/W2122655170",
+    "https://openalex.org/W2124400200",
+    "https://openalex.org/W2130655864",
+    "https://openalex.org/W2133599527",
+    "https://openalex.org/W2139763484",
+    "https://openalex.org/W2152306337",
+    "https://openalex.org/W2166788431",
+    "https://openalex.org/W2169980860",
+    "https://openalex.org/W2180308125",
+    "https://openalex.org/W2254174580",
+    "https://openalex.org/W2465254839",
+    "https://openalex.org/W2599934248",
+    "https://openalex.org/W2783386352",
+    "https://openalex.org/W2794323070",
+    "https://openalex.org/W2800398702",
+    "https://openalex.org/W2892380133",
+    "https://openalex.org/W2893190778",
+    "https://openalex.org/W2952604369",
+    "https://openalex.org/W2976743266",
+    "https://openalex.org/W2989595799",
+    "https://openalex.org/W3021644002",
+    "https://openalex.org/W3023179841",
+    "https://openalex.org/W3117669565",
+    "https://openalex.org/W3121179969",
+    "https://openalex.org/W3121757295",
+    "https://openalex.org/W3122505911",
+    "https://openalex.org/W3122984594",
+    "https://openalex.org/W3123072023",
+    "https://openalex.org/W3123661186",
+    "https://openalex.org/W3123806499",
+    "https://openalex.org/W3124003022",
+    "https://openalex.org/W3124124240",
+    "https://openalex.org/W3124174661",
+    "https://openalex.org/W3124211503",
+    "https://openalex.org/W3124708297",
+    "https://openalex.org/W3125072053",
+    "https://openalex.org/W3125170175",
+    "https://openalex.org/W3125487271",
+    "https://openalex.org/W3125498346",
+    "https://openalex.org/W3125788478",
+    "https://openalex.org/W3126079920",
+    "https://openalex.org/W3134763449",
+    "https://openalex.org/W3137915377",
+    "https://openalex.org/W3158966137",
+    "https://openalex.org/W3171234958",
+    "https://openalex.org/W4231132826",
+    "https://openalex.org/W4292002007",
+    "https://openalex.org/W6640873119",
+    "https://openalex.org/W6642619657",
+    "https://openalex.org/W6651997428",
+    "https://openalex.org/W6657822135",
+    "https://openalex.org/W6675817522",
+    "https://openalex.org/W6678762592",
+    "https://openalex.org/W6680017923",
+    "https://openalex.org/W6680023822",
+    "https://openalex.org/W6682886791",
+    "https://openalex.org/W6685362732",
+    "https://openalex.org/W6743108936",
+    "https://openalex.org/W6756968044",
+    "https://openalex.org/W6758379853",
+    "https://openalex.org/W6759244374",
+    "https://openalex.org/W6787793757",
+    "https://openalex.org/W7029332924",
+    "https://openalex.org/W7051293031"
+  ],
+  "related_works": [
+    "https://openalex.org/W2748952813",
+    "https://openalex.org/W2390279801",
+    "https://openalex.org/W2358668433",
+    "https://openalex.org/W2376932109",
+    "https://openalex.org/W2001405890",
+    "https://openalex.org/W2382290278",
+    "https://openalex.org/W2350741829",
+    "https://openalex.org/W2530322880",
+    "https://openalex.org/W1596801655",
+    "https://openalex.org/W2359140296"
+  ],
+  "abstract_inverted_index": {
+    "We": [
+      0,
+      130
+    ],
+    "argue": [
+      1
+    ],
+    "that": [
+      2,
+      133
+    ],
+    "the": [
+      3,
+      37,
+      42,
+      57,
+      66,
+      103,
+      151
+    ],
+    "US": [
+      4,
+      38
+    ],
+    "tax": [
+      5,
+      39,
+      100
+    ],
+    "system": [
+      6,
+      40
+    ],
+    "is": [
+      7,
+      76,
+      109
+    ],
+    "biased": [
+      8
+    ],
+    "against": [
+      9
+    ],
+    "labor": [
+      10,
+      50,
+      58,
+      135
+    ],
+    "and": [
+      11,
+      16,
+      49,
+      56,
+      64,
+      160
+    ],
+    "in": [
+      12,
+      21,
+      41,
+      88,
+      154
+    ],
+    "favor": [
+      13
+    ],
+    "of": [
+      14,
+      33,
+      47,
+      69,
+      106
+    ],
+    "capital": [
+      15,
+      48,
+      140,
+      155
+    ],
+    "has": [
+      17,
+      28
+    ],
+    "become": [
+      18
+    ],
+    "more": [
+      19,
+      78,
+      149
+    ],
+    "so": [
+      20
+    ],
+    "recent": [
+      22
+    ],
+    "years.": [
+      23
+    ],
+    "As": [
+      24
+    ],
+    "a": [
+      25
+    ],
+    "consequence,": [
+      26
+    ],
+    "it": [
+      27
+    ],
+    "promoted": [
+      29
+    ],
+    "inefficiently": [
+      30
+    ],
+    "high": [
+      31
+    ],
+    "levels": [
+      32
+    ],
+    "automation.": [
+      34,
+      70,
+      107
+    ],
+    "Moving": [
+      35
+    ],
+    "from": [
+      36
+    ],
+    "2010s": [
+      43
+    ],
+    "to": [
+      44,
+      73,
+      101
+    ],
+    "optimal": [
+      45,
+      67,
+      74,
+      128
+    ],
+    "taxation": [
+      46
+    ],
+    "would": [
+      51
+    ],
+    "raise": [
+      52
+    ],
+    "employment": [
+      53,
+      84,
+      124,
+      147
+    ],
+    "by": [
+      54,
+      60,
+      85,
+      95
+    ],
+    "4.02%": [
+      55
+    ],
+    "share": [
+      59
+    ],
+    "0.78": [
+      61
+    ],
+    "percentage": [
+      62
+    ],
+    "points,": [
+      63
+    ],
+    "restore": [
+      65
+    ],
+    "level": [
+      68,
+      105
+    ],
+    "If": [
+      71
+    ],
+    "moving": [
+      72
+    ],
+    "taxes": [
+      75,
+      136,
+      141,
+      144,
+      156
+    ],
+    "infeasible,": [
+      77
+    ],
+    "modest": [
+      79
+    ],
+    "reforms": [
+      80
+    ],
+    "can": [
+      81,
+      92,
+      145
+    ],
+    "still": [
+      82
+    ],
+    "increase": [
+      83,
+      146
+    ],
+    "1.14-1.96%,": [
+      86
+    ],
+    "but": [
+      87,
+      120
+    ],
+    "this": [
+      89
+    ],
+    "case": [
+      90
+    ],
+    "efficiency": [
+      91
+    ],
+    "be": [
+      93
+    ],
+    "increased": [
+      94
+    ],
+    "imposing": [
+      96
+    ],
+    "an": [
+      97
+    ],
+    "additional": [
+      98
+    ],
+    "automation": [
+      99,
+      143
+    ],
+    "reduce": [
+      102
+    ],
+    "equilibrium": [
+      104
+    ],
+    "This": [
+      108
+    ],
+    "because": [
+      110
+    ],
+    "marginal": [
+      111
+    ],
+    "automated": [
+      112
+    ],
+    "tasks": [
+      113
+    ],
+    "do": [
+      114
+    ],
+    "not": [
+      115
+    ],
+    "bring": [
+      116
+    ],
+    "much": [
+      117,
+      148
+    ],
+    "productivity": [
+      118
+    ],
+    "gains": [
+      119
+    ],
+    "displace": [
+      121
+    ],
+    "workers,": [
+      122
+    ],
+    "reducing": [
+      123,
+      134
+    ],
+    "below": [
+      125
+    ],
+    "its": [
+      126
+    ],
+    "socially": [
+      127
+    ],
+    "level.": [
+      129
+    ],
+    "additionally": [
+      131
+    ],
+    "show": [
+      132
+    ],
+    "or": [
+      137
+    ],
+    "combining": [
+      138
+    ],
+    "lower": [
+      139
+    ],
+    "with": [
+      142
+    ],
+    "than": [
+      150
+    ],
+    "uniform": [
+      152
+    ],
+    "reductions": [
+      153
+    ],
+    "enacted": [
+      157
+    ],
+    "between": [
+      158
+    ],
+    "2000": [
+      159
+    ],
+    "2018.": [
+      161
+    ]
+  },
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 4
+    },
+    {
+      "year": 2025,
+      "cited_by_count": 15
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 6
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 6
+    },
+    {
+      "year": 2022,
+      "cited_by_count": 10
+    },
+    {
+      "year": 2021,
+      "cited_by_count": 13
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2017,
+      "cited_by_count": 1
+    }
+  ],
+  "updated_date": "2026-06-30T13:55:48.251075",
+  "created_date": "2025-10-10T00:00:00"
+}

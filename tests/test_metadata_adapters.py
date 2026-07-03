@@ -388,6 +388,37 @@ class CrossCheckTest(unittest.TestCase):
         self.assertTrue(record["flags"]["cross_source_mismatch"])
         self.assertLess(record["publication_identity"]["metadata_consistency_score"], 1.0)
 
+    def test_registry_title_divergent_from_resolved_is_flagged(self):
+        # A hand-entered title that paraphrases / prepends a mnemonic to the real
+        # metadata title must surface as a `title` mismatch, not be silently
+        # overwritten. The resolved (Crossref) title is the authoritative one.
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            _write_sources(base, [{
+                "source_id": "S-001",
+                "title": "SWAN: A Snappy Mnemonic Title",
+                "doi": "https://doi.org/10.5555/Example.Duplicate",
+                "url": "https://publisher.example/paper",
+                "source_type": "peer_reviewed",
+            }])
+            fetcher = FakeFetcher({
+                "doi.org/10.5555/example.duplicate": "crossref_duplicate.json",
+                "crossref.org/works/10.5555%2Fexample.duplicate": "crossref_duplicate.json",
+                "openalex.org/works/doi:10.5555%2Fexample.duplicate": "openalex_duplicate.json",
+                "semanticscholar.org/graph/v1/paper/DOI:10.5555%2Fexample.duplicate": "semantic_scholar_duplicate.json",
+            })
+            result = metadata_adapters.verify_publication_identity(base, fetcher=fetcher)
+
+        record = result["source_versions"][0]
+        title_mismatch = next(
+            m for m in record["publication_identity"]["metadata_mismatches"]
+            if m["field"] == "title")
+        self.assertEqual(title_mismatch["registry"], "SWAN: A Snappy Mnemonic Title")
+        self.assertEqual(title_mismatch["resolved"], "A Duplicate Metadata Adapter Paper")
+        self.assertLess(record["publication_identity"]["metadata_consistency_score"], 1.0)
+        # The authoritative record still adopts the resolved title.
+        self.assertEqual(record["title"], "A Duplicate Metadata Adapter Paper")
+
 
 if __name__ == "__main__":
     unittest.main()

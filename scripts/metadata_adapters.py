@@ -823,6 +823,10 @@ def _write_jsonl(path: Path, rows: list[dict]) -> None:
 def _resolve_source(source: dict, cache: MetadataCache, fetcher=None,
                     no_retrieve: bool = False, log: list | None = None) -> tuple[dict, dict]:
     record = _empty_record(source)
+    # The title as hand-entered in the registry, captured before the authoritative
+    # record overwrites it — compared against the resolved title further down so a
+    # paraphrased or mnemonic-prefixed title is caught, not silently replaced.
+    claimed_title = record["title"]
     checked = []
     doi = record["identifiers"].get("doi_normalized")
     verified = False
@@ -905,10 +909,22 @@ def _resolve_source(source: dict, cache: MetadataCache, fetcher=None,
     # Double-check: when both Semantic Scholar and OpenAlex returned a record,
     # cross-verify them against each other and record any divergence.
     ss_openalex_mismatches = cross_check_ss_openalex(ss, openalex)
-    pi["metadata_mismatches"] = ss_openalex_mismatches
+    # Registry honesty: the hand-entered title must match the title the resolved
+    # metadata reports. When a source resolves, diff the claimed title against the
+    # authoritative one and record any divergence — this is what catches a
+    # paraphrased or mnemonic-prefixed title (e.g. "SWAN: …"). A source that never
+    # resolves has no resolved title to compare against and is left UNRESOLVED.
+    resolved_title = (crossref.get("title") or openalex.get("title")
+                      or ss.get("title") or domain.get("title"))
+    registry_mismatches = []
+    if (claimed_title and resolved_title
+            and _normalize_title(claimed_title) != _normalize_title(resolved_title)):
+        registry_mismatches.append({"field": "title", "registry": claimed_title,
+                                    "resolved": resolved_title})
+    pi["metadata_mismatches"] = ss_openalex_mismatches + registry_mismatches
     record["flags"]["cross_source_mismatch"] = bool(ss_openalex_mismatches)
 
-    if ss_openalex_mismatches:
+    if ss_openalex_mismatches or registry_mismatches:
         pi["metadata_consistency_score"] = 0.6 if verified else 0.3
     else:
         pi["metadata_consistency_score"] = 1.0 if verified else (0.4 if partial else 0.0)

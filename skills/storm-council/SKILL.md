@@ -313,6 +313,17 @@ year. Record any divergence in the source record's
 and `metadata_adapters.cross_check_ss_openalex` populate deterministically) and
 do not silently trust one source over the other.
 
+The registry record must also match the resolved metadata: `title`, `authors`,
+and `venue` are recorded **verbatim** as Crossref/OpenAlex/Semantic Scholar
+report them — no paraphrase, abbreviation, reordering, or mnemonic prefix (write
+the metadata title, never `SWAN: …`). When a source resolves,
+`metadata_adapters.py` diffs the hand-entered title against the resolved title
+and records any divergence as a `title` entry in
+`publication_identity.metadata_mismatches` (lowering
+`metadata_consistency_score`). A source that never resolves stays `UNRESOLVED`
+with its title unverified — that is honest, but it is never described as
+verified.
+
 **Full-text acquisition ladder (hard rule — apply in this exact order).**
 Metadata and abstracts cannot answer "does the paper actually say this?" — for
 every source that backs a `direct_support`, strong, or load-bearing claim, climb

@@ -1,0 +1,254 @@
+{
+  "schema_version": "7.8",
+  "recheck": {
+    "performed_at": "2026-07-03T08:40:35+00:00",
+    "as_of": "2026-07-03",
+    "since": "2026-06-30",
+    "offline": false,
+    "cache_dir": "examples/ai_jobs_policy/.metadata_cache",
+    "adapters_available": [
+      "publisher",
+      "crossref",
+      "openalex",
+      "semantic_scholar",
+      "arxiv",
+      "pubmed"
+    ],
+    "sources_considered": 12,
+    "sources_rechecked": 8,
+    "sources_not_rechecked": 4
+  },
+  "source_changes": [
+    {
+      "source_id": "S-001",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PUBLISHED_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex",
+        "semantic_scholar"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex, semantic_scholar; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-002",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PUBLISHED_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-003",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PUBLISHED_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-004",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    },
+    {
+      "source_id": "S-005",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PUBLISHED_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-006",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PUBLISHED_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex",
+        "semantic_scholar"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex, semantic_scholar; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-007",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PUBLISHED_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-008",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PUBLISHED_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-009",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    },
+    {
+      "source_id": "S-010",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    },
+    {
+      "source_id": "S-011",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PREPRINT_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex",
+        "semantic_scholar",
+        "arxiv"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex, semantic_scholar, arxiv; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-012",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    }
+  ],
+  "claim_changes": [],
+  "contradiction_changes": [
+    {
+      "id": "X-001",
+      "status_before": "partially_resolved",
+      "status_after": "partially_resolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-002",
+      "status_before": "unresolved",
+      "status_after": "unresolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-003",
+      "status_before": "partially_resolved",
+      "status_after": "partially_resolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-004",
+      "status_before": "partially_resolved",
+      "status_after": "partially_resolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-005",
+      "status_before": "unresolved",
+      "status_after": "unresolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-006",
+      "status_before": "partially_resolved",
+      "status_after": "partially_resolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-007",
+      "status_before": "unresolved",
+      "status_after": "unresolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-008",
+      "status_before": "unresolved",
+      "status_after": "unresolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    }
+  ],
+  "gate_before": {
+    "status": "PASS_WITH_CAVEATS",
+    "coverage_score": 100,
+    "traceability_score": 100,
+    "argument_support_score": 0,
+    "contradiction_handling_score": 38,
+    "recommendation_support_score": 100
+  },
+  "gate_after": {
+    "status": "PASS_WITH_CAVEATS",
+    "coverage_score": 100,
+    "traceability_score": 100,
+    "argument_support_score": 0,
+    "contradiction_handling_score": 38,
+    "recommendation_support_score": 100
+  },
+  "gate_changed": true,
+  "tripwires_evaluated": [
+    {
+      "id": "T-001",
+      "monitoring_source": "S-006",
+      "was_rechecked": true,
+      "condition_fired": false,
+      "note": "monitoring_source S-006 re-resolved unchanged this pass"
+    },
+    {
+      "id": "T-002",
+      "monitoring_source": "S-007",
+      "was_rechecked": true,
+      "condition_fired": false,
+      "note": "monitoring_source S-007 re-resolved unchanged this pass"
+    },
+    {
+      "id": "T-003",
+      "monitoring_source": "next policy-evidence review",
+      "was_rechecked": false,
+      "condition_fired": null,
+      "note": "monitoring_source next policy-evidence review was not_rechecked this pass; tripwire status unknown, not cleared"
+    },
+    {
+      "id": "T-004",
+      "monitoring_source": "labor-market monitoring panel review",
+      "was_rechecked": false,
+      "condition_fired": null,
+      "note": "monitoring_source labor-market monitoring panel review was not_rechecked this pass; tripwire status unknown, not cleared"
+    }
+  ],
+  "pivotal_claims_touched": []
+}

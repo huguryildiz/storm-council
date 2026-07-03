@@ -1,0 +1,31 @@
+{
+  "paperId": "13a17793568081667dd76449f297ba9afcfc73a7",
+  "externalIds": {
+    "MAG": "3108110215",
+    "DBLP": "journals/jsac/TroiaSVM21",
+    "DOI": "10.1109/JSAC.2020.3041385",
+    "CorpusId": 229610413
+  },
+  "title": "On Deep Reinforcement Learning for Traffic Engineering in SD-WAN",
+  "year": 2021,
+  "referenceCount": 45,
+  "citationCount": 85,
+  "authors": [
+    {
+      "authorId": "10756454",
+      "name": "S. Troia"
+    },
+    {
+      "authorId": "2042488962",
+      "name": "Federico Sapienza"
+    },
+    {
+      "authorId": "2042486067",
+      "name": "Leonardo Vare"
+    },
+    {
+      "authorId": "145824535",
+      "name": "G. Maier"
+    }
+  ]
+}

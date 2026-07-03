@@ -1,0 +1,36 @@
+{
+  "paperId": "054310d28684f586b6d014273e854c99e65fd9dd",
+  "externalIds": {
+    "DBLP": "journals/corr/abs-2004-11986",
+    "MAG": "3019817166",
+    "ArXiv": "2004.11986",
+    "DOI": "10.1109/JSAC.2020.3000371",
+    "CorpusId": 216553045
+  },
+  "title": "CFR-RL: Traffic Engineering With Reinforcement Learning in SDN",
+  "year": 2020,
+  "referenceCount": 42,
+  "citationCount": 178,
+  "authors": [
+    {
+      "authorId": "2230109107",
+      "name": "Member Ieee Junjie Zhang"
+    },
+    {
+      "authorId": "144475520",
+      "name": "Minghao Ye"
+    },
+    {
+      "authorId": "2230122498",
+      "name": "Senior Member Ieee Zehua Guo"
+    },
+    {
+      "authorId": "73493316",
+      "name": "Chen-Yu Yen"
+    },
+    {
+      "authorId": "2229847666",
+      "name": "F. I. H. Jonathan Chao"
+    }
+  ]
+}

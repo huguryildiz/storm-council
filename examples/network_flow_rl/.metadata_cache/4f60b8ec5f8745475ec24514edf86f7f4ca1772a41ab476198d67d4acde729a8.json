@@ -1,0 +1,39 @@
+{
+  "paperId": "5bf7dbd0e62f5d701f737ba17831f6e22bd9eaaf",
+  "externalIds": {
+    "ArXiv": "2210.13763",
+    "DBLP": "conf/sigcomm/XuYSCRY23",
+    "DOI": "10.1145/3603269.3604857",
+    "CorpusId": 257079293
+  },
+  "title": "Teal: Learning-Accelerated Optimization of WAN Traffic Engineering",
+  "year": 2022,
+  "referenceCount": 77,
+  "citationCount": 111,
+  "authors": [
+    {
+      "authorId": "2145166465",
+      "name": "Zhiying Xu"
+    },
+    {
+      "authorId": "51129027",
+      "name": "Francis Y. Yan"
+    },
+    {
+      "authorId": "3407659",
+      "name": "Rachee Singh"
+    },
+    {
+      "authorId": "30819111",
+      "name": "Justin T Chiu"
+    },
+    {
+      "authorId": "2531268",
+      "name": "Alexander M. Rush"
+    },
+    {
+      "authorId": "2288644920",
+      "name": "Minlan Yu"
+    }
+  ]
+}

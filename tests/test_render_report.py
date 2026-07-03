@@ -243,16 +243,16 @@ class RenderReportTest(unittest.TestCase):
         )
 
         self.assertIn("Full claims &amp; evidence ledger", html)
-        self.assertIn('class="claims-table"', html)
-        # The ledger row owns the single C-001 anchor target...
+        self.assertIn('class="claims-cards"', html)
+        # The ledger card owns the single C-001 anchor target...
         self.assertEqual(html.count('id="ref-C-001"'), 1)
-        self.assertIn('<tr id="ref-C-001">', html)
+        self.assertIn('<article class="claim-card claim-card--practitioner" id="ref-C-001">', html)
         # ...and the inline mention in the bottom line links to it without minting
         # a duplicate id.
         self.assertIn('<a class="cid clink" href="#ref-C-001">C-001</a>', html)
         # Evidence status is colour-coded like the other tags.
-        self.assertIn('<span class="tag done">supported</span>', html)
-        self.assertIn('<span class="tag open">unsupported</span>', html)
+        self.assertIn('<span class="tag done cc-status">supported</span>', html)
+        self.assertIn('<span class="tag open cc-status">unsupported</span>', html)
         self.assertIn("Classical solvers are mature.", html)
         self.assertIn("Library support is not suitability.", html)
 

@@ -1,0 +1,242 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          3
+        ]
+      ],
+      "date-time": "2026-07-03T02:49:54Z",
+      "timestamp": 1783046994631,
+      "version": "3.54.6"
+    },
+    "reference-count": 0,
+    "publisher": "OECD Publishing",
+    "isbn-type": [
+      {
+        "value": "9789264427679",
+        "type": "electronic"
+      },
+      {
+        "value": "9789264599369",
+        "type": "electronic"
+      },
+      {
+        "value": "9789264877726",
+        "type": "print"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "DOI": "10.1787/08785bba-en",
+    "type": "book",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          11
+        ]
+      ],
+      "date-time": "2023-07-11T02:29:02Z",
+      "timestamp": 1689042542000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 114,
+    "title": [
+      "OECD Employment Outlook 2023"
+    ],
+    "prefix": "10.1787",
+    "author": [
+      {
+        "name": "OECD",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "1963",
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          11
+        ]
+      ]
+    },
+    "container-title": [
+      "OECD Employment Outlook"
+    ],
+    "original-title": [],
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          10,
+          24
+        ]
+      ],
+      "date-time": "2025-10-24T21:13:04Z",
+      "timestamp": 1761340384000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.oecd.org/en/publications/oecd-employment-outlook-2023_08785bba-en.html"
+      }
+    },
+    "subtitle": [
+      "Artificial Intelligence and the Labour Market"
+    ],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          11
+        ]
+      ]
+    },
+    "ISBN": [
+      "9789264427679",
+      "9789264599369",
+      "9789264877726"
+    ],
+    "references-count": 0,
+    "aliases": [
+      "10.1787/03be7a14-en",
+      "10.1787/04b3d08d-en",
+      "10.1787/0bce4bdd-en",
+      "10.1787/12d33479-en",
+      "10.1787/11489d95-en",
+      "10.1787/079c6ebb-de",
+      "10.1787/17da73d0-en",
+      "10.1787/262d4383-en",
+      "10.1787/2c488b24-en",
+      "10.1787/2c5bee01-en",
+      "10.1787/18976028-it",
+      "10.1787/219f4578-en",
+      "10.1787/11f81ef6-en",
+      "10.1787/1ed6db71-en",
+      "10.1787/188188c0-en",
+      "10.1787/0a37fd48-de",
+      "10.1787/2a82d670-en",
+      "10.1787/4ab57dc8-en",
+      "10.1787/28b295ef-en",
+      "10.1787/2075d4e1-en",
+      "10.1787/2223fff3-en",
+      "10.1787/34f4cc8d-en",
+      "10.1787/48ca7a0c-en",
+      "10.1787/44f59335-en",
+      "10.1787/5f46e70c-en",
+      "10.1787/46fb1135-en",
+      "10.1787/4e1a57aa-it",
+      "10.1787/602a1903-en",
+      "10.1787/029fdfa9-en",
+      "10.1787/562608d7-en",
+      "10.1787/63bcc69a-en",
+      "10.1787/0c27bca8-en",
+      "10.1787/0f8ae9fa-en",
+      "10.1787/0e477061-es",
+      "10.1787/638df49a-en",
+      "10.1787/494903d9-en",
+      "10.1787/74215e02-en",
+      "10.1787/6f80cfaa-en",
+      "10.1787/1f587f5b-en",
+      "10.1787/74512177-en",
+      "10.1787/5211e480-en",
+      "10.1787/6f2e7321-en",
+      "10.1787/7ab7a37a-en",
+      "10.1787/5e0999da-en",
+      "10.1787/8d04b950-en",
+      "10.1787/3f3a66ae-en",
+      "10.1787/8b801920-en",
+      "10.1787/8d864945-en",
+      "10.1787/6d3a95ba-en",
+      "10.1787/8191d6d1-ja",
+      "10.1787/8387ce59-en",
+      "10.1787/a10ff17e-en",
+      "10.1787/9a9f42df-ja",
+      "10.1787/a6dd0753-en",
+      "10.1787/9c4e2faa-en",
+      "10.1787/9c86de40-en",
+      "10.1787/aa48f74d-en",
+      "10.1787/9e1ecbcd-en",
+      "10.1787/99c4c123-en",
+      "10.1787/bc3839d1-en",
+      "10.1787/c334756c-en",
+      "10.1787/b3a48e05-es",
+      "10.1787/c1cf5de4-en",
+      "10.1787/c91bf4ff-en",
+      "10.1787/cad93cf3-en",
+      "10.1787/b3013c36-en",
+      "10.1787/c0d37822-en",
+      "10.1787/a323d88f-en",
+      "10.1787/d846fe48-en",
+      "10.1787/dcee1445-en",
+      "10.1787/abdf5210-en",
+      "10.1787/cf876272-en",
+      "10.1787/c6762c67-ko",
+      "10.1787/df8fdc98-en",
+      "10.1787/c1b51597-es",
+      "10.1787/c35af387-en",
+      "10.1787/e638119e-en",
+      "10.1787/c8f038d0-en",
+      "10.1787/e169fdec-en",
+      "10.1787/afdff2b5-en",
+      "10.1787/e17170e4-en",
+      "10.1787/c3e9dff6-en",
+      "10.1787/ebb2bb1b-en",
+      "10.1787/e3ec53d5-en",
+      "10.1787/f2d118bd-en",
+      "10.1787/ed12478c-en",
+      "10.1787/f60d3501-en",
+      "10.1787/f6705504-en",
+      "10.1787/99c4c123-en",
+      "10.1787/9c86de40-en",
+      "10.1787/c35af387-en"
+    ],
+    "URL": "https://doi.org/10.1787/08785bba-en",
+    "relation": {},
+    "ISSN": [
+      "1013-0241",
+      "1999-1266"
+    ],
+    "issn-type": [
+      {
+        "value": "1013-0241",
+        "type": "print"
+      },
+      {
+        "value": "1999-1266",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          11
+        ]
+      ]
+    }
+  }
+}

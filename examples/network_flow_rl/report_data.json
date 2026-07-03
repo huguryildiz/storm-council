@@ -16,7 +16,7 @@
     "pill": "LIVE SOURCES",
     "headline": "Live retrieval performed; production-replacement evidence remains insufficient.",
     "detail": "Semantic Scholar Graph API, Crossref, direct PDFs, OR-Tools, and RFC Editor were retrieved in this run. Publication identity was partly checked through DOI/source retrieval, not through the optional metadata adapter.",
-    "verdict": "PASS_WITH_CAVEATS",
+    "verdict": "REVISE",
     "scores": {
       "coverage": 100,
       "traceability": 100,
@@ -321,7 +321,7 @@
     },
     {
       "id": "S-004",
-      "title": "SWAN: Achieving High Utilization in Networks",
+      "title": "Achieving High Utilization with Software-Driven WAN",
       "type": "peer_reviewed",
       "note": "Shows operational constraints for centrally controlled inter-datacenter TE updates."
     },
@@ -357,7 +357,7 @@
     }
   ],
   "review": {
-    "verdict": "PASS_WITH_CAVEATS",
+    "verdict": "REVISE",
     "scores": {
       "coverage": 100,
       "traceability": 100,
@@ -369,6 +369,11 @@
     "retrieval_partial": false,
     "blocking": [],
     "major": [
+      "C-004 relies on superseded source S-002 (needs a visible warning)",
+      "C-005 relies on superseded source S-002 (needs a visible warning)",
+      "C-022 relies on superseded source S-002 (needs a visible warning)",
+      "C-027 relies on superseded source S-002 (needs a visible warning)",
+      "C-028 relies on superseded source S-002 (needs a visible warning)",
       "Supported claims rest only on run-log provenance (no external source): C-012"
     ],
     "minor": [

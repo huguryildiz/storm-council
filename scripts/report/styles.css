@@ -113,9 +113,22 @@
   .opt-trips{ margin-top:10px; padding-top:9px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
   .opt-trips b{ font-family:ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
   .opt-trips ul{ margin:4px 0 0; padding-left:17px; }
-  .tripwire-table td{ font-size:13.5px; }
-  .tripwire-table .tw-threshold{ margin-top:5px; color:var(--muted); font-size:12.5px; line-height:1.45; }
-  .tripwire-table .tw-source,.tripwire-table .tw-option,.tripwire-table .tw-dir{ display:inline-block; margin-top:4px; color:var(--muted); font-size:12px; }
+  .tripwire-cards{ display:flex; flex-direction:column; gap:12px; }
+  .tw-card{ border:1px solid var(--line); border-left:3px solid var(--tw,var(--brand)); border-radius:12px; background:var(--card); padding:14px 16px; }
+  .tw-cost-high   { --tw:var(--red); }
+  .tw-cost-medium { --tw:var(--amber); }
+  .tw-cost-low    { --tw:var(--green); }
+  .tw-cost-unknown{ --tw:#adb5bd; }
+  .tw-head{ display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; }
+  .tw-id{ font-size:12px; font-weight:700; color:var(--tw,var(--brand)); }
+  .tw-cond{ flex:1 1 260px; font-size:14px; font-weight:600; color:var(--ink); line-height:1.45; }
+  .tw-badges{ display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; margin-left:auto; }
+  .tw-threshold{ margin-top:8px; color:var(--muted); font-size:12.5px; line-height:1.45; }
+  .tw-grid{ display:grid; grid-template-columns:1fr; gap:7px 18px; margin-top:11px; }
+  .tw-field{ display:flex; gap:10px; font-size:13px; line-height:1.5; }
+  .tw-k{ flex:0 0 72px; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:700; padding-top:2px; }
+  .tw-v{ color:var(--muted); min-width:0; }
+  .tw-source,.tw-option,.tw-dir{ display:inline-block; color:var(--muted); font-size:12px; }
   .src{ list-style:none; padding:0; margin:0; display:grid; gap:12px; }
   .src li{ position:relative; padding:15px 18px 15px 20px; border:1px solid var(--line); border-radius:12px;
     background:var(--card); box-shadow:0 1px 2px rgba(20,22,26,.04); font-size:14px; line-height:1.5;
@@ -180,9 +193,24 @@
   .charter .ch-block h5{ margin:0 0 5px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ca,var(--faint)); font-weight:700; opacity:.75; }
   .charter .ch-block ul{ margin:0; padding-left:16px; } .charter .ch-block li{ font-size:13px; color:var(--muted); margin:4px 0; }
   .charter .ch-block p{ margin:0; font-size:13px; color:var(--muted); line-height:1.55; }
-  .claims-table td .lim{ display:block; color:var(--faint); font-size:12px; margin-top:4px; }
-  .claims-table td .cev{ display:block; font-size:12px; color:var(--muted); margin-top:4px; }
-  .claims-table td .claim-meta{ display:block; margin-top:6px; }
+  .claims-cards{ display:flex; flex-direction:column; gap:12px; }
+  .claim-card{ border:1px solid var(--line); border-left:3px solid var(--cc,var(--brand)); border-radius:12px; background:var(--card); padding:14px 16px; }
+  .claim-card--academic    { --cc:#3b5bdb; }
+  .claim-card--economist   { --cc:#087f5b; }
+  .claim-card--historian   { --cc:#c47c08; }
+  .claim-card--practitioner{ --cc:#6741d9; }
+  .claim-card--skeptic     { --cc:#c92a2a; }
+  .cc-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:9px; }
+  .cc-id{ font-size:12px; font-weight:700; color:var(--cc,var(--brand)); }
+  .cc-lens{ font-size:12px; text-transform:capitalize; color:var(--muted); }
+  .cc-status{ margin-left:auto; }
+  .cc-claim{ font-size:14.5px; line-height:1.55; color:var(--ink); }
+  .cc-claim .cev{ display:block; font-size:12px; color:var(--muted); margin-top:4px; }
+  .cc-foot{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:11px; }
+  .cc-foot .claim-meta{ display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px; margin:0; }
+  .cc-src{ font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--muted); }
+  .cc-src-none{ color:var(--faint); font-style:italic; }
+  .claim-card .field-detail{ margin-top:11px; }
   .claim-chip{ display:inline-flex; align-items:center; gap:4px; font:11px ui-monospace,Menlo,monospace; padding:2px 8px; border-radius:999px; background:#eef0f3; color:var(--muted); margin-right:4px; }
   .claim-chip.claim-basis{ background:#eef2fb; color:#3a5bb8; text-transform:capitalize; }
   .claim-chip.claim-basis-missing{ background:#fef3e2; color:#9a6a1e; }

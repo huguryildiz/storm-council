@@ -161,6 +161,16 @@ search/retrieval log is `run_log` and never counts as external support for a
 claim — default an unknown class to `gray`, never `peer_reviewed`), and a
 `credibility` note. Claims reference sources **only by ID**.
 
+Record every bibliographic field — `title`, `authors`, `venue`, `year`,
+`publisher` — **verbatim as the resolved metadata reports it** (the Crossref /
+OpenAlex / Semantic Scholar `title`, `author`, `container-title`/venue fields).
+Do not paraphrase, translate, abbreviate, reorder authors, or prepend a system
+mnemonic to the title (write `Achieving High Utilization with Software-Driven
+WAN`, never `SWAN: Achieving High Utilization in Networks`). If no metadata
+resolves, keep the field as the source itself prints it and leave the
+publication identity `UNRESOLVED` — never dress up an unverified title as
+verified.
+
 **Hard rules:**
 - **Never fake retrieval.** Only mark a claim `supported` if a tool actually
   returned the evidence. If you have no retrieval tool, say so, mark claims

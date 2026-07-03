@@ -1,0 +1,261 @@
+{
+  "schema_version": "7.8",
+  "recheck": {
+    "performed_at": "2026-07-03T08:40:17+00:00",
+    "as_of": "2026-07-03",
+    "since": "2026-06-30",
+    "offline": false,
+    "cache_dir": "examples/network_flow_rl/.metadata_cache",
+    "adapters_available": [
+      "publisher",
+      "crossref",
+      "openalex",
+      "semantic_scholar",
+      "arxiv",
+      "pubmed"
+    ],
+    "sources_considered": 9,
+    "sources_rechecked": 3,
+    "sources_not_rechecked": 6
+  },
+  "source_changes": [
+    {
+      "source_id": "S-001",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PUBLISHED_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex",
+        "semantic_scholar",
+        "arxiv"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex, semantic_scholar, arxiv; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-002",
+      "change_class": "superseded",
+      "before_status": null,
+      "after_status": "SUPERSEDED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex",
+        "semantic_scholar",
+        "arxiv"
+      ],
+      "detail": "A supersession/version relation is now present (via publisher, crossref, openalex, semantic_scholar, arxiv) that was absent before."
+    },
+    {
+      "source_id": "S-003",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    },
+    {
+      "source_id": "S-004",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    },
+    {
+      "source_id": "S-005",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    },
+    {
+      "source_id": "S-006",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    },
+    {
+      "source_id": "S-007",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    },
+    {
+      "source_id": "S-008",
+      "change_class": "unchanged",
+      "before_status": null,
+      "after_status": "PUBLISHED_VERIFIED",
+      "detected_via": [
+        "publisher",
+        "crossref",
+        "openalex",
+        "semantic_scholar",
+        "arxiv"
+      ],
+      "detail": "Re-resolved via publisher, crossref, openalex, semantic_scholar, arxiv; no retraction/correction/supersession relation present. This holds the source is still clean as of this recheck — it does not prove nothing will ever change."
+    },
+    {
+      "source_id": "S-009",
+      "change_class": "not_rechecked",
+      "before_status": null,
+      "after_status": null,
+      "detected_via": [],
+      "detail": "Could not be re-verified this pass (no resolvable identifier, or every adapter was offline/uncached). The prior status is carried forward, not re-checked."
+    }
+  ],
+  "claim_changes": [
+    {
+      "claim_id": "C-004",
+      "direction": "weakened",
+      "rule": "supported_claim_cites_now_superseded_source",
+      "source_ids": [
+        "S-002"
+      ],
+      "before_evidence_status": "supported",
+      "after_evidence_status": "supported",
+      "note": "Cites now-superseded source(s) S-002; verify.py raises this as a new blocking/major issue on recheck (see gate_after). The claim's evidence_status is not auto-edited — a human decides."
+    },
+    {
+      "claim_id": "C-005",
+      "direction": "weakened",
+      "rule": "supported_claim_cites_now_superseded_source",
+      "source_ids": [
+        "S-002"
+      ],
+      "before_evidence_status": "supported",
+      "after_evidence_status": "supported",
+      "note": "Cites now-superseded source(s) S-002; verify.py raises this as a new blocking/major issue on recheck (see gate_after). The claim's evidence_status is not auto-edited — a human decides."
+    },
+    {
+      "claim_id": "C-022",
+      "direction": "weakened",
+      "rule": "supported_claim_cites_now_superseded_source",
+      "source_ids": [
+        "S-002"
+      ],
+      "before_evidence_status": "supported",
+      "after_evidence_status": "supported",
+      "note": "Cites now-superseded source(s) S-002; verify.py raises this as a new blocking/major issue on recheck (see gate_after). The claim's evidence_status is not auto-edited — a human decides."
+    },
+    {
+      "claim_id": "C-027",
+      "direction": "weakened",
+      "rule": "supported_claim_cites_now_superseded_source",
+      "source_ids": [
+        "S-002"
+      ],
+      "before_evidence_status": "supported",
+      "after_evidence_status": "supported",
+      "note": "Cites now-superseded source(s) S-002; verify.py raises this as a new blocking/major issue on recheck (see gate_after). The claim's evidence_status is not auto-edited — a human decides."
+    },
+    {
+      "claim_id": "C-028",
+      "direction": "weakened",
+      "rule": "supported_claim_cites_now_superseded_source",
+      "source_ids": [
+        "S-002"
+      ],
+      "before_evidence_status": "supported",
+      "after_evidence_status": "supported",
+      "note": "Cites now-superseded source(s) S-002; verify.py raises this as a new blocking/major issue on recheck (see gate_after). The claim's evidence_status is not auto-edited — a human decides."
+    }
+  ],
+  "contradiction_changes": [
+    {
+      "id": "X-001",
+      "status_before": "partially_resolved",
+      "status_after": "partially_resolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-002",
+      "status_before": "unresolved",
+      "status_after": "unresolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-003",
+      "status_before": "partially_resolved",
+      "status_after": "partially_resolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-004",
+      "status_before": "unresolved",
+      "status_after": "unresolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-005",
+      "status_before": "partially_resolved",
+      "status_after": "partially_resolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-006",
+      "status_before": "unresolved",
+      "status_after": "unresolved",
+      "reason": "referenced source(s) S-002 changed class this pass; resolution_status is unchanged (recheck does not re-adjudicate contradictions)"
+    },
+    {
+      "id": "X-007",
+      "status_before": "partially_resolved",
+      "status_after": "partially_resolved",
+      "reason": "no source referenced by this contradiction's claims changed class"
+    },
+    {
+      "id": "X-008",
+      "status_before": "unresolved",
+      "status_after": "unresolved",
+      "reason": "referenced source(s) S-002 changed class this pass; resolution_status is unchanged (recheck does not re-adjudicate contradictions)"
+    }
+  ],
+  "gate_before": {
+    "status": "PASS_WITH_CAVEATS",
+    "coverage_score": 100,
+    "traceability_score": 100,
+    "argument_support_score": 0,
+    "contradiction_handling_score": 25,
+    "recommendation_support_score": 100
+  },
+  "gate_after": {
+    "status": "REVISE",
+    "coverage_score": 100,
+    "traceability_score": 100,
+    "argument_support_score": 0,
+    "contradiction_handling_score": 25,
+    "recommendation_support_score": 100
+  },
+  "gate_changed": true,
+  "tripwires_evaluated": [
+    {
+      "id": "T-001",
+      "monitoring_source": "operator failure-injection benchmark review",
+      "was_rechecked": false,
+      "condition_fired": null,
+      "note": "monitoring_source operator failure-injection benchmark review was not_rechecked this pass; tripwire status unknown, not cleared"
+    },
+    {
+      "id": "T-002",
+      "monitoring_source": "S-001",
+      "was_rechecked": true,
+      "condition_fired": false,
+      "note": "monitoring_source S-001 re-resolved unchanged this pass"
+    },
+    {
+      "id": "T-003",
+      "monitoring_source": "local solver profiling and on-call review",
+      "was_rechecked": false,
+      "condition_fired": null,
+      "note": "monitoring_source local solver profiling and on-call review was not_rechecked this pass; tripwire status unknown, not cleared"
+    }
+  ],
+  "pivotal_claims_touched": []
+}

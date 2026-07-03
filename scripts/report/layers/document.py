@@ -324,19 +324,22 @@ def _tripwires_html(tripwires) -> str:
         threshold = ""
         if tw.get("threshold_or_event"):
             threshold = f'<div class="tw-threshold">{text_refs(tw.get("threshold_or_event"))}</div>'
+        cost_slug = str(tw.get("reversal_cost") or "unknown").strip().lower() or "unknown"
         rows += (
-            f'<tr id="ref-{e(tid)}"><td><span class="mono">{e(tid)}</span> '
-            f'{text_refs(tw.get("condition", ""))}{threshold}</td>'
-            f'<td>{watches}</td><td>{monitor}</td><td>{cadence}</td>'
-            f'<td>{cost} {direction}</td><td>{text_refs(tw.get("action", ""))}</td></tr>'
+            f'<article class="tw-card tw-cost-{e(cost_slug)}" id="ref-{e(tid)}">'
+            f'<header class="tw-head"><span class="tw-id mono">{e(tid)}</span>'
+            f'<span class="tw-cond">{text_refs(tw.get("condition", ""))}</span>'
+            f'<span class="tw-badges">{monitor} {cost} {direction}</span></header>'
+            f'{threshold}'
+            f'<div class="tw-grid">'
+            f'<div class="tw-field"><span class="tw-k">Watches</span><span class="tw-v">{watches}</span></div>'
+            f'<div class="tw-field"><span class="tw-k">Cadence</span><span class="tw-v">{cadence or "—"}</span></div>'
+            f'<div class="tw-field"><span class="tw-k">Action</span><span class="tw-v">{text_refs(tw.get("action", ""))}</span></div>'
+            f'</div></article>'
         )
     if not rows:
         return ""
-    return (
-        '<table class="tripwire-table"><thead><tr><th>Condition</th><th>Watches</th>'
-        '<th>Monitor</th><th>Cadence</th><th>Reversal cost</th><th>Action</th></tr>'
-        f'</thead><tbody>{rows}</tbody></table>'
-    )
+    return f'<div class="tripwire-cards">{rows}</div>'
 
 
 # --- A6/A1/A2: contradiction resolution status (shared) --------------------- #
@@ -756,10 +759,16 @@ def build(data: dict, layer: str = "all") -> str:
                         val_html = text_refs(val)
                     meta_bits.append(f"<span><b>{label_name}</b> {val_html}</span>")
             source_meta = f'<span class="source-meta">{"".join(meta_bits)}</span>' if meta_bits else ""
-            identity = " ".join(b for b in (_source_class_badges(s), _source_identity_badges(s)) if b)
+            class_badges = _source_class_badges(s)
+            identity = " ".join(b for b in (class_badges, _source_identity_badges(s)) if b)
             identity_html = (" " + identity) if identity else ""
-            items += ('<li id="ref-%s"><span class="sid">%s</span> %s <span class="ty">· %s</span>%s%s</li>' % (
-                e(sid), e(sid), display, e(s.get("type", "")), identity_html, note + source_meta))
+            # Drop the plain "· <type>" label when the source-class chip already states it.
+            type_txt = str(s.get("type", "") or "")
+            _norm = lambda v: str(v or "").strip().lower().replace("-", "_").replace(" ", "_")
+            dup = class_badges and _norm(type_txt) == _norm(s.get("source_class"))
+            ty_html = "" if (not type_txt or dup) else f' <span class="ty">· {e(type_txt)}</span>'
+            items += ('<li id="ref-%s"><span class="sid">%s</span> %s%s%s%s</li>' % (
+                e(sid), e(sid), display, ty_html, identity_html, note + source_meta))
         source_body = '<ul class="src">' + items + "</ul>"
         if data.get("source_bibtex"):
             source_body += (

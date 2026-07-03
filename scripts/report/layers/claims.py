@@ -1,6 +1,8 @@
-"""Claims ledger table."""
+"""Claims ledger cards."""
 
 from __future__ import annotations
+
+import re
 
 
 from report.components.badges import _EVIDENCE_TAG, _locator_text
@@ -78,7 +80,6 @@ def _claims_table_html(claims, effects_by_claim=None, full=True) -> str:
                 local_date = c["created_at"]
             meta_chips.append(f'<span class="claim-chip">🕐 {e(local_date)}</span>')
         meta_html = f'<span class="claim-meta">{"".join(meta_chips)}</span>' if meta_chips else ""
-        src_html = refs(c.get("source_ids")) or "—"
         verification = c.get("content_verification")
         if isinstance(verification, dict):
             locator = verification.get("evidence_locator")
@@ -107,12 +108,24 @@ def _claims_table_html(claims, effects_by_claim=None, full=True) -> str:
             ("atomicity", atom),
             ("content_verification", verification),
         ), "Claim details")
-        rows += ('<tr id="ref-%s"><td class="mono">%s</td><td style="text-transform:capitalize">%s</td>'
-                 '<td><span class="tag kind">%s</span></td>'
-                 '<td><span class="tag %s">%s</span></td>'
-                 '<td>%s%s%s%s</td><td>%s</td><td>%s</td></tr>') % (
-                     e(cid), e(cid), e(persp), e(ctype), scls, e(slbl),
-                     text, cev_html, meta_html, "", src_html, detail_html)
-    return ('<table class="claims-table"><thead><tr><th>ID</th><th>Lens</th><th>Type</th>'
-            '<th>Status</th><th>Claim</th><th>Sources</th><th>Details</th></tr></thead><tbody>'
-            + rows + "</tbody></table>")
+        lens_slug = re.sub(r"[^a-z0-9]+", "-", str(c.get("perspective") or "").lower()).strip("-") or "unknown"
+        chips = refs(c.get("source_ids"))
+        src_block = (f'<span class="cc-src">Sources{chips}</span>' if chips.strip()
+                     else '<span class="cc-src cc-src-none">No cited source</span>')
+        rows += (
+            '<article class="claim-card claim-card--%s" id="ref-%s">'
+            '<header class="cc-head">'
+            '<span class="cc-id mono">%s</span>'
+            '<span class="cc-lens">%s</span>'
+            '<span class="tag kind cc-type">%s</span>'
+            '<span class="tag %s cc-status">%s</span>'
+            '</header>'
+            '<div class="cc-claim">%s%s</div>'
+            '<div class="cc-foot">%s%s</div>'
+            '%s'
+            '</article>'
+        ) % (
+            e(lens_slug), e(cid), e(cid), e(persp), e(ctype), scls, e(slbl),
+            text, cev_html, meta_html, src_block, detail_html,
+        )
+    return f'<div class="claims-cards">{rows}</div>'

@@ -1,0 +1,2103 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        6,
+        26
+      ]
+    ],
+    "date-time": "2026-06-26T15:13:45Z",
+    "timestamp": 1782486825488,
+    "version": "3.54.5"
+  },
+  "reference-count": 172,
+  "publisher": "Elsevier BV",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            9,
+            1
+          ]
+        ],
+        "date-time": "2023-09-01T00:00:00Z",
+        "timestamp": 1693526400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            9,
+            1
+          ]
+        ],
+        "date-time": "2023-09-01T00:00:00Z",
+        "timestamp": 1693526400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            7,
+            15
+          ]
+        ],
+        "date-time": "2023-07-15T00:00:00Z",
+        "timestamp": 1689379200000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "http://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "elsevier.com",
+      "sciencedirect.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2023,
+        9
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.techfore.2023.122750",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2023,
+        7,
+        26
+      ]
+    ],
+    "date-time": "2023-07-26T15:39:55Z",
+    "timestamp": 1690385995000
+  },
+  "page": "122750",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 98,
+  "special_numbering": "C",
+  "title": "Technology and jobs: A systematic literature review",
+  "prefix": "10.1016",
+  "volume": "194",
+  "author": [
+    {
+      "given": "Kerstin",
+      "family": "Hötte",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Melline",
+      "family": "Somers",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Angelos",
+      "family": "Theodorakopoulos",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "78",
+  "reference": [
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0005",
+      "doi-asserted-by": "crossref",
+      "first-page": "7",
+      "DOI": "10.1257/jel.40.1.7",
+      "article-title": "Technical change, inequality, and the labor market",
+      "volume": "40",
+      "author": "Acemoglu",
+      "year": "2002",
+      "journal-title": "J. Econ. Lit."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0010",
+      "series-title": "Handbook of Labor Economics",
+      "doi-asserted-by": "crossref",
+      "first-page": "1043",
+      "DOI": "10.1016/S0169-7218(11)02410-5",
+      "article-title": "Skills, tasks and technologies: implications for employment and earnings",
+      "volume": "4",
+      "author": "Acemoglu",
+      "year": "2011"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0015",
+      "doi-asserted-by": "crossref",
+      "first-page": "3",
+      "DOI": "10.1257/jep.33.2.3",
+      "article-title": "Automation and new tasks: how technology displaces and reinstates labor",
+      "volume": "33",
+      "author": "Acemoglu",
+      "year": "2019",
+      "journal-title": "J. Econ. Perspect."
+    },
+    {
+      "issue": "6",
+      "key": "10.1016/j.techfore.2023.122750_bb0020",
+      "doi-asserted-by": "crossref",
+      "first-page": "2188",
+      "DOI": "10.1086/705716",
+      "article-title": "Robots and jobs: evidence from US labor markets",
+      "volume": "128",
+      "author": "Acemoglu",
+      "year": "2020",
+      "journal-title": "J. Polit. Econ."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0025",
+      "first-page": "682",
+      "article-title": "Technology, trade sensitivity, and labor displacement",
+      "volume": "66",
+      "author": "Addison",
+      "year": "2000",
+      "journal-title": "South. Econ. J."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0030",
+      "series-title": "CEPR Discussion Paper No. DP16868",
+      "article-title": "The effects of automation on labor demand: a survey of the recent literature",
+      "author": "Aghion",
+      "year": "2022"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0035",
+      "doi-asserted-by": "crossref",
+      "first-page": "1497",
+      "DOI": "10.1007/s00191-020-00682-8",
+      "article-title": "Wage and employment by skill levels in technological evolution of south and east Europe",
+      "volume": "30",
+      "author": "Angelini",
+      "year": "2020",
+      "journal-title": "J. Evol. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0040",
+      "doi-asserted-by": "crossref",
+      "first-page": "157",
+      "DOI": "10.1016/j.econlet.2017.07.001",
+      "article-title": "Revisiting the risk of automation",
+      "volume": "159",
+      "author": "Arntz",
+      "year": "2017",
+      "journal-title": "Econ. Lett."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0045",
+      "series-title": "Handbook of Innovation Indicators and Measurement",
+      "article-title": "History of the community innovation survey",
+      "author": "Arundel",
+      "year": "2013"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0050",
+      "series-title": "ILR Review",
+      "first-page": "315",
+      "article-title": "The effects of broadband internet expansion on labor market outcomes",
+      "volume": "66.2",
+      "author": "Atasoy",
+      "year": "2013"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0055",
+      "doi-asserted-by": "crossref",
+      "first-page": "6",
+      "DOI": "10.1287/isre.2015.0618",
+      "article-title": "On the longitudinal effects of IT use on firm-level employment",
+      "volume": "27",
+      "author": "Atasoy",
+      "year": "2016",
+      "journal-title": "Inf. Syst. Res."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0060",
+      "doi-asserted-by": "crossref",
+      "first-page": "36",
+      "DOI": "10.1016/j.techfore.2017.10.015",
+      "article-title": "The impact of technological change on employment: the case of press digitisation",
+      "volume": "128",
+      "author": "Aubert-Tarby",
+      "year": "2018",
+      "journal-title": "Technol. Forecast. Soc. Chang."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0065",
+      "doi-asserted-by": "crossref",
+      "first-page": "3",
+      "DOI": "10.1257/jep.29.3.3",
+      "article-title": "Why are there still so many jobs? The history and future of workplace automation",
+      "volume": "29",
+      "author": "Autor",
+      "year": "2015",
+      "journal-title": "J. Econ. Perspect."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0070",
+      "doi-asserted-by": "crossref",
+      "first-page": "1553",
+      "DOI": "10.1257/aer.103.5.1553",
+      "article-title": "The growth of low-skill service jobs and the polarization of the US labor market",
+      "volume": "103",
+      "author": "Autor",
+      "year": "2013",
+      "journal-title": "Am. Econ. Rev."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0075",
+      "series-title": "Brookings Papers on Economic Activity",
+      "first-page": "1",
+      "article-title": "Is automation labor share–displacing? Productivity growth, employment, and the labor share",
+      "author": "Autor",
+      "year": "2018"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0080",
+      "doi-asserted-by": "crossref",
+      "first-page": "1169",
+      "DOI": "10.1162/003355398555874",
+      "article-title": "Computing inequality: have computers changed the labor market?*",
+      "volume": "113",
+      "author": "Autor",
+      "year": "1998",
+      "journal-title": "Q. J. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0085",
+      "series-title": "ILR Review",
+      "first-page": "432",
+      "article-title": "Upstairs, downstairs: computers and skills on two floors of a large Bank",
+      "volume": "55.3",
+      "author": "Autor",
+      "year": "2002"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0090",
+      "doi-asserted-by": "crossref",
+      "first-page": "1279",
+      "DOI": "10.1162/003355303322552801",
+      "article-title": "The skill content of recent technological change: an empirical exploration*",
+      "volume": "118",
+      "author": "Autor",
+      "year": "2003",
+      "journal-title": "Q. J. Econ."
+    },
+    {
+      "issue": "584",
+      "key": "10.1016/j.techfore.2023.122750_bb0095",
+      "doi-asserted-by": "crossref",
+      "first-page": "621",
+      "DOI": "10.1111/ecoj.12245",
+      "article-title": "Untangling trade and technology: evidence from local labour markets",
+      "volume": "125",
+      "author": "Autor",
+      "year": "2015",
+      "journal-title": "Econ. J."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0100",
+      "doi-asserted-by": "crossref",
+      "first-page": "123",
+      "DOI": "10.1111/j.0307-3378.2008.00277.x",
+      "article-title": "Structural shifts in UK unemployment 1979-2005: the twin impacts of financial deregulation and computerization",
+      "volume": "60",
+      "author": "Baddeley",
+      "year": "2008",
+      "journal-title": "Bull. Econ. Res."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0105",
+      "doi-asserted-by": "crossref",
+      "first-page": "122",
+      "DOI": "10.1016/j.technovation.2008.07.005",
+      "article-title": "The impact of information technologies on firm productivity: empirical evidence from Spain",
+      "volume": "29",
+      "author": "Badescu",
+      "year": "2009",
+      "journal-title": "Technovation"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0110",
+      "series-title": "The Globotics Upheaval: Globalization, Robotics, and the Future of Work",
+      "author": "Baldwin",
+      "year": "2019"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0115",
+      "series-title": "Jobs and Technology in General Equilibrium: A Three-elasticities Approach",
+      "volume": "DP15739",
+      "author": "Baldwin",
+      "year": "2021"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0120",
+      "doi-asserted-by": "crossref",
+      "first-page": "363",
+      "DOI": "10.3982/QE35",
+      "article-title": "New evidence, old puzzles: technology shocks and labor market dynamics",
+      "volume": "3",
+      "author": "Balleer",
+      "year": "2012",
+      "journal-title": "Quant. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0125",
+      "series-title": "ILO Working Papers",
+      "article-title": "The future of work a literature review",
+      "author": "Balliester Reis",
+      "year": "2018"
+    },
+    {
+      "issue": "8",
+      "key": "10.1016/j.techfore.2023.122750_bb0130",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.respol.2019.03.010",
+      "article-title": "Is this time different? How digitalization influences job creation and destruction",
+      "volume": "48",
+      "author": "Balsmeier",
+      "year": "2019",
+      "journal-title": "Res. Policy"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0135",
+      "doi-asserted-by": "crossref",
+      "first-page": "549",
+      "DOI": "10.1016/j.jeconom.2004.05.013",
+      "article-title": "Skill-biased technical change in US manufacturing: a general index approach",
+      "volume": "126",
+      "author": "Baltagi",
+      "year": "2005",
+      "journal-title": "J. Econ."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0140",
+      "doi-asserted-by": "crossref",
+      "first-page": "79",
+      "DOI": "10.1111/sjoe.12129",
+      "article-title": "IT-based technical change and job instability",
+      "volume": "118",
+      "author": "Behaghel",
+      "year": "2016",
+      "journal-title": "Scand. J. Econ."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0145",
+      "doi-asserted-by": "crossref",
+      "first-page": "367",
+      "DOI": "10.2307/2118467",
+      "article-title": "Changes in the demand for skilled labor within US manufacturing: evidence from the annual survey of manufactures",
+      "volume": "109",
+      "author": "Berman",
+      "year": "1994",
+      "journal-title": "Q. J. Econ."
+    },
+    {
+      "issue": "100",
+      "key": "10.1016/j.techfore.2023.122750_bb0150",
+      "doi-asserted-by": "crossref",
+      "first-page": "589",
+      "DOI": "10.1093/epolic/eiaa001",
+      "article-title": "Automation and jobs: when technology boosts employment",
+      "volume": "34",
+      "author": "Bessen",
+      "year": "2020",
+      "journal-title": "Econ. Policy"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0155",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1016/j.jpolmod.2016.12.004",
+      "article-title": "The impact of ICT and e-commerce on employment in Europe",
+      "volume": "39",
+      "author": "Biagi",
+      "year": "2017",
+      "journal-title": "J. Policy Model"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0160",
+      "doi-asserted-by": "crossref",
+      "first-page": "170",
+      "DOI": "10.1257/aer.20151720",
+      "article-title": "How do hours worked vary with income? Cross-country evidence and implications",
+      "volume": "108",
+      "author": "Bick",
+      "year": "2018",
+      "journal-title": "Am. Econ. Rev."
+    },
+    {
+      "issue": "100",
+      "key": "10.1016/j.techfore.2023.122750_bb0165",
+      "doi-asserted-by": "crossref",
+      "first-page": "627",
+      "DOI": "10.1093/epolic/eiaa005",
+      "article-title": "Who is afraid of machines?",
+      "volume": "34",
+      "author": "Blanas",
+      "year": "2019",
+      "journal-title": "Econ. Policy"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0170",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.labeco.2020.101953",
+      "article-title": "Occupational routine intensity and the costs of job loss: evidence from mass layoffs",
+      "volume": "68",
+      "author": "Blien",
+      "year": "2021",
+      "journal-title": "Labour Econ."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0175",
+      "doi-asserted-by": "crossref",
+      "first-page": "28",
+      "DOI": "10.1111/j.1467-8462.2009.00574.x",
+      "article-title": "Technological change in Australian manufacturing",
+      "volume": "43",
+      "author": "Bloch",
+      "year": "2010",
+      "journal-title": "Aust. Econ. Rev."
+    },
+    {
+      "issue": "6",
+      "key": "10.1016/j.techfore.2023.122750_bb0180",
+      "doi-asserted-by": "crossref",
+      "first-page": "799",
+      "DOI": "10.1016/j.respol.2010.02.017",
+      "article-title": "Innovation and employment: a reinvestigation using revised Pavitt classes",
+      "volume": "39",
+      "author": "Bogliacino",
+      "year": "2010",
+      "journal-title": "Res. Policy"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0185",
+      "doi-asserted-by": "crossref",
+      "first-page": "22",
+      "DOI": "10.7758/rsf.2019.5.5.02",
+      "article-title": "From immigrants to robots: the changing locus of substitutes for workers",
+      "volume": "5",
+      "author": "Borjas",
+      "year": "2019",
+      "journal-title": "RSF"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0190",
+      "doi-asserted-by": "crossref",
+      "first-page": "377",
+      "DOI": "10.1111/1467-8462.12245",
+      "article-title": "Are robots taking our jobs?",
+      "volume": "50",
+      "author": "Borland",
+      "year": "2017",
+      "journal-title": "Aust. Econ. Rev."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0195",
+      "doi-asserted-by": "crossref",
+      "first-page": "617",
+      "DOI": "10.1080/00036840110048474",
+      "article-title": "Trade and technological explanations for changes in sectoral labour demand in OECD economies",
+      "volume": "34",
+      "author": "Boyle",
+      "year": "2002",
+      "journal-title": "Appl. Econ."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0200",
+      "doi-asserted-by": "crossref",
+      "first-page": "51",
+      "DOI": "10.1093/icc/dty063",
+      "article-title": "What drives labor market polarization in advanced countries? The role of China and technology",
+      "volume": "28",
+      "author": "Breemersch",
+      "year": "2019",
+      "journal-title": "Ind. Corp. Chang."
+    },
+    {
+      "issue": "11",
+      "key": "10.1016/j.techfore.2023.122750_bb0205",
+      "doi-asserted-by": "crossref",
+      "first-page": "3634",
+      "DOI": "10.1257/aer.20190687",
+      "article-title": "Methods matter: P-hacking and publication bias in causal analysis in economics",
+      "volume": "110",
+      "author": "Brodeur",
+      "year": "2020",
+      "journal-title": "Am. Econ. Rev."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0210",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1111/1468-232X.00233",
+      "article-title": "The impact of technological change on work and wages",
+      "volume": "41",
+      "author": "Brown",
+      "year": "2002",
+      "journal-title": "Ind. Relat."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0215",
+      "series-title": "Frontier Issues: The Impact of the Technological Revolution on Labour Markets and Income Distribution",
+      "author": "Bruckner",
+      "year": "2017"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0220",
+      "series-title": "The Second Machine Age: Work, Progress, and Prosperity in a Time of Brilliant Technologies",
+      "author": "Brynjolfsson",
+      "year": "2014"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0225",
+      "doi-asserted-by": "crossref",
+      "first-page": "461",
+      "DOI": "10.1093/oxrep/gry003",
+      "article-title": "Job polarization: an historical perspective",
+      "volume": "34",
+      "author": "Buyst",
+      "year": "2018",
+      "journal-title": "Oxf. Rev. Econ. Policy"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0230",
+      "doi-asserted-by": "crossref",
+      "first-page": "83",
+      "DOI": "10.1111/joes.12190",
+      "article-title": "The innovation-employment Nexus: a critical survey of theory and empirics",
+      "volume": "32",
+      "author": "Calvino",
+      "year": "2018",
+      "journal-title": "J. Econ. Surv."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0235",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.techfore.2019.119828",
+      "article-title": "Automation technologies: long-term effects for Spanish industrial firms",
+      "volume": "151",
+      "author": "Camina",
+      "year": "2020",
+      "journal-title": "Technol. Forecast. Soc. Chang."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0240",
+      "doi-asserted-by": "crossref",
+      "first-page": "322",
+      "DOI": "10.1177/0160017612462874",
+      "article-title": "Innovation and employment dynamics in European regions",
+      "volume": "36",
+      "author": "Capello",
+      "year": "2013",
+      "journal-title": "Int. Reg. Sci. Rev."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0245",
+      "doi-asserted-by": "crossref",
+      "first-page": "294",
+      "DOI": "10.1111/ecin.12829",
+      "article-title": "The U.S. labor income share and automation shocks",
+      "volume": "58",
+      "author": "Charalampidis",
+      "year": "2020",
+      "journal-title": "Econ. Inq."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0250",
+      "doi-asserted-by": "crossref",
+      "first-page": "143",
+      "DOI": "10.1007/s10479-012-1087-4",
+      "article-title": "Total factor productivity growth and directions of technical change bias: evidence from 99 OECD and non-OECD countries",
+      "volume": "214",
+      "author": "Chen",
+      "year": "2014",
+      "journal-title": "Ann. Oper. Res."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0255",
+      "doi-asserted-by": "crossref",
+      "first-page": "999",
+      "DOI": "10.1016/j.respol.2014.11.007",
+      "article-title": "How does information technology improve aggregate productivity? A new channel of productivity dispersion and reallocation",
+      "volume": "44",
+      "author": "Chun",
+      "year": "2015",
+      "journal-title": "Res. Policy"
+    },
+    {
+      "issue": "8",
+      "key": "10.1016/j.techfore.2023.122750_bb0260",
+      "doi-asserted-by": "crossref",
+      "first-page": "734",
+      "DOI": "10.1080/10438599.2017.1258765",
+      "article-title": "Technology, employment and skills",
+      "volume": "26",
+      "author": "Cirillo",
+      "year": "2017",
+      "journal-title": "Econ. Innov. New Technol."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0265",
+      "doi-asserted-by": "crossref",
+      "first-page": "171",
+      "DOI": "10.1016/j.infoecopol.2012.11.001",
+      "article-title": "ICT services and small businesses’ productivity gains: an analysis of the adoption of broadband internet technology",
+      "volume": "25",
+      "author": "Colombo",
+      "year": "2013",
+      "journal-title": "Inf. Econ. Policy"
+    },
+    {
+      "issue": "57",
+      "key": "10.1016/j.techfore.2023.122750_bb0270",
+      "first-page": "6127",
+      "article-title": "Robotization and labour dislocation in the manufacturing sectors of OECD countries: a panel VAR approach",
+      "volume": "51",
+      "author": "Compagnucci",
+      "year": "2019"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0275",
+      "doi-asserted-by": "crossref",
+      "first-page": "243",
+      "DOI": "10.1080/13504851.2015.1068913",
+      "article-title": "Advanced technology, innovation, wages and productivity in the Canadian manufacturing sector",
+      "volume": "23",
+      "author": "Cozzarin",
+      "year": "2016",
+      "journal-title": "Appl. Econ. Lett."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0280",
+      "doi-asserted-by": "crossref",
+      "first-page": "346",
+      "DOI": "10.1080/13662716.2016.1261695",
+      "article-title": "Innovation, creative destruction and structural change: firm-level evidence from European countries",
+      "volume": "24",
+      "author": "Dachs",
+      "year": "2017",
+      "journal-title": "Ind. Innov."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0285",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.labeco.2020.101885",
+      "article-title": "The rise of robots and the fall of routine jobs",
+      "volume": "66",
+      "author": "de Vries",
+      "year": "2020",
+      "journal-title": "Labour Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0290",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jjie.2020.101108",
+      "article-title": "Robots and industrial labor: evidence from Japan",
+      "volume": "58",
+      "author": "Dekle",
+      "year": "2020",
+      "journal-title": "J. Jpn. Int. Econ."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0295",
+      "doi-asserted-by": "crossref",
+      "first-page": "1593",
+      "DOI": "10.1093/qje/qjx022",
+      "article-title": "The growing importance of social skills in the labor market",
+      "volume": "132",
+      "author": "Deming",
+      "year": "2017",
+      "journal-title": "Q. J. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0300",
+      "doi-asserted-by": "crossref",
+      "first-page": "304",
+      "DOI": "10.1016/j.techfore.2018.09.024",
+      "article-title": "The impacts of digital transformation on the labour market: substitution potentials of occupations in Germany",
+      "volume": "137",
+      "author": "Dengler",
+      "year": "2018",
+      "journal-title": "Technol. Forecast. Soc. Chang."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0305",
+      "doi-asserted-by": "crossref",
+      "first-page": "245",
+      "DOI": "10.1016/S0925-5273(01)00115-3",
+      "article-title": "Technological innovation and employment: data from a decade in Spain",
+      "volume": "75",
+      "author": "Diaz",
+      "year": "2002",
+      "journal-title": "Int. J. Prod. Econ."
+    },
+    {
+      "issue": "59",
+      "key": "10.1016/j.techfore.2023.122750_bb0310",
+      "doi-asserted-by": "crossref",
+      "first-page": "6400",
+      "DOI": "10.1080/00036846.2020.1795072",
+      "article-title": "Is the decline in labour’s share in the US driven by changes in technology and/or market power? An empirical analysis",
+      "volume": "52",
+      "author": "Dixon",
+      "year": "2020",
+      "journal-title": "Appl. Econ."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0315",
+      "doi-asserted-by": "crossref",
+      "first-page": "665",
+      "DOI": "10.1080/1369118X.2020.1716043",
+      "article-title": "Perceptions about the impact of automation in the workplace",
+      "volume": "23",
+      "author": "Dodel",
+      "year": "2020",
+      "journal-title": "Inf. Commun. Soc."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0320",
+      "doi-asserted-by": "crossref",
+      "first-page": "367",
+      "DOI": "10.1111/j.0950-0804.2005.00252.x",
+      "article-title": "Publication bias in the economic freedom and economic growth literature",
+      "volume": "19",
+      "author": "Doucouliagos",
+      "year": "2005",
+      "journal-title": "J. Econ. Surv."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0325",
+      "doi-asserted-by": "crossref",
+      "first-page": "592",
+      "DOI": "10.1016/j.red.2008.12.002",
+      "article-title": "Technology shocks around the world",
+      "volume": "12",
+      "author": "Dupaigne",
+      "year": "2009",
+      "journal-title": "Rev. Econ. Dyn."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0330",
+      "series-title": "Finance & Economics",
+      "article-title": "Economists are revising their views on robots and jobs",
+      "volume": "2022",
+      "author": "Economist, The",
+      "year": "2022"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0335",
+      "doi-asserted-by": "crossref",
+      "first-page": "15",
+      "DOI": "10.1016/j.red.2017.12.003",
+      "article-title": "On the welfare implications of automation",
+      "volume": "29",
+      "author": "Eden",
+      "year": "2018",
+      "journal-title": "Rev. Econ. Dyn."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0340",
+      "doi-asserted-by": "crossref",
+      "first-page": "255",
+      "DOI": "10.1016/0040-1625(94)90049-3",
+      "article-title": "The impact of industrial robots on the level and structure of employment in Germany— a simulation study for the period 1980–2000",
+      "volume": "45",
+      "author": "Edler",
+      "year": "1994",
+      "journal-title": "Technol. Forecast. Soc. Chang."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0345",
+      "doi-asserted-by": "crossref",
+      "first-page": "158",
+      "DOI": "10.1016/j.econmod.2019.07.015",
+      "article-title": "The effects of technological development on the labor share of national income",
+      "volume": "87",
+      "author": "Ergül",
+      "year": "2020",
+      "journal-title": "Econ. Model."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0350",
+      "author": "EUKLEMS"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0355",
+      "series-title": "European Skills Agenda. Tech. Rep",
+      "author": "European Commission",
+      "year": "2020"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0360",
+      "series-title": "Vocational Education and Training: Skills for Today and for the Future. Tech. Rep",
+      "author": "European Commission",
+      "year": "2022"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0365",
+      "doi-asserted-by": "crossref",
+      "first-page": "871",
+      "DOI": "10.1093/icc/dtr069",
+      "article-title": "The impact of technological and organizational innovations on employment in European firms",
+      "volume": "21",
+      "author": "Evangelista",
+      "year": "2012",
+      "journal-title": "Ind. Corp. Chang."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0370",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jinteco.2020.103384",
+      "article-title": "Robots and reshoring: evidence from Mexican labor markets",
+      "volume": "127",
+      "author": "Faber",
+      "year": "2020",
+      "journal-title": "J. Int. Econ."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0375",
+      "doi-asserted-by": "crossref",
+      "first-page": "457",
+      "DOI": "10.1080/00343409750132252",
+      "article-title": "Technology, growth and unemployment across European regions",
+      "volume": "31",
+      "author": "Fagerberg",
+      "year": "1997",
+      "journal-title": "Reg. Stud."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0380",
+      "first-page": "268",
+      "article-title": "Employment effects of technological and organizational innovations: evidence based on linked firm-level data for Austria",
+      "volume": "235",
+      "author": "Falk",
+      "year": "2015",
+      "journal-title": "Jahrb. fur Natl. Stat."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0385",
+      "doi-asserted-by": "crossref",
+      "first-page": "1099",
+      "DOI": "10.1007/s00191-013-0308-6",
+      "article-title": "Technological unemployment in industrial countries",
+      "volume": "23",
+      "author": "Feldmann",
+      "year": "2013",
+      "journal-title": "J. Evol. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0390",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.techfore.2023.122448",
+      "article-title": "Automation technologies and their impact on employment: a review, synthesis and future research agenda",
+      "volume": "191",
+      "author": "Filippi",
+      "year": "2023",
+      "journal-title": "Technol. Forecast. Soc. Chang."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0395",
+      "doi-asserted-by": "crossref",
+      "first-page": "461",
+      "DOI": "10.1006/redy.1999.0080",
+      "article-title": "Equipment investment and the relative demand for skilled labor: international evidence",
+      "volume": "3",
+      "author": "Flug",
+      "year": "2000",
+      "journal-title": "Rev. Econ. Dyn."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0400",
+      "doi-asserted-by": "crossref",
+      "first-page": "317",
+      "DOI": "10.1016/j.labeco.2018.02.003",
+      "article-title": "Job polarization, technological change and routinization: evidence for Portugal",
+      "volume": "51",
+      "author": "Fonseca",
+      "year": "2018",
+      "journal-title": "Labour Econ."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0405",
+      "doi-asserted-by": "crossref",
+      "first-page": "47",
+      "DOI": "10.1257/jep.32.2.47",
+      "article-title": "New perspectives on the decline of US manufacturing employment",
+      "volume": "32",
+      "author": "Fort",
+      "year": "2018",
+      "journal-title": "J. Econ. Perspect."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0410",
+      "doi-asserted-by": "crossref",
+      "first-page": "548",
+      "DOI": "10.1016/j.jbusres.2019.09.019",
+      "article-title": "Digitalization of work and entry into entrepreneurship",
+      "volume": "125",
+      "author": "Fossen",
+      "year": "2021",
+      "journal-title": "J. Bus. Res."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0415",
+      "doi-asserted-by": "crossref",
+      "first-page": "254",
+      "DOI": "10.1016/j.techfore.2016.08.019",
+      "article-title": "The future of employment: how susceptible are jobs to computerisation?",
+      "volume": "114",
+      "author": "Frey",
+      "year": "2017",
+      "journal-title": "Technol. Forecast. Soc. Chang."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0420",
+      "doi-asserted-by": "crossref",
+      "first-page": "670",
+      "DOI": "10.1016/j.jbusres.2020.05.051",
+      "article-title": "Diffusion of industrial robotics and inclusive growth: labour market evidence from cross country data",
+      "volume": "122",
+      "author": "Fu",
+      "year": "2021",
+      "journal-title": "J. Bus. Res."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0425",
+      "doi-asserted-by": "crossref",
+      "first-page": "179",
+      "DOI": "10.1016/j.jbankfin.2005.03.008",
+      "article-title": "Are labor-saving technologies lowering employment in the banking industry?",
+      "volume": "30",
+      "author": "Fung",
+      "year": "2006",
+      "journal-title": "J. Bank. Financ."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0430",
+      "doi-asserted-by": "crossref",
+      "first-page": "262",
+      "DOI": "10.1257/app.20150411",
+      "article-title": "A short-run view of what computers do: evidence from a UK tax incentive",
+      "volume": "9",
+      "author": "Gaggl",
+      "year": "2017",
+      "journal-title": "Am. Econ. J. Appl. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0435",
+      "doi-asserted-by": "crossref",
+      "first-page": "91",
+      "DOI": "10.1016/j.jmoneco.2018.05.005",
+      "article-title": "Structural transformation and the rise of information technology",
+      "volume": "97",
+      "author": "Gallipoli",
+      "year": "2018",
+      "journal-title": "J. Monet. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0440",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.econlet.2020.109032",
+      "article-title": "Digitizationbased automation and occupational dynamics",
+      "volume": "189",
+      "author": "Gardberg",
+      "year": "2020",
+      "journal-title": "Econ. Lett."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0445",
+      "doi-asserted-by": "crossref",
+      "first-page": "153",
+      "DOI": "10.1093/cjres/rsz025",
+      "article-title": "Are machines stealing our jobs?",
+      "volume": "13",
+      "author": "Gentili",
+      "year": "2020",
+      "journal-title": "Camb. J. Reg. Econ. Soc."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0450",
+      "doi-asserted-by": "crossref",
+      "first-page": "132",
+      "DOI": "10.1111/0008-4085.00066",
+      "article-title": "Technology and the demand for skills in Canada: an industry-level analysis",
+      "volume": "34",
+      "author": "Gera",
+      "year": "2001",
+      "journal-title": "Can. J. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0455",
+      "series-title": "Working Paper No. 803",
+      "article-title": "What do we know about the labor share and the profit share? Part I: theories",
+      "author": "Giovannoni",
+      "year": "2014"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0460",
+      "doi-asserted-by": "crossref",
+      "first-page": "3",
+      "DOI": "10.1111/pirs.12321",
+      "article-title": "The effect of ICT adoption on labour demand: a cross-region comparison",
+      "volume": "98",
+      "author": "Goaied",
+      "year": "2019",
+      "journal-title": "Pap. Reg. Sci."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0465",
+      "doi-asserted-by": "crossref",
+      "first-page": "362",
+      "DOI": "10.1093/oxrep/gry002",
+      "article-title": "The impact of technological progress on labour markets: policy challenges",
+      "volume": "34",
+      "author": "Goos",
+      "year": "2018",
+      "journal-title": "Oxf. Rev. Econ. Policy"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0470",
+      "doi-asserted-by": "crossref",
+      "first-page": "753",
+      "DOI": "10.1162/rest_a_00754",
+      "article-title": "Robots at work",
+      "volume": "100",
+      "author": "Graetz",
+      "year": "2018",
+      "journal-title": "Rev. Econ. Stat."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0475",
+      "doi-asserted-by": "crossref",
+      "first-page": "172",
+      "DOI": "10.1177/016001700761012729",
+      "article-title": "Manufacturing employment change, output demand, and labor productivity in the regions of Britain",
+      "volume": "23",
+      "author": "Graham",
+      "year": "2000",
+      "journal-title": "Int. Reg. Sci. Rev."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0480",
+      "doi-asserted-by": "crossref",
+      "first-page": "612",
+      "DOI": "10.1111/caje.12145",
+      "article-title": "Has the Canadian labour market polarized?",
+      "volume": "48",
+      "author": "Green",
+      "year": "2015",
+      "journal-title": "Can. J. Econ."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0485",
+      "doi-asserted-by": "crossref",
+      "first-page": "20",
+      "DOI": "10.1093/oep/53.1.20",
+      "article-title": "Jobs for the skilled: how technology, trade and domestic demand changed the structure of UK employment, 1979-90",
+      "volume": "53",
+      "author": "Gregory",
+      "year": "2001",
+      "journal-title": "Oxf. Econ. Pap."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0490",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.euroecorev.2020.103443",
+      "article-title": "Automation and labor force participation in advanced economies: macro and micro evidence",
+      "volume": "126",
+      "author": "Grigoli",
+      "year": "2020",
+      "journal-title": "Eur. Econ. Rev."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0500",
+      "first-page": "321",
+      "article-title": "Revisiting the global decline of the (non-housing) labor share",
+      "volume": "2",
+      "author": "Gutiérrez",
+      "year": "2020",
+      "journal-title": "Am. Econ. Rev.: Insights"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0505",
+      "doi-asserted-by": "crossref",
+      "first-page": "526",
+      "DOI": "10.1016/j.econlet.2007.09.039",
+      "article-title": "Investment-specific technological change and labor composition: evidence from the U.S. manufacturing",
+      "volume": "99",
+      "author": "Ho",
+      "year": "2008",
+      "journal-title": "Econ. Lett."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0510",
+      "doi-asserted-by": "crossref",
+      "first-page": "101",
+      "DOI": "10.1016/S0165-1765(00)00268-8",
+      "article-title": "The effects of sectoral and technological changes on the skill composition of employment in the United Kingdom 1951–91",
+      "volume": "69",
+      "author": "Hoskins",
+      "year": "2000",
+      "journal-title": "Econ. Lett."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0515",
+      "doi-asserted-by": "crossref",
+      "first-page": "251",
+      "DOI": "10.1080/13504850110060376",
+      "article-title": "Aggregation, technological change and the skill structure of the British economy 1951-1991",
+      "volume": "9",
+      "author": "Hoskins",
+      "year": "2002",
+      "journal-title": "Appl. Econ. Lett."
+    },
+    {
+      "issue": "15",
+      "key": "10.1016/j.techfore.2023.122750_bb0520",
+      "doi-asserted-by": "crossref",
+      "first-page": "1634",
+      "DOI": "10.1080/00036846.2018.1528333",
+      "article-title": "Sources of fluctuations in hours worked for Canada, Germany, Japan and the U.S.: a sign restriction VAR approach",
+      "volume": "51",
+      "author": "Huh",
+      "year": "2019",
+      "journal-title": "Appl. Econ."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0525",
+      "doi-asserted-by": "crossref",
+      "first-page": "512",
+      "DOI": "10.1080/09638199.2020.1852301",
+      "article-title": "The impact of high-technology trade on employment",
+      "volume": "30",
+      "author": "Idris",
+      "year": "2021",
+      "journal-title": "J. Int. Trade Econ. Dev."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0530",
+      "author": "IFR"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0535",
+      "doi-asserted-by": "crossref",
+      "first-page": "1803",
+      "DOI": "10.1111/caje.12180",
+      "article-title": "The employment and wage impact of broadband deployment in Canada",
+      "volume": "48",
+      "author": "Ivus",
+      "year": "2015",
+      "journal-title": "Can. J. Econ."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0540",
+      "doi-asserted-by": "crossref",
+      "first-page": "1095",
+      "DOI": "10.1111/obes.12298",
+      "article-title": "Automation and job polarization: on the decline of middling occupations in Europe",
+      "volume": "81",
+      "author": "Jerbashian",
+      "year": "2019",
+      "journal-title": "Oxf. Bull. Econ. Stat."
+    },
+    {
+      "issue": "17",
+      "key": "10.1016/j.techfore.2023.122750_bb0545",
+      "doi-asserted-by": "crossref",
+      "first-page": "1828",
+      "DOI": "10.1080/00036846.2018.1529397",
+      "article-title": "Factor substitution and labor market friction in the United States: 1948–2010",
+      "volume": "51",
+      "author": "Jiang",
+      "year": "2019",
+      "journal-title": "Appl. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0550",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.techfore.2020.120202",
+      "article-title": "Industrial robots, employment growth, and labor cost: a simultaneous equation analysis",
+      "volume": "159",
+      "author": "Jung",
+      "year": "2020",
+      "journal-title": "Technol. Forecast. Soc. Chang."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0555",
+      "doi-asserted-by": "crossref",
+      "first-page": "109",
+      "DOI": "10.1023/A:1011117710166",
+      "article-title": "The impact of foreign competition and new technologies on the demand for heterogeneous labor",
+      "volume": "1",
+      "author": "Kaiser",
+      "year": "2001",
+      "journal-title": "Rev. Ind. Organ."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0560",
+      "doi-asserted-by": "crossref",
+      "first-page": "61",
+      "DOI": "10.1093/qje/qjt032",
+      "article-title": "The global decline of the labor share*",
+      "volume": "129",
+      "author": "Karabarbounis",
+      "year": "2013",
+      "journal-title": "Q. J. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0565",
+      "series-title": "Essays in Persuasion",
+      "first-page": "321",
+      "article-title": "Economic possibilities for our grandchildren",
+      "author": "Keynes",
+      "year": "2010"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0570",
+      "doi-asserted-by": "crossref",
+      "first-page": "1304",
+      "DOI": "10.1111/grow.12405",
+      "article-title": "What drives the labor share of income in South Korea? A regional analysis",
+      "volume": "51",
+      "author": "Kim",
+      "year": "2020",
+      "journal-title": "Growth Chang."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0575",
+      "doi-asserted-by": "crossref",
+      "first-page": "361",
+      "DOI": "10.1177/0003122413481351",
+      "article-title": "The capitalist machine: computerization, workers’ power, and the decline in labor’s share within U.S. industries",
+      "volume": "78",
+      "author": "Kristal",
+      "year": "2013",
+      "journal-title": "Am. Sociol. Rev."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0580",
+      "doi-asserted-by": "crossref",
+      "first-page": "330",
+      "DOI": "10.1111/j.1467-6419.2007.00539.x",
+      "article-title": "Productivity and structural change: a review of the literature",
+      "volume": "22",
+      "author": "Krüger",
+      "year": "2008",
+      "journal-title": "J. Econ. Surv."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0585",
+      "doi-asserted-by": "crossref",
+      "first-page": "354",
+      "DOI": "10.1177/0539018415580190",
+      "article-title": "Innovation activities and the creation of new employment: an empirical assessment of South Korea’s manufacturing industry",
+      "volume": "54",
+      "author": "Kwon",
+      "year": "2015",
+      "journal-title": "Soc. Sci. Inf."
+    },
+    {
+      "issue": "9",
+      "key": "10.1016/j.techfore.2023.122750_bb0590",
+      "first-page": "895",
+      "article-title": "Automation and labor demand in European countries: a task-based approach to wage bill decomposition",
+      "volume": "68",
+      "author": "Labaj",
+      "year": "2020",
+      "journal-title": "Ekon. Cas."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0595",
+      "doi-asserted-by": "crossref",
+      "first-page": "77",
+      "DOI": "10.1093/cjres/rsz019",
+      "article-title": "Robots, skill demand and manufacturing in US regional labour markets",
+      "volume": "13",
+      "author": "Leigh",
+      "year": "2019",
+      "journal-title": "Camb. J. Reg. Econ. Soc."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0600",
+      "series-title": "OECD Education Working Papers No. 45",
+      "article-title": "How technology changes demands for human skills",
+      "author": "Levy",
+      "year": "2010"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0605",
+      "first-page": "12",
+      "article-title": "Employment shifts in high-technology industries, 1988-96",
+      "volume": "120",
+      "author": "Luker",
+      "year": "1997",
+      "journal-title": "Mon. Labor Rev."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0610",
+      "doi-asserted-by": "crossref",
+      "first-page": "400",
+      "DOI": "10.1080/09535314.2018.1474182",
+      "article-title": "Factors driving sectoral and occupational employment changes during the Spanish boom (1995–2005)",
+      "volume": "30",
+      "author": "Madariaga",
+      "year": "2018",
+      "journal-title": "Econ. Syst. Res."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0615",
+      "doi-asserted-by": "crossref",
+      "first-page": "581",
+      "DOI": "10.1111/j.0036-9292.2004.00322.x",
+      "article-title": "We can work it out: the impact of technological change on the demand for low-skill workers",
+      "volume": "51",
+      "author": "Manning",
+      "year": "2004",
+      "journal-title": "Scott. J. Political Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0620",
+      "series-title": "Economic and Philosophic Manuscripts of 1844 (M. Milligan, Trans.)",
+      "author": "Marx",
+      "year": "1988"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0625",
+      "doi-asserted-by": "crossref",
+      "first-page": "639",
+      "DOI": "10.1086/383110",
+      "article-title": "Changes in the functional structure of firms and the demand for skill",
+      "volume": "22",
+      "author": "Maurin",
+      "year": "2004",
+      "journal-title": "J. Labor Econ."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0630",
+      "doi-asserted-by": "crossref",
+      "first-page": "31",
+      "DOI": "10.1257/jep.29.3.31",
+      "article-title": "The history of technological anxiety and the future of economic growth: is this time different?",
+      "volume": "29",
+      "author": "Mokyr",
+      "year": "2015",
+      "journal-title": "J. Econ. Perspect."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0635",
+      "article-title": "The composite link between technological change and employment: a survey of the literature",
+      "author": "Mondolo",
+      "year": "2021",
+      "journal-title": "J. Econ. Surv."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0640",
+      "doi-asserted-by": "crossref",
+      "first-page": "471",
+      "DOI": "10.1162/003465300556887",
+      "article-title": "Assessing the productivity of information technology equipment in U.S. manufacturing industries",
+      "volume": "79",
+      "author": "Morrison",
+      "year": "1997",
+      "journal-title": "Rev. Econ. Stat."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0645",
+      "doi-asserted-by": "crossref",
+      "first-page": "241",
+      "DOI": "10.1111/1467-9442.00243",
+      "article-title": "The impacts of technology, trade and outsourcing on employment and labor composition",
+      "volume": "103",
+      "author": "Morrison Paul",
+      "year": "2001",
+      "journal-title": "Scand. J. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0650",
+      "series-title": "Three Treatises",
+      "article-title": "The elements of commerce, politics and finances",
+      "author": "Mortimer",
+      "year": "1772"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0655",
+      "series-title": "OECD Social, Employment and Migration Working Papers No. 202",
+      "article-title": "Automation, skills use and training",
+      "author": "Nedelkoska",
+      "year": "2018"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0660",
+      "doi-asserted-by": "crossref",
+      "first-page": "429",
+      "DOI": "10.1257/aer.97.1.429",
+      "article-title": "Structural change in a multisector model of growth",
+      "volume": "97",
+      "author": "Ngai",
+      "year": "2007",
+      "journal-title": "Am. Econ. Rev."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0665",
+      "doi-asserted-by": "crossref",
+      "first-page": "128",
+      "DOI": "10.1017/S0022050707000058",
+      "article-title": "Two centuries of productivity growth in computing",
+      "volume": "67",
+      "author": "Nordhaus",
+      "year": "2007",
+      "journal-title": "J. Econ. Hist."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0670",
+      "doi-asserted-by": "crossref",
+      "first-page": "503",
+      "DOI": "10.1093/ser/mwq029",
+      "article-title": "Upgrading or polarization? Occupational change in Britain, Germany, Spain and Switzerland, 1990–2008",
+      "volume": "9",
+      "author": "Oesch",
+      "year": "2011",
+      "journal-title": "Socio-Econ. Rev."
+    },
+    {
+      "issue": "350",
+      "key": "10.1016/j.techfore.2023.122750_bb0675",
+      "doi-asserted-by": "crossref",
+      "first-page": "271",
+      "DOI": "10.1111/ecca.12356",
+      "article-title": "Capital heterogeneity and the decline of the labour share",
+      "volume": "88",
+      "author": "O’Mahony",
+      "year": "2021",
+      "journal-title": "Economica"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0680",
+      "doi-asserted-by": "crossref",
+      "first-page": "363",
+      "DOI": "10.1093/oxrep/18.3.363",
+      "article-title": "ICT and productivity growth in the United Kingdom",
+      "volume": "18",
+      "author": "Oulton",
+      "year": "2002",
+      "journal-title": "Oxf. Rev. Econ. Policy"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0685",
+      "first-page": "191",
+      "article-title": "The employment intensity of economic growth in the G-7 countries",
+      "volume": "136",
+      "author": "Padalino",
+      "year": "1997",
+      "journal-title": "Int. Labour Rev."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0690",
+      "first-page": "372",
+      "article-title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+      "author": "Page",
+      "year": "2021",
+      "journal-title": "BMJ"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0695",
+      "doi-asserted-by": "crossref",
+      "first-page": "36",
+      "DOI": "10.1016/j.infoecopol.2017.03.002",
+      "article-title": "Are ICT displacing workers in the short run? Evidence from seven European countries",
+      "volume": "39",
+      "author": "Pantea",
+      "year": "2017",
+      "journal-title": "Inf. Econ. Policy"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0700",
+      "doi-asserted-by": "crossref",
+      "first-page": "1151",
+      "DOI": "10.1007/s00191-019-00635-w",
+      "article-title": "Beyond R&D: the role of embodied technological change in affecting employment",
+      "volume": "29",
+      "author": "Pellegrino",
+      "year": "2019",
+      "journal-title": "J. Evol. Econ."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0705",
+      "doi-asserted-by": "crossref",
+      "first-page": "201",
+      "DOI": "10.1177/0022185617741924",
+      "article-title": "Information technology and employment: the impact of job tasks and worker skills",
+      "volume": "60",
+      "author": "Peng",
+      "year": "2018",
+      "journal-title": "J. Ind. Relat."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0710",
+      "doi-asserted-by": "crossref",
+      "first-page": "615",
+      "DOI": "10.1111/joes.12402",
+      "article-title": "The decline in the U.S. labor force participation rate: a literature review",
+      "volume": "35",
+      "author": "Perez-Arce",
+      "year": "2021",
+      "journal-title": "J. Econ. Surv."
+    },
+    {
+      "issue": "6",
+      "key": "10.1016/j.techfore.2023.122750_bb0715",
+      "doi-asserted-by": "crossref",
+      "first-page": "373",
+      "DOI": "10.1080/1350485042000228222",
+      "article-title": "Technological change and employment: some micro evidence from Italy",
+      "volume": "11",
+      "author": "Piva",
+      "year": "2004",
+      "journal-title": "Appl. Econ. Lett."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0720",
+      "doi-asserted-by": "crossref",
+      "first-page": "65",
+      "DOI": "10.1007/s00712-005-0140-z",
+      "article-title": "Innovation and employment: evidence from Italian microdata",
+      "volume": "86",
+      "author": "Piva",
+      "year": "2005",
+      "journal-title": "J. Econ."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0725",
+      "doi-asserted-by": "crossref",
+      "first-page": "147",
+      "DOI": "10.1111/1756-2171.12265",
+      "article-title": "The micro elasticity of substitution and non-neutral technology",
+      "volume": "50",
+      "author": "Raval",
+      "year": "2019",
+      "journal-title": "RAND J. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0730",
+      "doi-asserted-by": "crossref",
+      "first-page": "412",
+      "DOI": "10.1016/j.jdeveco.2018.08.009",
+      "article-title": "Technology, offshoring and the rise of non-routine jobs",
+      "volume": "135",
+      "author": "Reijnders",
+      "year": "2018",
+      "journal-title": "J. Dev. Econ."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0735",
+      "doi-asserted-by": "crossref",
+      "first-page": "312",
+      "DOI": "10.1016/j.red.2013.01.005",
+      "article-title": "Is technological change biased towards the unskilled in services? An empirical investigation",
+      "volume": "16",
+      "author": "Reshef",
+      "year": "2013",
+      "journal-title": "Rev. Econ. Dyn."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0740",
+      "series-title": "Principles of Political Economy",
+      "author": "Ricardo",
+      "year": "1821"
+    },
+    {
+      "issue": "9",
+      "key": "10.1016/j.techfore.2023.122750_bb0745",
+      "doi-asserted-by": "crossref",
+      "first-page": "1762",
+      "DOI": "10.1016/j.respol.2018.06.008",
+      "article-title": "Technology and employment: mass unemployment or job creation? Empirical evidence from European patenting firms",
+      "volume": "47",
+      "author": "Roy",
+      "year": "2018",
+      "journal-title": "Res. Policy"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0750",
+      "doi-asserted-by": "crossref",
+      "first-page": "596",
+      "DOI": "10.2307/1884305",
+      "article-title": "Usher and Schumpeter on invention, innovation, and technological change",
+      "author": "Ruttan",
+      "year": "1959",
+      "journal-title": "Q. J. Econ."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0755",
+      "doi-asserted-by": "crossref",
+      "first-page": "617",
+      "DOI": "10.1007/s10290-018-0315-7",
+      "article-title": "The effects of globalization and technology on the elasticity of substitution",
+      "volume": "154",
+      "author": "Sala",
+      "year": "2018",
+      "journal-title": "Rev. World Econ."
+    },
+    {
+      "issue": "7",
+      "key": "10.1016/j.techfore.2023.122750_bb0760",
+      "doi-asserted-by": "crossref",
+      "first-page": "1555",
+      "DOI": "10.1016/j.jmoneco.2005.06.002",
+      "article-title": "Organizational capital, technology adoption and the productivity slowdown",
+      "volume": "53",
+      "author": "Samaniego",
+      "year": "2006",
+      "journal-title": "J. Monet. Econ."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0765",
+      "doi-asserted-by": "crossref",
+      "first-page": "497",
+      "DOI": "10.1016/j.jedc.2007.02.004",
+      "article-title": "Can technical change exacerbate the effects of labor market sclerosis?",
+      "volume": "32",
+      "author": "Samaniego",
+      "year": "2008",
+      "journal-title": "J. Econ. Dyn. Control."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0770",
+      "doi-asserted-by": "crossref",
+      "first-page": "s109",
+      "DOI": "10.2307/3552506",
+      "article-title": "Structural unemployment and technological change in Canada, 1990-1999",
+      "volume": "26",
+      "author": "Sargent",
+      "year": "2000",
+      "journal-title": "Can. Public Policy"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.techfore.2023.122750_bb0775",
+      "doi-asserted-by": "crossref",
+      "first-page": "461",
+      "DOI": "10.1080/10438599.2013.768492",
+      "article-title": "The co-evolution of innovation, demand and growth",
+      "volume": "22",
+      "author": "Saviotti",
+      "year": "2013",
+      "journal-title": "Econ. Innov. New Technol."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0780",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.econlet.2020.109287",
+      "article-title": "Testing the automation revolution hypothesis",
+      "volume": "193",
+      "author": "Scholl",
+      "year": "2020",
+      "journal-title": "Econ. Lett."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0785",
+      "series-title": "Automation in Everyday Life",
+      "author": "Smith",
+      "year": "2017"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0790",
+      "doi-asserted-by": "crossref",
+      "first-page": "34",
+      "DOI": "10.1016/j.strueco.2015.10.003",
+      "article-title": "Studying general purpose technologies in a multisector framework: the case of ICT in Denmark",
+      "volume": "36",
+      "author": "Strohmaier",
+      "year": "2016",
+      "journal-title": "Struct. Chang. Econ. Dyn."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0795",
+      "first-page": "203",
+      "article-title": "Patterns of structural change",
+      "volume": "1",
+      "author": "Syrquin",
+      "year": "1988",
+      "journal-title": "Handb. Dev. Econ."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0800",
+      "doi-asserted-by": "crossref",
+      "first-page": "353",
+      "DOI": "10.1023/A:1008065115819",
+      "article-title": "Employment creation in small technological and design innovators in the UK during the 1980s",
+      "volume": "11",
+      "author": "Tether",
+      "year": "1998",
+      "journal-title": "Small Bus. Econ."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0805",
+      "series-title": "Handbook of Labor, Human Resources and Population Economics",
+      "first-page": "1",
+      "article-title": "Innovation, technology adoption and employment: evidence synthesis",
+      "author": "Ugur",
+      "year": "2019"
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0810",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1016/j.worlddev.2017.03.015",
+      "article-title": "Technology adoption and employment in less developed countries: a mixed-method systematic review",
+      "volume": "96",
+      "author": "Ugur",
+      "year": "2017",
+      "journal-title": "World Dev."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0815",
+      "doi-asserted-by": "crossref",
+      "first-page": "50",
+      "DOI": "10.1111/joes.12187",
+      "article-title": "Technological innovation and employment in derived labour demand models: a hierarchical meta regression analysis",
+      "volume": "32",
+      "author": "Ugur",
+      "year": "2018",
+      "journal-title": "J. Econ. Surv."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0820",
+      "doi-asserted-by": "crossref",
+      "first-page": "81",
+      "DOI": "10.1080/135048599353681",
+      "article-title": "Technology, job creation and job destruction in Finnish manufacturing",
+      "volume": "6",
+      "author": "Vainiomaki",
+      "year": "1999",
+      "journal-title": "Appl. Econ. Lett."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0825",
+      "doi-asserted-by": "crossref",
+      "first-page": "255",
+      "DOI": "10.1086/209833",
+      "article-title": "Employment and technological innovation: evidence from U.K. manufacturing firms",
+      "volume": "15",
+      "author": "Van Reenen",
+      "year": "1997",
+      "journal-title": "J. Labor Econ."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.techfore.2023.122750_bb0830",
+      "doi-asserted-by": "crossref",
+      "first-page": "123",
+      "DOI": "10.2753/JEI0021-3624480106",
+      "article-title": "Innovation, employment and skills in advanced and developing countries: a survey of economic literature",
+      "volume": "48",
+      "author": "Vivarelli",
+      "year": "2014",
+      "journal-title": "J. Econ. Issues"
+    },
+    {
+      "issue": "7",
+      "key": "10.1016/j.techfore.2023.122750_bb0835",
+      "doi-asserted-by": "crossref",
+      "first-page": "1013",
+      "DOI": "10.1016/0048-7333(95)00878-0",
+      "article-title": "Innovation and employment in Italian manufacturing industry",
+      "volume": "25",
+      "author": "Vivarelli",
+      "year": "1996",
+      "journal-title": "Res. Policy"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.techfore.2023.122750_bb0840",
+      "doi-asserted-by": "crossref",
+      "first-page": "284",
+      "DOI": "10.1016/j.infoecopol.2013.08.002",
+      "article-title": "Information and communication technology (ICT) and Singapore’s economic growth",
+      "volume": "25",
+      "author": "Vu",
+      "year": "2013",
+      "journal-title": "Inf. Econ. Policy"
+    },
+    {
+      "issue": "43",
+      "key": "10.1016/j.techfore.2023.122750_bb0845",
+      "doi-asserted-by": "crossref",
+      "first-page": "4711",
+      "DOI": "10.1080/00036846.2019.1597254",
+      "article-title": "The labour income share and the relative price of investment in the US: an empirical investigation",
+      "volume": "51",
+      "author": "Wemy",
+      "year": "2019",
+      "journal-title": "Appl. Econ."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0850",
+      "doi-asserted-by": "crossref",
+      "first-page": "231",
+      "DOI": "10.1016/j.jmacro.2008.06.003",
+      "article-title": "Technology shocks and hours worked: checking for robust conclusions",
+      "volume": "31",
+      "author": "Whelan",
+      "year": "2009",
+      "journal-title": "J. Macroecon."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.techfore.2023.122750_bb0855",
+      "doi-asserted-by": "crossref",
+      "first-page": "211",
+      "DOI": "10.1016/j.infoecopol.2009.03.007",
+      "article-title": "Are computers driving real wages down?",
+      "volume": "21",
+      "author": "Wolff",
+      "year": "2009",
+      "journal-title": "Inf. Econ. Policy"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.techfore.2023.122750_bb0865",
+      "doi-asserted-by": "crossref",
+      "first-page": "285",
+      "DOI": "10.1162/0034653053970393",
+      "article-title": "New goods and the relative demand for skilled labor",
+      "volume": "87",
+      "author": "Xiang",
+      "year": "2005",
+      "journal-title": "Rev. Econ. Stat."
+    },
+    {
+      "key": "10.1016/j.techfore.2023.122750_bb0870",
+      "article-title": "Innovation—unemployment Nexus: the case of EU countries",
+      "author": "Yildirim",
+      "year": "2020",
+      "journal-title": "Int. J. Financ. Econ."
+    }
+  ],
+  "container-title": "Technological Forecasting and Social Change",
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0040162523004353?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0040162523004353?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        9,
+        22
+      ]
+    ],
+    "date-time": "2025-09-22T14:56:09Z",
+    "timestamp": 1758552969000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0040162523004353"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2023,
+        9
+      ]
+    ]
+  },
+  "references-count": 172,
+  "alternative-id": [
+    "S0040162523004353"
+  ],
+  "URL": "http://dx.doi.org/10.1016/j.techfore.2023.122750",
+  "relation": {},
+  "ISSN": [
+    "0040-1625"
+  ],
+  "subject": [],
+  "container-title-short": "Technological Forecasting and Social Change",
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        9
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Elsevier",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "Technology and jobs: A systematic literature review",
+      "name": "articletitle",
+      "label": "Article Title"
+    },
+    {
+      "value": "Technological Forecasting and Social Change",
+      "name": "journaltitle",
+      "label": "Journal Title"
+    },
+    {
+      "value": "https://doi.org/10.1016/j.techfore.2023.122750",
+      "name": "articlelink",
+      "label": "CrossRef DOI link to publisher maintained version"
+    },
+    {
+      "value": "article",
+      "name": "content_type",
+      "label": "Content Type"
+    },
+    {
+      "value": "© 2023 The Author(s). Published by Elsevier Inc.",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ],
+  "article-number": "122750"
+}

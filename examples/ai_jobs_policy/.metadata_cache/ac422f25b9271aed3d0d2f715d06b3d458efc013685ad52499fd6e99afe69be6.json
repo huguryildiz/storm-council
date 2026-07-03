@@ -1,0 +1,278 @@
+{
+  "id": "https://openalex.org/W4383877060",
+  "doi": "https://doi.org/10.1787/08785bba-en",
+  "title": "OECD Employment Outlook 2023",
+  "display_name": "OECD Employment Outlook 2023",
+  "publication_year": 2023,
+  "publication_date": "2023-07-11",
+  "ids": {
+    "openalex": "https://openalex.org/W4383877060",
+    "doi": "https://doi.org/10.1787/08785bba-en"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1787/08785bba-en",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1787/08785bba-en",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S4210228753",
+      "display_name": "OECD employment outlook",
+      "issn_l": "1013-0241",
+      "issn": [
+        "1013-0241",
+        "1999-1266"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization": "https://openalex.org/P4310320232",
+      "host_organization_name": "Organization for Economic Cooperation and Development",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310320232"
+      ],
+      "host_organization_lineage_names": [
+        "Organization for Economic Cooperation and Development"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "OECD Employment Outlook",
+    "raw_type": "book"
+  },
+  "type": "book",
+  "indexed_in": [
+    "crossref"
+  ],
+  "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": null,
+        "display_name": "OECD",
+        "orcid": null
+      },
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": true,
+      "raw_author_name": "OECD",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 0,
+  "institutions_distinct_count": 0,
+  "corresponding_author_ids": [],
+  "corresponding_institution_ids": [],
+  "apc_list": null,
+  "apc_paid": null,
+  "fwci": 204.279,
+  "has_fulltext": false,
+  "cited_by_count": 426,
+  "citation_normalized_percentile": {
+    "value": 0.99990058,
+    "is_in_top_1_percent": true,
+    "is_in_top_10_percent": true
+  },
+  "cited_by_percentile_year": {
+    "min": 89,
+    "max": 100
+  },
+  "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+  },
+  "is_retracted": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T12961",
+    "display_name": "Regional Development and Policy",
+    "score": 0.664900004863739,
+    "subfield": {
+      "id": "https://openalex.org/subfields/3320",
+      "display_name": "Political Science and International Relations"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/33",
+      "display_name": "Social Sciences"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/2",
+      "display_name": "Social Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T12961",
+      "display_name": "Regional Development and Policy",
+      "score": 0.664900004863739,
+      "subfield": {
+        "id": "https://openalex.org/subfields/3320",
+        "display_name": "Political Science and International Relations"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/33",
+        "display_name": "Social Sciences"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/economics",
+      "display_name": "Economics",
+      "score": 0.3297990560531616
+    },
+    {
+      "id": "https://openalex.org/keywords/political-science",
+      "display_name": "Political science",
+      "score": 0.32402503490448
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C162324750",
+      "wikidata": "https://www.wikidata.org/wiki/Q8134",
+      "display_name": "Economics",
+      "level": 0,
+      "score": 0.3297990560531616
+    },
+    {
+      "id": "https://openalex.org/C17744445",
+      "wikidata": "https://www.wikidata.org/wiki/Q36442",
+      "display_name": "Political science",
+      "level": 0,
+      "score": 0.32402503490448
+    }
+  ],
+  "mesh": [],
+  "locations_count": 1,
+  "locations": [
+    {
+      "id": "doi:10.1787/08785bba-en",
+      "is_oa": false,
+      "landing_page_url": "https://doi.org/10.1787/08785bba-en",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4210228753",
+        "display_name": "OECD employment outlook",
+        "issn_l": "1013-0241",
+        "issn": [
+          "1013-0241",
+          "1999-1266"
+        ],
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": "https://openalex.org/P4310320232",
+        "host_organization_name": "Organization for Economic Cooperation and Development",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310320232"
+        ],
+        "host_organization_lineage_names": [
+          "Organization for Economic Cooperation and Development"
+        ],
+        "type": "journal"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "OECD Employment Outlook",
+      "raw_type": "book"
+    }
+  ],
+  "best_oa_location": null,
+  "sustainable_development_goals": [
+    {
+      "id": "https://metadata.un.org/sdg/8",
+      "display_name": "Decent work and economic growth",
+      "score": 0.6299999952316284
+    }
+  ],
+  "awards": [],
+  "funders": [],
+  "has_content": {
+    "pdf": false,
+    "grobid_xml": false
+  },
+  "content_urls": null,
+  "referenced_works_count": 0,
+  "referenced_works": [],
+  "related_works": [
+    "https://openalex.org/W2899084033",
+    "https://openalex.org/W2748952813",
+    "https://openalex.org/W1502198272",
+    "https://openalex.org/W2017540542",
+    "https://openalex.org/W1998718379",
+    "https://openalex.org/W2073254488",
+    "https://openalex.org/W1986173648",
+    "https://openalex.org/W2006758266",
+    "https://openalex.org/W2084227502",
+    "https://openalex.org/W2052094210"
+  ],
+  "abstract_inverted_index": null,
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 31
+    },
+    {
+      "year": 2025,
+      "cited_by_count": 42
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 128
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 180
+    },
+    {
+      "year": 2021,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2019,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2018,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2015,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2013,
+      "cited_by_count": 1
+    }
+  ],
+  "updated_date": "2026-06-30T13:55:48.251075",
+  "created_date": "2025-10-10T00:00:00"
+}

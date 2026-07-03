@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "generator_version": "storm-council/verify.py",
-  "sealed_at": "2026-07-03T08:19:20+00:00",
+  "sealed_at": "2026-07-03T09:18:35+00:00",
   "tool": {
     "name": "verify.py",
     "invocation": "seal"
   },
   "verdict_at_seal_time": {
-    "status": "PASS_WITH_CAVEATS",
+    "status": "REVISE",
     "coverage_score": 100,
     "traceability_score": 100,
     "argument_support_score": 0,
@@ -53,13 +53,13 @@
     },
     {
       "path": "03_source_registry.csv",
-      "sha256": "0ec823f37def2be836c5cd3514a5d93099f028310b3b08cd96c42aa4d9afde09",
-      "bytes": 3896
+      "sha256": "7f89f7dce344c68883e8f9488828523d56cbdf597cbdef73b78b93cec2e4dd7d",
+      "bytes": 3903
     },
     {
       "path": "03_sources.bib",
-      "sha256": "bc7bd07f0358bf31eb62fc84faf2e47e10a72625f9c6cb847f0b36f378b84e52",
-      "bytes": 1181
+      "sha256": "ea853919c972149f5a3a2f82939ec67c523511c5f5db064f1cd40a165d40a60e",
+      "bytes": 1188
     },
     {
       "path": "04_contradiction_ledger.md",
@@ -103,8 +103,8 @@
     },
     {
       "path": "06_quality_gate.json",
-      "sha256": "3fcc63015ff398fa172610984bca3923a2e4656931469fe85c0d63a1686cbe5c",
-      "bytes": 1568
+      "sha256": "2c4880d989ba7853fee37288f155209c4b4831891d7d814607efc9347f94be61",
+      "bytes": 1911
     },
     {
       "path": "decision_criticality.json",
@@ -117,9 +117,29 @@
       "bytes": 2291
     },
     {
+      "path": "metadata_verification.jsonl",
+      "sha256": "936f40598d9c3c238ba90610b2e39eefd2b34c5d1ecf7078c7d4dc104b3387c6",
+      "bytes": 4565
+    },
+    {
+      "path": "refresh_diff.json",
+      "sha256": "d5a1ca650984b9a4c793a0ed2b97102f32a243ac034d022488699a4faaff1e02",
+      "bytes": 9511
+    },
+    {
+      "path": "refresh_report.md",
+      "sha256": "1e55d43068e314ef01519e2ede360ed74f344f3d014aa5902d73dde8819fdf2c",
+      "bytes": 2353
+    },
+    {
       "path": "report_data.json",
-      "sha256": "7e92d31ab293f9cdf170961517ec50f8d92689df044e0dd8024ee7025b37282a",
-      "bytes": 12141
+      "sha256": "8350952673b1d3c712f5b158428df7e1bc3043eb6c3b3a64a2ec89eb36b5a944",
+      "bytes": 12501
+    },
+    {
+      "path": "retrieval_log.jsonl",
+      "sha256": "ec4b5960319154991839da970936434dab3d8f52b4fe812ce32876b0179ec3cd",
+      "bytes": 5070
     },
     {
       "path": "run_manifest.json",
@@ -127,9 +147,14 @@
       "bytes": 519
     },
     {
+      "path": "source_versions.jsonl",
+      "sha256": "8e7a3f4a715b73d810f30539689c3f96a80dc30915abe21dd504ff01003e2d2d",
+      "bytes": 8155
+    },
+    {
       "path": "storm_council_report.html",
-      "sha256": "d79b849f052adef940f682941343944b0181df8c3f645591d74aa5d3511d2453",
-      "bytes": 523862
+      "sha256": "379111bf724e67967593c11ab84e0a05ee2a6dc3761dc38fe277b9f9a5bad91a",
+      "bytes": 534012
     }
   ],
   "signature": null,

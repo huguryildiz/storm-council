@@ -1,0 +1,26 @@
+{
+  "paperId": "5ee85abdb363a533ff11ec4d3e395a133508c8a0",
+  "externalIds": {
+    "ArXiv": "2204.01296",
+    "DOI": "10.1016/j.techfore.2023.122750",
+    "CorpusId": 247939494
+  },
+  "title": "Technology and jobs: A systematic literature review",
+  "year": 2022,
+  "referenceCount": 176,
+  "citationCount": 115,
+  "authors": [
+    {
+      "authorId": "2052095666",
+      "name": "Kerstin Hotte"
+    },
+    {
+      "authorId": "119573128",
+      "name": "Melline A. Somers"
+    },
+    {
+      "authorId": "120937618",
+      "name": "Angelos Theodorakopoulos"
+    }
+  ]
+}

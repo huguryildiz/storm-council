@@ -1,0 +1,195 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        7,
+        2
+      ]
+    ],
+    "date-time": "2026-07-02T17:07:30Z",
+    "timestamp": 1783012050916,
+    "version": "3.54.6"
+  },
+  "reference-count": 7,
+  "publisher": "American Economic Association",
+  "issue": "2",
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "published-print": {
+    "date-parts": [
+      [
+        2019,
+        5,
+        1
+      ]
+    ]
+  },
+  "abstract": "<jats:p> We present a framework for understanding the effects of automation and other types of technological changes on labor demand, and use it to interpret changes in US employment over the recent past. At the center of our framework is the allocation of tasks to capital and labor—the task content of production. Automation, which enables capital to replace labor in tasks it was previously engaged in, shifts the task content of production against labor because of a displacement effect. As a result, automation always reduces the labor share in value added and may reduce labor demand even as it raises productivity. The effects of automation are counterbalanced by the creation of new tasks in which labor has a comparative advantage. The introduction of new tasks changes the task content of production in favor of labor because of a reinstatement effect, and always raises the labor share and labor demand. We show how the role of changes in the task content of production—due to automation and new tasks—can be inferred from industry-level data. Our empirical decomposition suggests that the slower growth of employment over the last three decades is accounted for by an acceleration in the displacement effect, especially in manufacturing, a weaker reinstatement effect, and slower growth of productivity than in previous decades. </jats:p>",
+  "DOI": "10.1257/jep.33.2.3",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2019,
+        5,
+        3
+      ]
+    ],
+    "date-time": "2019-05-03T12:41:01Z",
+    "timestamp": 1556887261000
+  },
+  "page": "3-30",
+  "source": "Crossref",
+  "is-referenced-by-count": 2025,
+  "title": "Automation and New Tasks: How Technology Displaces and Reinstates Labor",
+  "prefix": "10.1257",
+  "volume": "33",
+  "author": [
+    {
+      "given": "Daron",
+      "family": "Acemoglu",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Daron Acemoglu is Elizabeth and James Killian Professor of Economics, Massachusetts Institute of Technology, Cambridge, Massachusetts."
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Pascual",
+      "family": "Restrepo",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Pascual Restrepo is Assistant Professor of Economics, Boston University, Boston, Massachusetts."
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "11",
+  "reference": [
+    {
+      "key": "p_3",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1162/REST_a_00079"
+    },
+    {
+      "key": "p_7",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1257/aer.97.1.429"
+    },
+    {
+      "key": "p_9",
+      "first-page": "1910",
+      "author": "Olmstead Alan",
+      "year": "2001",
+      "journal-title": "The Impact and Diffusion of the Tractor in American Agriculture"
+    },
+    {
+      "key": "p_10",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/scientificamerican0982-76"
+    },
+    {
+      "key": "p_11",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.euroecorev.2018.07.005"
+    },
+    {
+      "key": "p_12",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.euroecorev.2013.11.008"
+    },
+    {
+      "key": "p_13",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1162/003355398555847"
+    }
+  ],
+  "container-title": "Journal of Economic Perspectives",
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://pubs.aeaweb.org/doi/pdf/10.1257/jep.33.2.3",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2020,
+        6,
+        2
+      ]
+    ],
+    "date-time": "2020-06-02T21:09:27Z",
+    "timestamp": 1591132167000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://pubs.aeaweb.org/doi/10.1257/jep.33.2.3"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2019,
+        5,
+        1
+      ]
+    ]
+  },
+  "references-count": 7,
+  "journal-issue": {
+    "issue": "2",
+    "published-print": {
+      "date-parts": [
+        [
+          2019,
+          5,
+          1
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "10.1257/jep.33.2.3"
+  ],
+  "URL": "http://dx.doi.org/10.1257/jep.33.2.3",
+  "relation": {},
+  "ISSN": [
+    "0895-3309"
+  ],
+  "subject": [],
+  "container-title-short": "Journal of Economic Perspectives",
+  "published": {
+    "date-parts": [
+      [
+        2019,
+        5,
+        1
+      ]
+    ]
+  }
+}

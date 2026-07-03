@@ -1,7 +1,12 @@
 {
-  "status": "PASS_WITH_CAVEATS",
+  "status": "REVISE",
   "blocking_issues": [],
   "major_issues": [
+    "C-004 relies on superseded source S-002 (needs a visible warning)",
+    "C-005 relies on superseded source S-002 (needs a visible warning)",
+    "C-022 relies on superseded source S-002 (needs a visible warning)",
+    "C-027 relies on superseded source S-002 (needs a visible warning)",
+    "C-028 relies on superseded source S-002 (needs a visible warning)",
     "Supported claims rest only on run-log provenance (no external source): C-012"
   ],
   "minor_issues": [
@@ -33,5 +38,5 @@
     },
     "full_text_source_pct": 89
   },
-  "review_summary": "PASS_WITH_CAVEATS — 0 blocking, 1 major, 5 minor (computed by verify.py over 28 claims, 9 sources, 20 evidence records, 0 support packets, 48 evidence verdicts, 8 contradictions)."
+  "review_summary": "REVISE — 0 blocking, 6 major, 5 minor (computed by verify.py over 28 claims, 9 sources, 20 evidence records, 0 support packets, 48 evidence verdicts, 8 contradictions)."
 }

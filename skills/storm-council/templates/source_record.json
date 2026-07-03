@@ -1,6 +1,6 @@
 {
   "source_id": "S-001",
-  "title": "Exact title of the source.",
+  "title": "Title copied verbatim from the resolved metadata (Crossref/OpenAlex/Semantic Scholar). No paraphrase, abbreviation, or added mnemonic prefix (e.g. never 'SWAN: …').",
   "authors": ["Surname, Given"],
   "year": 2023,
   "venue": "Journal / conference / publisher venue or null",

@@ -1,0 +1,496 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          1
+        ]
+      ],
+      "date-time": "2026-07-01T21:08:40Z",
+      "timestamp": 1782940120805,
+      "version": "3.54.5"
+    },
+    "reference-count": 36,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "issue": "10",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              10,
+              1
+            ]
+          ],
+          "date-time": "2020-10-01T00:00:00Z",
+          "timestamp": 1601510400000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              10,
+              1
+            ]
+          ],
+          "date-time": "2020-10-01T00:00:00Z",
+          "timestamp": 1601510400000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              10,
+              1
+            ]
+          ],
+          "date-time": "2020-10-01T00:00:00Z",
+          "timestamp": 1601510400000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100012166",
+        "name": "National Basic Research Program of China",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "2018YFB1003700"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "2018YFB1003700"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100012166",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100012236",
+        "name": "Beijing Institute of Technology Research Fund Program for Young Scholars",
+        "doi-asserted-by": "publisher",
+        "id": [
+          {
+            "id": "10.13039/501100012236",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "IEEE J. Select. Areas Commun."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          10
+        ]
+      ]
+    },
+    "DOI": "10.1109/jsac.2020.3000371",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2020,
+          6,
+          5
+        ]
+      ],
+      "date-time": "2020-06-05T20:22:00Z",
+      "timestamp": 1591388520000
+    },
+    "page": "2249-2259",
+    "source": "Crossref",
+    "is-referenced-by-count": 182,
+    "title": [
+      "CFR-RL: Traffic Engineering With Reinforcement Learning in SDN"
+    ],
+    "prefix": "10.1109",
+    "volume": "38",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-7781-7156",
+        "authenticated-orcid": false,
+        "given": "Junjie",
+        "family": "Zhang",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0173-6127",
+        "authenticated-orcid": false,
+        "given": "Minghao",
+        "family": "Ye",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7314-410X",
+        "authenticated-orcid": false,
+        "given": "Zehua",
+        "family": "Guo",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5232-5988",
+        "authenticated-orcid": false,
+        "given": "Chen-Yu",
+        "family": "Yen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-3554-0272",
+        "authenticated-orcid": false,
+        "given": "H. Jonathan",
+        "family": "Chao",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "263",
+    "reference": [
+      {
+        "key": "ref33",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/964725.633039"
+      },
+      {
+        "key": "ref32",
+        "first-page": "265",
+        "article-title": "TensorFlow: A system for large-scale machine learning",
+        "author": "abadi and",
+        "year": "2016",
+        "journal-title": "Proc 5th USENIX Conf Operating Syst Design Implementation"
+      },
+      {
+        "key": "ref31",
+        "first-page": "1",
+        "article-title": "Rectifier nonlinearities improve neural network acoustic models",
+        "author": "maas",
+        "year": "2013",
+        "journal-title": "Proc Workshop Deep Learn Audio Speech Lang Process (ICML)"
+      },
+      {
+        "key": "ref30",
+        "year": "2019",
+        "journal-title": "Gurobi Optimizer Reference Manual"
+      },
+      {
+        "key": "ref36",
+        "article-title": "GA3C: GPU-based A3C for deep reinforcement learning",
+        "volume": "1611",
+        "author": "babaeizadeh",
+        "year": "2016",
+        "journal-title": "CoRR"
+      },
+      {
+        "key": "ref35",
+        "year": "0"
+      },
+      {
+        "key": "ref34",
+        "year": "2019",
+        "journal-title": "Yin Zhang&#x2019;s Abilene"
+      },
+      {
+        "key": "ref10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/net.10102"
+      },
+      {
+        "key": "ref11",
+        "doi-asserted-by": "crossref",
+        "first-page": "778",
+        "DOI": "10.1109/TNET.2008.2006219",
+        "article-title": "Optimal link weights for IP-based networks supporting hose-model VPNs",
+        "volume": "17",
+        "author": "chu",
+        "year": "2009",
+        "journal-title": "IEEE/ACM Trans Netw"
+      },
+      {
+        "key": "ref12",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ICCCN.2012.6289274"
+      },
+      {
+        "key": "ref13",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/HPSR.2014.6900880"
+      },
+      {
+        "key": "ref14",
+        "author": "villamizar",
+        "year": "1999",
+        "journal-title": "OSPF Optimized Multipath (OSPF-OMP)"
+      },
+      {
+        "key": "ref15",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TNET.2008.927257"
+      },
+      {
+        "key": "ref16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/JSAC.2010.100106"
+      },
+      {
+        "key": "ref17",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3229607.3229610"
+      },
+      {
+        "key": "ref18",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3342280.3342317"
+      },
+      {
+        "key": "ref19",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/SCC.2016.12"
+      },
+      {
+        "key": "ref28",
+        "first-page": "1928",
+        "volume": "48",
+        "author": "mnih",
+        "year": "2016",
+        "journal-title": "Asynchronous methods for deep reinforcement learning"
+      },
+      {
+        "key": "ref4",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/IWQoS.2014.6914307"
+      },
+      {
+        "key": "ref27",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3005745.3005750"
+      },
+      {
+        "key": "ref3",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ICNP.2014.90"
+      },
+      {
+        "key": "ref6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/JSAC.2019.2906743"
+      },
+      {
+        "key": "ref29",
+        "first-page": "565",
+        "article-title": "Internet traffic engineering without full mesh overlaying",
+        "author": "wang",
+        "year": "2001",
+        "journal-title": "Proc IEEE Int Conf Comput Commun"
+      },
+      {
+        "key": "ref5",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TNET.2014.2348176"
+      },
+      {
+        "key": "ref8",
+        "author": "osborne",
+        "year": "2002",
+        "journal-title": "Traffic Engineering with MPLS"
+      },
+      {
+        "key": "ref7",
+        "first-page": "582",
+        "article-title": "Explicit routing algorithms for Internet traffic engineering",
+        "author": "wang",
+        "year": "1999",
+        "journal-title": "Proc IEEE Int Conf Comput Commun Netw"
+      },
+      {
+        "key": "ref2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/INFCOM.2013.6567024"
+      },
+      {
+        "key": "ref9",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/JSAC.2002.1003042"
+      },
+      {
+        "key": "ref1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1355734.1355746"
+      },
+      {
+        "key": "ref20",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/INFOCOM.2018.8485853"
+      },
+      {
+        "key": "ref22",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/INFOCOM.2017.8056992"
+      },
+      {
+        "key": "ref21",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3230543.3230551"
+      },
+      {
+        "key": "ref24",
+        "author": "lillicrap",
+        "year": "2016",
+        "journal-title": "Continuous control with deep reinforcement learning"
+      },
+      {
+        "key": "ref23",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00992696"
+      },
+      {
+        "key": "ref26",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3152434.3152441"
+      },
+      {
+        "key": "ref25",
+        "first-page": "1889",
+        "volume": "37",
+        "author": "schulman",
+        "year": "2015",
+        "journal-title": "Trustregion policy optimization"
+      }
+    ],
+    "container-title": [
+      "IEEE Journal on Selected Areas in Communications"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx7/49/9198251/09109571.pdf?arnumber=9109571",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          4,
+          27
+        ]
+      ],
+      "date-time": "2022-04-27T14:23:41Z",
+      "timestamp": 1651069421000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/9109571/"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          10
+        ]
+      ]
+    },
+    "references-count": 36,
+    "journal-issue": {
+      "issue": "10"
+    },
+    "URL": "https://doi.org/10.1109/jsac.2020.3000371",
+    "relation": {},
+    "ISSN": [
+      "0733-8716",
+      "1558-0008"
+    ],
+    "issn-type": [
+      {
+        "value": "0733-8716",
+        "type": "print"
+      },
+      {
+        "value": "1558-0008",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          10
+        ]
+      ]
+    }
+  }
+}

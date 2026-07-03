@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generator_version": "storm-council/verify.py",
-  "sealed_at": "2026-07-03T08:19:20+00:00",
+  "sealed_at": "2026-07-03T09:18:36+00:00",
   "tool": {
     "name": "verify.py",
     "invocation": "seal"
@@ -103,8 +103,8 @@
     },
     {
       "path": "06_quality_gate.json",
-      "sha256": "09dd7b6a373a92ae10c920f56c5cb73839bc1cb5b87305dbe8905647473e049e",
-      "bytes": 1386
+      "sha256": "392835f36b48c77372db4cba56207265d440d1f29564a0c4aa807a9f55e37ea0",
+      "bytes": 1539
     },
     {
       "path": "decision_criticality.json",
@@ -117,9 +117,29 @@
       "bytes": 2854
     },
     {
+      "path": "metadata_verification.jsonl",
+      "sha256": "66c6ce2623f1ce98ff80553e546b9836216cbd81f0cb22a5a07d056573771bf3",
+      "bytes": 7123
+    },
+    {
+      "path": "refresh_diff.json",
+      "sha256": "fffb77f1ea91707f039cb33a1d371894dc81c9164f926899350c6002f95c857e",
+      "bytes": 8917
+    },
+    {
+      "path": "refresh_report.md",
+      "sha256": "3f9d8e06d63075726bf1e1ecfa33f54d433183db280fe4c0c422781ca7e5b72f",
+      "bytes": 2862
+    },
+    {
       "path": "report_data.json",
-      "sha256": "6a2eecb9110b981a2e29db1e33200b2bf018f13603c4944cfbdaec3dce69a790",
-      "bytes": 13843
+      "sha256": "72eb8d46513ccc78796a564293ed9f572ed4ca436d71affe8c29cf5045809689",
+      "bytes": 13998
+    },
+    {
+      "path": "retrieval_log.jsonl",
+      "sha256": "f3b238aa8db2700ba5d16c59d4343c2be8629254d69271f24361a570ee9a2383",
+      "bytes": 11065
     },
     {
       "path": "run_manifest.json",
@@ -127,9 +147,14 @@
       "bytes": 497
     },
     {
+      "path": "source_versions.jsonl",
+      "sha256": "252064b5799886c54828c1c1cc4cd99d74b9843ce0b1d68f47b880ca2400ad07",
+      "bytes": 11280
+    },
+    {
       "path": "storm_council_report.html",
-      "sha256": "0f29b083bfd621ef6386af58ed39a1a0b7658caa513be1e8dea75fc76571363e",
-      "bytes": 532796
+      "sha256": "2f4d3f4e2ace6d2dd5b17c8118b0e5b26cc1a8c8b6393ece848180b001425da4",
+      "bytes": 541567
     }
   ],
   "signature": null,

@@ -1,0 +1,1245 @@
+{
+  "id": "https://openalex.org/W3019817166",
+  "doi": "https://doi.org/10.1109/jsac.2020.3000371",
+  "title": "CFR-RL: Traffic Engineering With Reinforcement Learning in SDN",
+  "display_name": "CFR-RL: Traffic Engineering With Reinforcement Learning in SDN",
+  "publication_year": 2020,
+  "publication_date": "2020-06-05",
+  "ids": {
+    "openalex": "https://openalex.org/W3019817166",
+    "doi": "https://doi.org/10.1109/jsac.2020.3000371",
+    "mag": "3019817166"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1109/jsac.2020.3000371",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1109/jsac.2020.3000371",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S90422530",
+      "display_name": "IEEE Journal on Selected Areas in Communications",
+      "issn_l": "0733-8716",
+      "issn": [
+        "0733-8716",
+        "1558-0008"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "host_organization": "https://openalex.org/P4310319808",
+      "host_organization_name": "Institute of Electrical and Electronics Engineers",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319808"
+      ],
+      "host_organization_lineage_names": [
+        "Institute of Electrical and Electronics Engineers"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "IEEE Journal on Selected Areas in Communications",
+    "raw_type": "journal-article"
+  },
+  "type": "article",
+  "indexed_in": [
+    "arxiv",
+    "crossref"
+  ],
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "green",
+    "oa_url": "https://arxiv.org/pdf/2004.11986",
+    "any_repository_has_fulltext": true
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": null,
+        "display_name": "Junjie Zhang",
+        "orcid": "https://orcid.org/0000-0001-7781-7156"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I4401726977",
+          "display_name": "Fortinet (United States)",
+          "ror": "https://ror.org/049sjm257",
+          "country_code": null,
+          "type": "company",
+          "lineage": [
+            "https://openalex.org/I4401726977"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Junjie Zhang",
+      "raw_affiliation_strings": [
+        "Fortinet Inc, Sunnyvale, USA"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0001-7781-7156",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Fortinet Inc, Sunnyvale, USA",
+          "institution_ids": [
+            "https://openalex.org/I4401726977"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": null,
+        "display_name": "Minghao Ye",
+        "orcid": "https://orcid.org/0000-0003-0173-6127"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I57206974",
+          "display_name": "New York University",
+          "ror": "https://ror.org/0190ak572",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I57206974"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Minghao Ye",
+      "raw_affiliation_strings": [
+        "New York University, New York City, USA"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0003-0173-6127",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "New York University, New York City, USA",
+          "institution_ids": [
+            "https://openalex.org/I57206974"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": null,
+        "display_name": "Zehua Guo",
+        "orcid": "https://orcid.org/0000-0001-7314-410X"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I125839683",
+          "display_name": "Beijing Institute of Technology",
+          "ror": "https://ror.org/01skt4w74",
+          "country_code": "CN",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I125839683",
+            "https://openalex.org/I890469752"
+          ]
+        }
+      ],
+      "countries": [
+        "CN"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Zehua Guo",
+      "raw_affiliation_strings": [
+        "Beijing Institute of Technology, Beijing, China"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0001-7314-410X",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Beijing Institute of Technology, Beijing, China",
+          "institution_ids": [
+            "https://openalex.org/I125839683"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": null,
+        "display_name": "Chen-Yu Yen",
+        "orcid": "https://orcid.org/0000-0002-5232-5988"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I57206974",
+          "display_name": "New York University",
+          "ror": "https://ror.org/0190ak572",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I57206974"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Chen-Yu Yen",
+      "raw_affiliation_strings": [
+        "New York University, New York City, USA"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-5232-5988",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "New York University, New York City, USA",
+          "institution_ids": [
+            "https://openalex.org/I57206974"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": null,
+        "display_name": "H. Jonathan Chao",
+        "orcid": "https://orcid.org/0000-0002-3554-0272"
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I57206974",
+          "display_name": "New York University",
+          "ror": "https://ror.org/0190ak572",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I57206974"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "H. Jonathan Chao",
+      "raw_affiliation_strings": [
+        "New York University, New York City, USA"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-3554-0272",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "New York University, New York City, USA",
+          "institution_ids": [
+            "https://openalex.org/I57206974"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 2,
+  "institutions_distinct_count": 3,
+  "corresponding_author_ids": [],
+  "corresponding_institution_ids": [],
+  "apc_list": null,
+  "apc_paid": null,
+  "fwci": 13.8966,
+  "has_fulltext": false,
+  "cited_by_count": 176,
+  "citation_normalized_percentile": {
+    "value": 0.99117855,
+    "is_in_top_1_percent": true,
+    "is_in_top_10_percent": true
+  },
+  "cited_by_percentile_year": {
+    "min": 98,
+    "max": 100
+  },
+  "biblio": {
+    "volume": "38",
+    "issue": "10",
+    "first_page": "2249",
+    "last_page": "2259"
+  },
+  "is_retracted": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T10714",
+    "display_name": "Software-Defined Networks and 5G",
+    "score": 0.9958000183105469,
+    "subfield": {
+      "id": "https://openalex.org/subfields/1705",
+      "display_name": "Computer Networks and Communications"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/17",
+      "display_name": "Computer Science"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T10714",
+      "display_name": "Software-Defined Networks and 5G",
+      "score": 0.9958000183105469,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1705",
+        "display_name": "Computer Networks and Communications"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10847",
+      "display_name": "Advanced Optical Network Technologies",
+      "score": 0.000699999975040555,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2208",
+        "display_name": "Electrical and Electronic Engineering"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/22",
+        "display_name": "Engineering"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10138",
+      "display_name": "Network Traffic and Congestion Control",
+      "score": 0.0006000000284984708,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1705",
+        "display_name": "Computer Networks and Communications"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/heuristics",
+      "display_name": "Heuristics",
+      "score": 0.6798999905586243
+    },
+    {
+      "id": "https://openalex.org/keywords/reinforcement-learning",
+      "display_name": "Reinforcement learning",
+      "score": 0.5688999891281128
+    },
+    {
+      "id": "https://openalex.org/keywords/heuristic",
+      "display_name": "Heuristic",
+      "score": 0.5630000233650208
+    },
+    {
+      "id": "https://openalex.org/keywords/network-packet",
+      "display_name": "Network packet",
+      "score": 0.5497000217437744
+    },
+    {
+      "id": "https://openalex.org/keywords/flow-network",
+      "display_name": "Flow network",
+      "score": 0.5095000267028809
+    },
+    {
+      "id": "https://openalex.org/keywords/traffic-engineering",
+      "display_name": "Traffic engineering",
+      "score": 0.5073999762535095
+    },
+    {
+      "id": "https://openalex.org/keywords/traffic-flow",
+      "display_name": "Traffic flow (computer networking)",
+      "score": 0.47850000858306885
+    },
+    {
+      "id": "https://openalex.org/keywords/linear-programming",
+      "display_name": "Linear programming",
+      "score": 0.4580000042915344
+    },
+    {
+      "id": "https://openalex.org/keywords/simple",
+      "display_name": "Simple (philosophy)",
+      "score": 0.43050000071525574
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C41008148",
+      "wikidata": "https://www.wikidata.org/wiki/Q21198",
+      "display_name": "Computer science",
+      "level": 0,
+      "score": 0.8270000219345093
+    },
+    {
+      "id": "https://openalex.org/C127705205",
+      "wikidata": "https://www.wikidata.org/wiki/Q5748245",
+      "display_name": "Heuristics",
+      "level": 2,
+      "score": 0.6798999905586243
+    },
+    {
+      "id": "https://openalex.org/C97541855",
+      "wikidata": "https://www.wikidata.org/wiki/Q830687",
+      "display_name": "Reinforcement learning",
+      "level": 2,
+      "score": 0.5688999891281128
+    },
+    {
+      "id": "https://openalex.org/C173801870",
+      "wikidata": "https://www.wikidata.org/wiki/Q201413",
+      "display_name": "Heuristic",
+      "level": 2,
+      "score": 0.5630000233650208
+    },
+    {
+      "id": "https://openalex.org/C158379750",
+      "wikidata": "https://www.wikidata.org/wiki/Q214111",
+      "display_name": "Network packet",
+      "level": 2,
+      "score": 0.5497000217437744
+    },
+    {
+      "id": "https://openalex.org/C114809511",
+      "wikidata": "https://www.wikidata.org/wiki/Q1412924",
+      "display_name": "Flow network",
+      "level": 2,
+      "score": 0.5095000267028809
+    },
+    {
+      "id": "https://openalex.org/C16160715",
+      "wikidata": "https://www.wikidata.org/wiki/Q1640676",
+      "display_name": "Traffic engineering",
+      "level": 2,
+      "score": 0.5073999762535095
+    },
+    {
+      "id": "https://openalex.org/C207512268",
+      "wikidata": "https://www.wikidata.org/wiki/Q3074551",
+      "display_name": "Traffic flow (computer networking)",
+      "level": 2,
+      "score": 0.47850000858306885
+    },
+    {
+      "id": "https://openalex.org/C41045048",
+      "wikidata": "https://www.wikidata.org/wiki/Q202843",
+      "display_name": "Linear programming",
+      "level": 2,
+      "score": 0.4580000042915344
+    },
+    {
+      "id": "https://openalex.org/C120314980",
+      "wikidata": "https://www.wikidata.org/wiki/Q180634",
+      "display_name": "Distributed computing",
+      "level": 1,
+      "score": 0.4551999866962433
+    },
+    {
+      "id": "https://openalex.org/C31258907",
+      "wikidata": "https://www.wikidata.org/wiki/Q1301371",
+      "display_name": "Computer network",
+      "level": 1,
+      "score": 0.4537999927997589
+    },
+    {
+      "id": "https://openalex.org/C2780586882",
+      "wikidata": "https://www.wikidata.org/wiki/Q7520643",
+      "display_name": "Simple (philosophy)",
+      "level": 2,
+      "score": 0.43050000071525574
+    },
+    {
+      "id": "https://openalex.org/C38349280",
+      "wikidata": "https://www.wikidata.org/wiki/Q1434290",
+      "display_name": "Flow (mathematics)",
+      "level": 2,
+      "score": 0.4104999899864197
+    },
+    {
+      "id": "https://openalex.org/C176715033",
+      "wikidata": "https://www.wikidata.org/wiki/Q2080768",
+      "display_name": "Traffic generation model",
+      "level": 2,
+      "score": 0.3937000036239624
+    },
+    {
+      "id": "https://openalex.org/C203274722",
+      "wikidata": "https://www.wikidata.org/wiki/Q7001161",
+      "display_name": "Network performance",
+      "level": 2,
+      "score": 0.3711000084877014
+    },
+    {
+      "id": "https://openalex.org/C114563136",
+      "wikidata": "https://www.wikidata.org/wiki/Q19725982",
+      "display_name": "Network planning and design",
+      "level": 2,
+      "score": 0.3605000078678131
+    },
+    {
+      "id": "https://openalex.org/C77618280",
+      "wikidata": "https://www.wikidata.org/wiki/Q1155772",
+      "display_name": "Scheme (mathematics)",
+      "level": 2,
+      "score": 0.35249999165534973
+    },
+    {
+      "id": "https://openalex.org/C113508815",
+      "wikidata": "https://www.wikidata.org/wiki/Q193446",
+      "display_name": "Packet switching",
+      "level": 3,
+      "score": 0.3521000146865845
+    },
+    {
+      "id": "https://openalex.org/C199845137",
+      "wikidata": "https://www.wikidata.org/wiki/Q145490",
+      "display_name": "Network topology",
+      "level": 2,
+      "score": 0.3391999900341034
+    },
+    {
+      "id": "https://openalex.org/C46451311",
+      "wikidata": "https://www.wikidata.org/wiki/Q262550",
+      "display_name": "Traffic shaping",
+      "level": 4,
+      "score": 0.30959999561309814
+    },
+    {
+      "id": "https://openalex.org/C195563490",
+      "wikidata": "https://www.wikidata.org/wiki/Q180368",
+      "display_name": "Network congestion",
+      "level": 3,
+      "score": 0.30709999799728394
+    },
+    {
+      "id": "https://openalex.org/C126255220",
+      "wikidata": "https://www.wikidata.org/wiki/Q141495",
+      "display_name": "Mathematical optimization",
+      "level": 1,
+      "score": 0.3028999865055084
+    },
+    {
+      "id": "https://openalex.org/C2779888511",
+      "wikidata": "https://www.wikidata.org/wiki/Q244156",
+      "display_name": "Traffic congestion",
+      "level": 2,
+      "score": 0.2883000075817108
+    },
+    {
+      "id": "https://openalex.org/C63969886",
+      "wikidata": "https://www.wikidata.org/wiki/Q3536440",
+      "display_name": "Internet traffic",
+      "level": 3,
+      "score": 0.2800000011920929
+    },
+    {
+      "id": "https://openalex.org/C74172769",
+      "wikidata": "https://www.wikidata.org/wiki/Q1446839",
+      "display_name": "Routing (electronic design automation)",
+      "level": 2,
+      "score": 0.27160000801086426
+    },
+    {
+      "id": "https://openalex.org/C2778572836",
+      "wikidata": "https://www.wikidata.org/wiki/Q380933",
+      "display_name": "Space (punctuation)",
+      "level": 2,
+      "score": 0.2676999866962433
+    },
+    {
+      "id": "https://openalex.org/C201100257",
+      "wikidata": "https://www.wikidata.org/wiki/Q393287",
+      "display_name": "Network traffic control",
+      "level": 3,
+      "score": 0.2655999958515167
+    },
+    {
+      "id": "https://openalex.org/C56086750",
+      "wikidata": "https://www.wikidata.org/wiki/Q6042592",
+      "display_name": "Integer programming",
+      "level": 2,
+      "score": 0.25850000977516174
+    },
+    {
+      "id": "https://openalex.org/C79403827",
+      "wikidata": "https://www.wikidata.org/wiki/Q3988",
+      "display_name": "Real-time computing",
+      "level": 1,
+      "score": 0.2513999938964844
+    }
+  ],
+  "mesh": [],
+  "locations_count": 2,
+  "locations": [
+    {
+      "id": "doi:10.1109/jsac.2020.3000371",
+      "is_oa": false,
+      "landing_page_url": "https://doi.org/10.1109/jsac.2020.3000371",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S90422530",
+        "display_name": "IEEE Journal on Selected Areas in Communications",
+        "issn_l": "0733-8716",
+        "issn": [
+          "0733-8716",
+          "1558-0008"
+        ],
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": true,
+        "host_organization": "https://openalex.org/P4310319808",
+        "host_organization_name": "Institute of Electrical and Electronics Engineers",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310319808"
+        ],
+        "host_organization_lineage_names": [
+          "Institute of Electrical and Electronics Engineers"
+        ],
+        "type": "journal"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "IEEE Journal on Selected Areas in Communications",
+      "raw_type": "journal-article"
+    },
+    {
+      "id": "pmh:oai:arXiv.org:2004.11986",
+      "is_oa": true,
+      "landing_page_url": "http://arxiv.org/abs/2004.11986",
+      "pdf_url": "https://arxiv.org/pdf/2004.11986",
+      "source": {
+        "id": "https://openalex.org/S4393918464",
+        "display_name": "ArXiv.org",
+        "issn_l": "2331-8422",
+        "issn": [
+          "2331-8422"
+        ],
+        "is_oa": true,
+        "is_in_doaj": false,
+        "is_core": false,
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "text"
+    }
+  ],
+  "best_oa_location": {
+    "id": "pmh:oai:arXiv.org:2004.11986",
+    "is_oa": true,
+    "landing_page_url": "http://arxiv.org/abs/2004.11986",
+    "pdf_url": "https://arxiv.org/pdf/2004.11986",
+    "source": {
+      "id": "https://openalex.org/S4393918464",
+      "display_name": "ArXiv.org",
+      "issn_l": "2331-8422",
+      "issn": [
+        "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "host_organization": null,
+      "host_organization_name": null,
+      "host_organization_lineage": [],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "text"
+  },
+  "sustainable_development_goals": [],
+  "awards": [
+    {
+      "id": "https://openalex.org/G3381088647",
+      "display_name": null,
+      "funder_award_id": "2018YFB1003700",
+      "funder_id": "https://openalex.org/F4320335777",
+      "funder_display_name": "National Key Research and Development Program of China"
+    }
+  ],
+  "funders": [
+    {
+      "id": "https://openalex.org/F4320327514",
+      "display_name": "Beijing Institute of Technology Research Fund Program for Young Scholars",
+      "ror": null
+    },
+    {
+      "id": "https://openalex.org/F4320335777",
+      "display_name": "National Key Research and Development Program of China",
+      "ror": null
+    }
+  ],
+  "has_content": {
+    "grobid_xml": false,
+    "pdf": false
+  },
+  "content_urls": null,
+  "referenced_works_count": 27,
+  "referenced_works": [
+    "https://openalex.org/W1969542646",
+    "https://openalex.org/W2024287692",
+    "https://openalex.org/W2027215167",
+    "https://openalex.org/W2069354103",
+    "https://openalex.org/W2078993127",
+    "https://openalex.org/W2080097473",
+    "https://openalex.org/W2095660971",
+    "https://openalex.org/W2119717200",
+    "https://openalex.org/W2147109706",
+    "https://openalex.org/W2147118406",
+    "https://openalex.org/W2151248167",
+    "https://openalex.org/W2163907500",
+    "https://openalex.org/W2402144811",
+    "https://openalex.org/W2512877821",
+    "https://openalex.org/W2546571074",
+    "https://openalex.org/W2762996366",
+    "https://openalex.org/W2768254111",
+    "https://openalex.org/W2824027552",
+    "https://openalex.org/W2885459608",
+    "https://openalex.org/W2923285122",
+    "https://openalex.org/W2963549123",
+    "https://openalex.org/W2967289781",
+    "https://openalex.org/W3159998597",
+    "https://openalex.org/W4241499524",
+    "https://openalex.org/W6640043936",
+    "https://openalex.org/W6681985713",
+    "https://openalex.org/W6730065366"
+  ],
+  "related_works": [],
+  "abstract_inverted_index": {
+    "Traditional": [
+      0
+    ],
+    "Traffic": [
+      1
+    ],
+    "Engineering": [
+      2
+    ],
+    "(TE)": [
+      3
+    ],
+    "solutions": [
+      4
+    ],
+    "can": [
+      5
+    ],
+    "achieve": [
+      6
+    ],
+    "the": [
+      7,
+      25,
+      39,
+      43,
+      54,
+      79,
+      89,
+      124,
+      127,
+      173
+    ],
+    "optimal": [
+      8
+    ],
+    "or": [
+      9
+    ],
+    "near-optimal": [
+      10,
+      191
+    ],
+    "performance": [
+      11,
+      192
+    ],
+    "by": [
+      12,
+      175,
+      193
+    ],
+    "rerouting": [
+      13,
+      36,
+      65,
+      84,
+      194
+    ],
+    "as": [
+      14,
+      17,
+      29
+    ],
+    "many": [
+      15
+    ],
+    "flows": [
+      16,
+      37,
+      58,
+      69,
+      154,
+      167
+    ],
+    "possible.": [
+      18
+    ],
+    "However,": [
+      19,
+      81
+    ],
+    "they": [
+      20
+    ],
+    "do": [
+      21
+    ],
+    "not": [
+      22,
+      86
+    ],
+    "usually": [
+      23
+    ],
+    "consider": [
+      24
+    ],
+    "negative": [
+      26
+    ],
+    "impact,": [
+      27
+    ],
+    "such": [
+      28
+    ],
+    "packet": [
+      30
+    ],
+    "out": [
+      31
+    ],
+    "of": [
+      32,
+      45,
+      56,
+      78,
+      126,
+      172,
+      197
+    ],
+    "order,": [
+      33
+    ],
+    "when": [
+      34
+    ],
+    "frequently": [
+      35
+    ],
+    "in": [
+      38
+    ],
+    "network.": [
+      40,
+      80
+    ],
+    "To": [
+      41
+    ],
+    "mitigate": [
+      42
+    ],
+    "impact": [
+      44
+    ],
+    "network": [
+      46,
+      131,
+      174
+    ],
+    "disturbance,": [
+      47
+    ],
+    "one": [
+      48
+    ],
+    "promising": [
+      49
+    ],
+    "TE": [
+      50
+    ],
+    "solution": [
+      51,
+      90
+    ],
+    "is": [
+      52,
+      85,
+      96,
+      100
+    ],
+    "forwarding": [
+      53
+    ],
+    "majority": [
+      55
+    ],
+    "traffic": [
+      57,
+      128,
+      158
+    ],
+    "using": [
+      59,
+      70
+    ],
+    "Equal-Cost": [
+      60
+    ],
+    "Multi-Path": [
+      61
+    ],
+    "(ECMP)": [
+      62
+    ],
+    "and": [
+      63,
+      113,
+      130,
+      177
+    ],
+    "selectively": [
+      64
+    ],
+    "a": [
+      66,
+      104,
+      143,
+      149,
+      179
+    ],
+    "few": [
+      67
+    ],
+    "critical": [
+      68,
+      82,
+      93,
+      153,
+      166
+    ],
+    "Software-Defined": [
+      71
+    ],
+    "Networking": [
+      72
+    ],
+    "(SDN)": [
+      73
+    ],
+    "to": [
+      74,
+      102,
+      121,
+      123,
+      151,
+      168
+    ],
+    "balance": [
+      75,
+      169
+    ],
+    "link": [
+      76,
+      170
+    ],
+    "utilization": [
+      77,
+      171
+    ],
+    "flow": [
+      83,
+      94
+    ],
+    "trivial": [
+      87
+    ],
+    "because": [
+      88
+    ],
+    "space": [
+      91
+    ],
+    "for": [
+      92,
+      107,
+      155
+    ],
+    "selection": [
+      95
+    ],
+    "enormous.": [
+      97
+    ],
+    "Moreover,": [
+      98
+    ],
+    "it": [
+      99
+    ],
+    "impossible": [
+      101
+    ],
+    "design": [
+      103
+    ],
+    "heuristic": [
+      105
+    ],
+    "algorithm": [
+      106
+    ],
+    "this": [
+      108,
+      134
+    ],
+    "problem": [
+      109
+    ],
+    "based": [
+      110
+    ],
+    "on": [
+      111
+    ],
+    "fixed": [
+      112
+    ],
+    "simple": [
+      114,
+      180
+    ],
+    "rules,": [
+      115
+    ],
+    "since": [
+      116
+    ],
+    "rule-based": [
+      117
+    ],
+    "heuristics": [
+      118
+    ],
+    "are": [
+      119
+    ],
+    "unable": [
+      120
+    ],
+    "adapt": [
+      122
+    ],
+    "changes": [
+      125
+    ],
+    "matrix": [
+      129,
+      159
+    ],
+    "dynamics.": [
+      132
+    ],
+    "In": [
+      133
+    ],
+    "paper,": [
+      135
+    ],
+    "we": [
+      136
+    ],
+    "propose": [
+      137
+    ],
+    "CFR-RL": [
+      138,
+      161,
+      189
+    ],
+    "(Critical": [
+      139
+    ],
+    "Flow": [
+      140
+    ],
+    "Rerouting-Reinforcement": [
+      141
+    ],
+    "Learning),": [
+      142
+    ],
+    "Reinforcement": [
+      144
+    ],
+    "Learning-based": [
+      145
+    ],
+    "scheme": [
+      146
+    ],
+    "that": [
+      147,
+      188
+    ],
+    "learns": [
+      148
+    ],
+    "policy": [
+      150
+    ],
+    "select": [
+      152
+    ],
+    "each": [
+      156
+    ],
+    "given": [
+      157
+    ],
+    "automatically.": [
+      160
+    ],
+    "then": [
+      162
+    ],
+    "reroutes": [
+      163
+    ],
+    "these": [
+      164
+    ],
+    "selected": [
+      165
+    ],
+    "formulating": [
+      176
+    ],
+    "solving": [
+      178
+    ],
+    "Linear": [
+      181
+    ],
+    "Programming": [
+      182
+    ],
+    "(LP)": [
+      183
+    ],
+    "problem.": [
+      184
+    ],
+    "Extensive": [
+      185
+    ],
+    "evaluations": [
+      186
+    ],
+    "show": [
+      187
+    ],
+    "achieves": [
+      190
+    ],
+    "only": [
+      195
+    ],
+    "10%-21.3%": [
+      196
+    ],
+    "total": [
+      198
+    ],
+    "traffic.": [
+      199
+    ]
+  },
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 8
+    },
+    {
+      "year": 2025,
+      "cited_by_count": 38
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 40
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 33
+    },
+    {
+      "year": 2022,
+      "cited_by_count": 31
+    },
+    {
+      "year": 2021,
+      "cited_by_count": 20
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 6
+    }
+  ],
+  "updated_date": "2026-07-02T09:51:11.867554",
+  "created_date": "2020-05-01T00:00:00"
+}
