@@ -1,0 +1,41 @@
+{
+  "name": "storm-council",
+  "version": "0.1.0",
+  "description": "Contradiction-aware, evidence-grounded research workflow for traceable decision briefs.",
+  "author": {
+    "name": "huguryildiz",
+    "url": "https://github.com/huguryildiz"
+  },
+  "homepage": "https://github.com/huguryildiz/storm-council",
+  "repository": "https://github.com/huguryildiz/storm-council",
+  "license": "Apache-2.0",
+  "keywords": [
+    "research",
+    "evidence",
+    "contradiction",
+    "decision-support",
+    "council"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Storm Council",
+    "shortDescription": "Build source-traceable decision briefs with explicit disagreement.",
+    "longDescription": "Storm Council turns a contested decision question into five research lenses, source-mapped claims, an explicit contradiction ledger, a deterministic quality gate, and a self-contained HTML report. It is decision support, not a truth engine or autonomous decision-maker.",
+    "developerName": "huguryildiz",
+    "category": "Research",
+    "capabilities": [
+      "Research",
+      "Write",
+      "Local files"
+    ],
+    "websiteURL": "https://github.com/huguryildiz/storm-council",
+    "brandColor": "#0F766E",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.png",
+    "defaultPrompt": [
+      "Use Storm Council to evaluate this decision.",
+      "Run Storm Council in council mode for this question.",
+      "Create a Storm Council brief with contradictions visible."
+    ]
+  }
+}

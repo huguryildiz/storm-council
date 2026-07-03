@@ -21,5 +21,12 @@
     "_note": "OPTIONAL, advisory-only. Jaccard overlap of cited S-### sources per lens pair, e.g. academic_practitioner: 0.4. Never affects any score or the verdict.",
     "academic_practitioner": 0.0
   },
+  "human_review": {
+    "_note": "OPTIONAL. A human's own review, added by hand AFTER verify.py --write, sitting BESIDE the machine `status` above, never replacing it. verify.py never authors this block's content -- it only validates its shape (all four fields required when the block is present at all) and round-trips it unchanged through every later --write/--recheck. Omit the whole block when no human review has happened.",
+    "reviewer": "free text -- name/role, never inferred",
+    "override_verdict": "STRUCTURAL_PASS|STRUCTURAL_PASS_WITH_CAVEATS|REVISE|BLOCKED_PENDING_EVIDENCE",
+    "rationale": "required, non-empty -- why the human's read differs from (or confirms) the machine verdict",
+    "at": "ISO-8601 timestamp"
+  },
   "review_summary": "One paragraph: what passed, what is caveated, what is missing."
 }

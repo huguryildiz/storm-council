@@ -109,3 +109,16 @@ in the contradiction's `resolution.move_ids`. Keep it **bounded**: ≤2 rounds,
 ≤5 items per lens, and stop when no new high-impact contradiction appears. Log
 the exchange in `04_council_deliberation.md`/`.jsonl`. Never force consensus —
 an honest "unresolved" is a valid outcome.
+
+**Auditability (required per move).** Every move must also set `disposition` —
+`upheld` (the challenge was found valid and something changed), `revised` (the
+target claim was narrowed/qualified but not overturned), `unresolved` (neither
+side conceded), or `escalated` (needs human review). `disposition` does not
+replace `effect.change_type`: `change_type` says what changed on the claim,
+`disposition` says what happened to *this move*. When a `challenge` or
+`request_for_evidence` targets a specific evidence record, name it in
+`disputed_evidence` (`E-###`); leave it empty when the move questions an
+assumption rather than a documented evidence record. When a move answers an
+earlier move in the same round (a qualification of a challenge, a rebuttal of a
+qualification, …), set `responds_to` to that move's `move_id` so the exchange
+reads as a chain, not a flat list of independent statements.

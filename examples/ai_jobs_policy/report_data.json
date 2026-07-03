@@ -13,6 +13,7 @@
   },
   "status": {
     "level": "source_checked",
+    "provenance_class": "live_web",
     "pill": "LIVE SOURCES",
     "headline": "Live retrieval performed; broad AI slowdown evidence remains insufficient.",
     "detail": "Web search and direct official URLs were retrieved in this run. Deterministic verification passed with caveats because several contradictions remain open and some publisher full text was limited to abstract-level evidence. Publication identity was not checked with the optional metadata adapters.",

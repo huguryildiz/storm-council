@@ -100,6 +100,24 @@ _TRIPWIRE_ID_RE = re.compile(r"^T-\d{3}$")
 _TRIPWIRE_DIRECTIONS = {"strengthens", "weakens", "invalidates"}
 _TRIPWIRE_MONITOR_KINDS = {"auto_recheckable", "manual_watch"}
 
+# Council Mode deliberation-move auditability (08.2, schema §7.12). Advisory-only,
+# gated entirely on 04_council_deliberation.jsonl existing: a Hub-and-Spoke run
+# (or any run predating this field) never sees a new issue.
+_DISPOSITION_VALUES = {"upheld", "revised", "unresolved", "escalated"}
+
+# Reviewer-independence human_review block (08.3, schema §7.13). Optional; verify.py
+# never writes this block, only validates its shape when a human has added it.
+_HUMAN_REVIEW_VERDICTS = {
+    "STRUCTURAL_PASS", "STRUCTURAL_PASS_WITH_CAVEATS", "REVISE", "BLOCKED_PENDING_EVIDENCE",
+}
+
+# Status-banner provenance classes (08.4, schema §7.14). Complements status.level —
+# level says whether verification happened, provenance_class says what kind of
+# evidence base backed it. Neither ever replaces the other.
+_PROVENANCE_CLASSES = {
+    "live_web", "offline_corpus", "user_provided", "synthetic", "not_retrieved",
+}
+
 # Content verification statuses (schema v2).
 _DIRECT = "direct_support"
 _VERDICT_VALUES = {"entails", "partial", "does_not_entail", "uncertain"}
@@ -815,6 +833,43 @@ def _tripwire_minor_issues(tripwires, claim_ids: set, src_ids: set, report: dict
     return issues
 
 
+def _deliberation_minor_issues(moves, evidence_ids: set) -> list:
+    """Council Mode auditability (08.2, schema §7.12): validate 04_council_
+    deliberation.jsonl. ALL issues are MINOR advisories — this artifact only
+    exists in Council Mode runs, and a malformed move never blocks the gate.
+
+    1. `disposition` is required on every move and must be one of upheld/
+       revised/unresolved/escalated (moves recorded before this field existed
+       simply have none, so absence — not a wrong value — is what is flagged).
+    2. `disputed_evidence` entries must resolve to a real E-### in this run.
+    3. `responds_to` must resolve to another M-### in this same file (a move
+       cannot respond to itself or to an id that was never written)."""
+    issues: list = []
+    if not isinstance(moves, list):
+        return issues
+    move_ids = {m.get("move_id") for m in moves if isinstance(m, dict) and m.get("move_id")}
+    for m in moves:
+        if not isinstance(m, dict):
+            issues.append("deliberation move entry is not an object")
+            continue
+        mid = m.get("move_id") or "move"
+        disposition = m.get("disposition")
+        if disposition not in _DISPOSITION_VALUES:
+            issues.append(
+                f"{mid} is missing/invalid disposition (expected "
+                "upheld|revised|unresolved|escalated)")
+        for eid in m.get("disputed_evidence") or []:
+            if eid not in evidence_ids:
+                issues.append(f"{mid} disputed_evidence references missing evidence {eid}")
+        responds_to = m.get("responds_to")
+        if responds_to:
+            if responds_to == mid:
+                issues.append(f"{mid} responds_to itself")
+            elif responds_to not in move_ids:
+                issues.append(f"{mid} responds_to references missing move {responds_to}")
+    return issues
+
+
 # --------------------------------------------------------------------------- #
 # Workflow-honesty advisories (Phase B2) — all MINOR, computed from artifacts,
 # never hand-set scores and never blocking. Each fires only when its own data is
@@ -1033,12 +1088,50 @@ def _lens_source_overlap(claims: list) -> dict:
     return overlap
 
 
+def _load_existing_human_review(d: Path):
+    """Read 06_quality_gate.json's ``human_review`` block, if any, so a
+    re-run of verify.py --write never erases what a human added by hand —
+    verify.py computes ``status`` fresh every run but never writes this block
+    itself. Returns None when absent/missing/malformed (never raises)."""
+    gf = d / "06_quality_gate.json"
+    if not gf.exists():
+        return None
+    try:
+        existing = json.loads(gf.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+    hr = existing.get("human_review") if isinstance(existing, dict) else None
+    return hr if isinstance(hr, dict) else None
+
+
+def _human_review_issues(hr) -> list:
+    """Shape-only validation of the optional human_review block (08.3, schema
+    §7.13). All issues are MINOR — this block is a second, human-authored
+    opinion sitting beside the machine verdict; it never gates the score, and
+    verify.py never fabricates or overwrites its content."""
+    issues: list = []
+    if hr is None:
+        return issues
+    if not (isinstance(hr.get("reviewer"), str) and hr.get("reviewer").strip()):
+        issues.append("human_review.reviewer is missing/empty")
+    if hr.get("override_verdict") not in _HUMAN_REVIEW_VERDICTS:
+        issues.append(
+            "human_review.override_verdict is missing/invalid (expected "
+            "STRUCTURAL_PASS|STRUCTURAL_PASS_WITH_CAVEATS|REVISE|BLOCKED_PENDING_EVIDENCE)")
+    if not (isinstance(hr.get("rationale"), str) and hr.get("rationale").strip()):
+        issues.append("human_review.rationale is missing/empty")
+    if not (isinstance(hr.get("at"), str) and hr.get("at").strip()):
+        issues.append("human_review.at is missing/empty")
+    return issues
+
+
 # --------------------------------------------------------------------------- #
 # Verification
 # --------------------------------------------------------------------------- #
 
 def verify(d: Path) -> dict:
     claims, evidence, support_packets, verdicts, contradictions, sources, report, tripwires = _load(d)
+    human_review = _load_existing_human_review(d)
     claim_ids = {c.get("claim_id") for c in claims}
     claims_by_id = {c.get("claim_id"): c for c in claims if c.get("claim_id")}
     src_ids = {s.get("source_id") for s in sources}
@@ -1485,6 +1578,25 @@ def verify(d: Path) -> dict:
     # are never affected by this optional artifact.
     minor += _tripwire_minor_issues(tripwires, claim_ids, src_ids, report)
 
+    # --- Council Mode deliberation-move auditability (08.2) ----------------- #
+    # Advisory-only, gated on 04_council_deliberation.jsonl existing. A
+    # Hub-and-Spoke run (no such file) sees zero new issues.
+    cdf = d / "04_council_deliberation.jsonl"
+    if cdf.exists():
+        deliberation_moves = _read_jsonl(cdf)
+        minor += _deliberation_minor_issues(deliberation_moves, set(evidence_by_id))
+
+    # --- status banner provenance class (08.4) ------------------------------ #
+    # Advisory-only shape check. verify.py never computes provenance_class —
+    # only the run itself knows whether retrieval was live, offline, user-
+    # supplied, synthetic, or never attempted — it only validates the enum
+    # when the model/skill has set it, alongside (never instead of) status.level.
+    report_provenance_class = (report.get("status") or {}).get("provenance_class")
+    if report_provenance_class is not None and report_provenance_class not in _PROVENANCE_CLASSES:
+        minor.append(
+            f"status.provenance_class '{report_provenance_class}' is not one of "
+            "live_web|offline_corpus|user_provided|synthetic|not_retrieved")
+
     # --- contradiction-resolution planner (07d) ----------------------------- #
     # Advisory-only. Every check is minor and fires only when its own data is
     # present: resolution_plan on a record, decision_criticality.json for the
@@ -1507,6 +1619,11 @@ def verify(d: Path) -> dict:
     retrieval_partial, retrieval_issue = _retrieval_coverage(d)
     if retrieval_issue:
         minor.append(retrieval_issue)
+
+    # --- reviewer-independence human_review block (08.3) -------------------- #
+    # Advisory-only shape check on whatever a human already wrote into
+    # 06_quality_gate.json; verify.py never authors this block's content.
+    minor += _human_review_issues(human_review)
 
     # --- verdict ------------------------------------------------------------ #
     if evidence_absent:
@@ -1537,7 +1654,7 @@ def verify(d: Path) -> dict:
     full_text_coverage = _full_text_coverage(sources, support_packets)
     full_text_coverage["verdict_capped_by_coverage"] = verdict_capped_by_coverage
 
-    return {
+    gate = {
         "status": verdict,
         "epistemic_validity": "not_established",
         "blocking_issues": blocking,
@@ -1558,6 +1675,12 @@ def verify(d: Path) -> dict:
                           f"{len(verdicts)} evidence verdicts, "
                           f"{len(contradictions)} contradictions).",
     }
+    # human_review is never computed here — it round-trips whatever a human
+    # already wrote into 06_quality_gate.json (see _load_existing_human_review)
+    # so that verify.py --write cannot silently discard it.
+    if human_review is not None:
+        gate["human_review"] = human_review
+    return gate
 
 
 # --------------------------------------------------------------------------- #
@@ -2123,6 +2246,10 @@ def _write_quality_gate(d: Path, gate: dict) -> None:
                             "retrieval_partial": gate.get("retrieval_partial", False),
                             "blocking": gate["blocking_issues"], "major": gate["major_issues"],
                             "minor": gate["minor_issues"]}
+        # human_review (08.3) is a second, human-authored opinion — surfaced
+        # alongside the machine verdict above, never in place of it.
+        if "human_review" in gate:
+            report["review"]["human_review"] = gate["human_review"]
         rf.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

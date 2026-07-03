@@ -1,0 +1,7 @@
+interface:
+  display_name: "Storm Council"
+  short_description: "Decision briefs with evidence traceability and explicit disagreement."
+  brand_color: "#0F766E"
+  default_prompt: "Use Storm Council in council mode to evaluate this decision."
+policy:
+  allow_implicit_invocation: true

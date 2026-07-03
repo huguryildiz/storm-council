@@ -15,6 +15,18 @@ Independently review the synthesis for **{{topic}}**. Do **not** let the stage-5
 author grade its own work — adopt a reviewer stance whose job is to find what is
 weak.
 
+**Reviewer independence.** Run this review as its own subagent dispatch, in a
+fresh context that has not seen the Stage 5 synthesis conversation's reasoning
+trace — only the written artifacts (`05_synthesis.md`, `05_decision_brief.md`,
+`03_claims.jsonl`, etc.). A reviewer that shares the author's context can be
+anchored by the author's own framing instead of checking it independently. If a
+fresh dispatch is not possible (e.g. a single-context Hub-and-Spoke run), do not
+pretend otherwise — record `reviewer_independent_context: false` in
+`run_manifest.json` (see
+[`../templates/run_manifest.json`](../templates/run_manifest.json)) so the
+constraint is visible, the same honesty pattern already used for lens dispatch
+mode.
+
 Write `06_adversarial_review.md` auditing, with specific claim/source/
 contradiction IDs as evidence:
 

@@ -137,9 +137,9 @@ Create these in the user's chosen output folder:
 | 2 Perspective Scan | `02_perspective_scan.md`, `02_perspective_scan.json` |
 | 3 Evidence | `03_evidence_plan.md`, `03_claims.jsonl`, `03_sources.bib`, `03_source_registry.csv`, `03_evidence.jsonl`, `03_support_packets.jsonl`, `source_material/` |
 | 3b Passage Support Audit | `03_evidence_verdicts.jsonl` |
-| 4 Contradiction Ledger | `04_contradiction_ledger.md`, `04_contradictions.json` (+ `04_council_deliberation.md`/`.jsonl` in Council Mode) (+ optional `resolution_plan` on any non-`resolved` record) |
+| 4 Contradiction Ledger | `04_contradiction_ledger.md`, `04_contradictions.json` (+ `04_council_deliberation.md`/`.jsonl` in Council Mode — each move carries a required `disposition` (`upheld`/`revised`/`unresolved`/`escalated`), plus optional `disputed_evidence` (`E-###`) and `responds_to` (`M-###`) to chain a reply to the move it answers) (+ optional `resolution_plan` on any non-`resolved` record) |
 | 5 Synthesis | `05_synthesis.md`, `05_argument_map.mmd`, `05_decision_brief.md` (+ optional `decision_criticality.json`: ordinal `pivotal/contributing/peripheral` load-bearing ranking) |
-| 6 Adversarial Review | `06_adversarial_review.md`, `06_quality_gate.json` |
+| 6 Adversarial Review | `06_adversarial_review.md`, `06_quality_gate.json` (+ optional `human_review` block: a human's own reviewer/override_verdict/rationale, added by hand, sitting beside — never overriding — the machine-computed verdict) |
 
 Use the JSON shapes in [`templates/`](templates/). Keep IDs consistent across
 all files.
@@ -197,7 +197,7 @@ neither is hand-asserted by the model. After stage 6:
 2. **Verify + score** (pure stdlib — no network, no LLM, no API key):
 
    ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/verify.py" <output_dir> --write
+   python3 scripts/verify.py <output_dir> --write
    ```
 
    This checks reference integrity (IDs resolve, supported facts cite sources,
@@ -213,7 +213,7 @@ neither is hand-asserted by the model. After stage 6:
    Optionally, before this step, run the Phase-3 publication metadata adapters:
 
    ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/metadata_adapters.py" <output_dir>
+   python3 scripts/metadata_adapters.py <output_dir>
    ```
 
    This writes `metadata_verification.jsonl`, `source_versions.jsonl`, and
@@ -232,7 +232,7 @@ neither is hand-asserted by the model. After stage 6:
    is needed):
 
    ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_report.py" <output_dir>/report_data.json -o <output_dir>/storm_council_report.html --layer report
+   python3 scripts/render_report.py <output_dir>/report_data.json -o <output_dir>/storm_council_report.html --layer report
    ```
 
 4. Give the user the path to the HTML.
@@ -250,6 +250,16 @@ sources were actually verified. Use a green / `PASS` state **only** if live
 retrieval/verification actually happened; otherwise mark the report
 `ILLUSTRATIVE` / `UNVERIFIED`. Never fake a verification badge.
 
+Alongside `status.level`, optionally set `status.provenance_class` — a
+complementary field, never a replacement — to name what *kind* of evidence base
+backed this run: `live_web` (retrieval actually happened this run),
+`offline_corpus` (a pre-downloaded/cached, repeatable source set — this is a
+*different* class from `live_web`, not a weaker one: don't conflate freshness
+with adequacy), `user_provided` (the user supplied their own sources/files),
+`synthetic` (no retrieval, model reasoning only), or `not_retrieved` (retrieval
+was never attempted). `verify.py` validates the enum but never computes or sets
+this field — only the agent that ran the retrieval knows which class applies.
+
 ## 6. Escalate to Council Mode when contested or high-impact
 
 Two interaction modes:
@@ -266,6 +276,14 @@ Two interaction modes:
 Council Mode is **bounded**: at most ~2 rounds, ~5 cross-examination items per
 perspective, and stop when no new high-impact contradiction appears. Record the
 exchanges in `04_council_deliberation.md`/`.jsonl`. Never loop indefinitely.
+
+**Council Mode auditability.** Every move must name a `disposition` —
+`upheld` | `revised` | `unresolved` | `escalated` — so a reader can tell what
+became of a challenge without re-deriving it from `effect`. When a move
+disputes a specific evidence record, cite it in `disputed_evidence` (`E-###`);
+when a move answers an earlier move in the round, cite that move's `move_id`
+in `responds_to` so replies read as a chain. See
+[`templates/deliberation_move.json`](templates/deliberation_move.json).
 
 ## 7. Never fake retrieval
 
@@ -303,11 +321,17 @@ you're hitting rate limits.
 2. **OpenAlex second.** If no Semantic Scholar API key is configured (or the
    `semantic-scholar` server is absent / fails to launch), fall back to
    **OpenAlex** — via `paper-search` (`search_openalex`) with `OPENALEX_API_KEY`.
-3. **Web search last.** Only if OpenAlex is also unavailable, fall back to
+3. **CrossRef third.** If OpenAlex is also unavailable (or to cross-check a
+   DOI-bearing hit), try `paper-search`'s `search_crossref` / `download_crossref`
+   / `get_crossref_paper_by_doi`. CrossRef's REST API needs no API key at all —
+   only an optional `mailto` parameter for the "polite pool" rate limit — so
+   this rung is never blocked by missing credentials.
+4. **Web search last.** Only if CrossRef is also unavailable, fall back to
    `WebSearch` / `WebFetch` and record the reduced retrieval quality
    (`ILLUSTRATIVE`).
 
-Never skip a rung: web search is a last resort, not a shortcut past OpenAlex.
+Never skip a rung: web search is a last resort, not a shortcut past OpenAlex or
+CrossRef.
 
 **Double-check (hard rule).** When both Semantic Scholar and OpenAlex return the
 same paper, double-check them against each other on DOI, title, and publication
@@ -369,6 +393,7 @@ Bounds and logging (hard rule):
 |---|---|---|
 | Multi-source topic search (arXiv, OpenAlex, PubMed, CORE…) | `paper-search` | `search_papers` |
 | Second-opinion search when Semantic Scholar is unavailable | `paper-search` | `search_openalex` |
+| Third-opinion / no-API-key-needed search or DOI lookup | `paper-search` | `search_crossref`, `get_crossref_paper_by_doi` |
 | Download / full-text retrieval | `paper-search` | `download_with_fallback` |
 | Deep citation graph (who cites / what does it cite) | `semantic-scholar` | `paper_citations`, `paper_references` |
 | Paper recommendations from a seed | `semantic-scholar` | `get_paper_recommendations_single` |
@@ -449,6 +474,15 @@ computed judgement — so the verdict name alone can never be read as an epistem
 guarantee; see `docs/` and `CLAUDE.md` for the full honesty rationale. This is
 separate from `status.level` (`PASS`/`ILLUSTRATIVE`/`UNVERIFIED`, §7), which is
 never renamed by this.
+
+**Optional human review.** A person may add a `human_review` block to
+`06_quality_gate.json` after `verify.py --write` has run — `reviewer`,
+`override_verdict`, a required `rationale`, and `at` (see
+[`templates/quality_gate.json`](templates/quality_gate.json)). `verify.py`
+never authors this block's content, only validates its shape when present, and
+carries it forward unchanged through every later `--write`/`--recheck` so a
+re-run cannot silently discard it. The machine-computed `status` is **never**
+overwritten by it — the report shows both, clearly labeled, side by side.
 
 ## 10. Caveat high-stakes output
 

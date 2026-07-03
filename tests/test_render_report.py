@@ -1366,6 +1366,41 @@ class LayerRenderingTest(unittest.TestCase):
         self.assertIn("Agreed.", html)
         self.assertNotIn("mv-effect", html)
 
+    def test_disposition_renders_as_labeled_badge(self):
+        moves = [{"move_id": "M-001", "round": "round_1", "lens": "skeptic",
+                  "target_id": "C-002", "move": "challenge", "statement": "Challenge.",
+                  "disposition": "upheld"}]
+        html = render_report._deliberation_html(moves)
+        self.assertIn("Upheld", html)
+
+    def test_missing_disposition_renders_no_badge(self):
+        moves = [{"move_id": "M-001", "round": "round_1", "lens": "academic",
+                  "target_id": "C-002", "move": "support", "statement": "Agreed."}]
+        html = render_report._deliberation_html(moves)
+        self.assertNotIn("Upheld", html)
+        self.assertNotIn("Revised", html)
+
+    def test_responds_to_renders_chain_reference(self):
+        moves = [
+            {"move_id": "M-001", "round": "round_1", "lens": "academic",
+             "target_id": "C-002", "move": "support", "statement": "Support.",
+             "disposition": "upheld"},
+            {"move_id": "M-002", "round": "round_1", "lens": "skeptic",
+             "target_id": "C-002", "move": "challenge", "statement": "Challenge.",
+             "disposition": "unresolved", "responds_to": "M-001"},
+        ]
+        html = render_report._deliberation_html(moves)
+        self.assertIn("mv-responds", html)
+        self.assertIn("responds to", html)
+        self.assertIn("M-001", html)
+
+    def test_disputed_evidence_appears_in_move_metadata(self):
+        moves = [{"move_id": "M-001", "round": "round_1", "lens": "skeptic",
+                  "target_id": "C-002", "move": "challenge", "statement": "Challenge.",
+                  "disposition": "unresolved", "disputed_evidence": ["E-003"]}]
+        html = render_report._deliberation_html(moves)
+        self.assertIn("E-003", html)
+
     def test_contradiction_resolution_renders_in_detail(self):
         detail = {"topic": "T", "resolution_status": "partially_resolved",
                   "resolution": {"basis": "deliberation", "evidence_ids": [],
@@ -1445,6 +1480,57 @@ class LayerRenderingTest(unittest.TestCase):
         html = render_report.build(
             {"title": "A decision", "provenance": self._PROVENANCE}, "brief")
         self.assertNotIn("Provenance &amp; integrity", html)
+
+
+class ProvenanceClassAndHumanReviewRenderTest(unittest.TestCase):
+    """08.3/08.4: status.provenance_class and review.human_review render as
+    separate, clearly labeled lines beside the machine-computed status/verdict —
+    never replacing status.level or the computed verdict."""
+
+    def test_provenance_class_renders_labeled_line(self):
+        html = render_report.build(
+            {"title": "A decision",
+             "status": {"level": "source_checked", "pill": "LIVE", "headline": "H",
+                        "provenance_class": "offline_corpus"}}, "report")
+        self.assertIn("Evidence basis", html)
+        self.assertIn("Offline Corpus", html)
+
+    def test_absent_provenance_class_renders_no_line(self):
+        html = render_report.build(
+            {"title": "A decision",
+             "status": {"level": "source_checked", "pill": "LIVE", "headline": "H"}}, "report")
+        self.assertNotIn("Evidence basis", html)
+
+    def test_human_review_renders_as_second_labeled_opinion(self):
+        html = render_report.build(
+            {"title": "A decision",
+             "status": {"level": "source_checked", "pill": "LIVE", "headline": "H"},
+             "review": {"verdict": "STRUCTURAL_PASS", "human_review": {
+                 "reviewer": "J. Reviewer", "override_verdict": "REVISE",
+                 "rationale": "Weaker than the machine score suggests.",
+                 "at": "2026-07-04T00:00:00+00:00"}}}, "report")
+        self.assertIn("Human review", html)
+        self.assertIn("not an override", html)
+        self.assertIn("J. Reviewer", html)
+        self.assertIn("Weaker than the machine score suggests.", html)
+        # The machine verdict must still be the one shown as THE verdict.
+        self.assertIn("STRUCTURAL_PASS", html.replace("Structural Check: Passed", "STRUCTURAL_PASS"))
+
+    def test_absent_human_review_renders_no_second_opinion_line(self):
+        html = render_report.build(
+            {"title": "A decision",
+             "status": {"level": "source_checked", "pill": "LIVE", "headline": "H"},
+             "review": {"verdict": "STRUCTURAL_PASS"}}, "report")
+        self.assertNotIn("Human review", html)
+
+    def test_incomplete_human_review_renders_nothing(self):
+        # A malformed block (missing rationale) must not render a half-formed line.
+        html = render_report.build(
+            {"title": "A decision",
+             "status": {"level": "source_checked", "pill": "LIVE", "headline": "H"},
+             "review": {"verdict": "STRUCTURAL_PASS",
+                        "human_review": {"reviewer": "J. Reviewer"}}}, "report")
+        self.assertNotIn("Human review", html)
 
 
 class RefreshDiffPanelTest(unittest.TestCase):

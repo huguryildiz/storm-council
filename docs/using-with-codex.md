@@ -1,14 +1,21 @@
 # Using with Codex
 
-Storm Council ships as a Claude Code plugin, but its workflow is portable. The
-six-stage method lives in [`skills/storm-council/SKILL.md`](../skills/storm-council/SKILL.md)
-as plain instructions, the five lens charters live in [`agents/`](../agents/),
-and the local scripts (`scripts/verify.py`, `scripts/render_report.py`,
-`scripts/metadata_adapters.py`, `scripts/benchmark.py`) are pure Python standard
-library. Nothing in the core loop is Claude-Code-specific.
+Storm Council ships as both a Claude Code plugin and a Codex plugin. The
+six-stage method lives in
+[`skills/storm-council/SKILL.md`](../skills/storm-council/SKILL.md), the five
+lens charters live in [`agents/`](../agents/), and the local scripts
+(`scripts/verify.py`, `scripts/render_report.py`, `scripts/metadata_adapters.py`,
+`scripts/benchmark.py`) are pure Python standard library. Nothing in the core
+artifact loop is Claude-Code-specific.
 
-Codex has no plugin marketplace or `/plugin install`. To run Storm Council from
-Codex:
+## Plugin install
+
+From a local clone, Codex can discover the repo-local marketplace at
+`.agents/plugins/marketplace.json`. Start Codex in this repository, open the
+plugin browser, choose the **Storm Council Local** marketplace, install
+`storm-council`, then start a new thread and ask Codex to use Storm Council.
+
+You can also use the repository directly without installing the plugin:
 
 1. Clone the repository and open it in your Codex workspace.
 2. Point Codex at the workflow definition — `skills/storm-council/SKILL.md` is
@@ -28,9 +35,11 @@ Codex:
 - **Supported under any agent:** the full six-stage method, the contradiction
   ledger, the deterministic quality gate, sealing, recheck, and HTML rendering —
   all driven by prompts and stdlib Python.
-- **Claude Code only:** the one-command plugin install
-  (`/plugin install storm-council@huguryildiz`) and automatic subagent dispatch
-  of the lens files. Under Codex you drive the stages manually.
+- **Codex supported:** repo-local plugin metadata lives in
+  `.codex-plugin/plugin.json`, with marketplace metadata in
+  `.agents/plugins/marketplace.json`.
+- **Claude Code only:** Claude's `/plugin marketplace add` and `/plugin install`
+  commands. Codex uses its own plugin browser and marketplace format.
 - **Retrieval** is optional and environment-dependent under either agent. Record
   the tools that actually returned evidence and mark unavailable evidence
   honestly — never invent citations.

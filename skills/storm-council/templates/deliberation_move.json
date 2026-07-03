@@ -5,6 +5,9 @@
   "target_id": "C-016",
   "move": "challenge",
   "statement": "One line stating the cross-examination move.",
+  "disputed_evidence": ["E-003"],
+  "responds_to": "M-002",
+  "disposition": "upheld|revised|unresolved|escalated",
   "effect": {
     "change_type": "none|confidence_delta|status_change|scope_narrowed|withdrawn",
     "field": "confidence",
@@ -13,5 +16,5 @@
     "resolves": ["X-004"]
   },
   "created_at": "2026-06-30T16:36:32+00:00",
-  "_schema_notes": "`effect` records what the move changed so a challenge can visibly move a claim's confidence, status, scope, or withdrawal state. change_type=none (or a missing effect) renders as today. `field` names the affected claim field; `before`/`after` its values; `resolves[]` the X-### this move (partially) settles. A `resolved` contradiction must cite the E-###/M-### that settled it (see contradiction_record.json.resolution)."
+  "_schema_notes": "`effect` records what the move changed so a challenge can visibly move a claim's confidence, status, scope, or withdrawal state. change_type=none (or a missing effect) renders as today. `field` names the affected claim field; `before`/`after` its values; `resolves[]` the X-### this move (partially) settles. A `resolved` contradiction must cite the E-###/M-### that settled it (see contradiction_record.json.resolution). `disputed_evidence` is OPTIONAL, additive — the E-### record(s) a `challenge`/`request-for-evidence` move actually disputes; leave empty when the move questions an assumption rather than a specific evidence record. `responds_to` is OPTIONAL, additive — the M-### (in this same file) this move answers, forming a challenge->response chain within a round. `disposition` is REQUIRED for every move written under this schema version: `upheld` (the challenge was found valid and something changed), `revised` (the target claim was narrowed/qualified but not overturned), `unresolved` (neither side conceded), or `escalated` (needs human review / could not be settled in-round). It does not replace `effect.change_type` — `change_type` says *what* changed on the claim; `disposition` says *what happened to this specific move*."
 }

@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 
-from report.components.badges import _MOVE_TAG
+from report.components.badges import _DISPOSITION_TAG, _MOVE_TAG
 from report.components.base import _field_details, _fmt_datetime_html, e, refs, text_refs
-from report.components.labels import APPROX_EFFORT_LABELS, DECISION_IMPACT_LABELS, RESOLUTION_STATUS_LABELS, _label_for
+from report.components.labels import (
+    APPROX_EFFORT_LABELS, DECISION_IMPACT_LABELS, DISPOSITION_LABELS,
+    RESOLUTION_STATUS_LABELS, _label_for,
+)
 
 
 def _round_label(r) -> str:
@@ -93,6 +96,9 @@ def _run_manifest_html(m) -> str:
         rows += _row("Dispatch mode", e(str(m["dispatch_mode"]).replace("_", " ")))
     if m.get("independent_contexts") is not None:
         rows += _row("Independent contexts", "yes" if m["independent_contexts"] else "no")
+    if m.get("reviewer_independent_context") is not None:
+        rows += _row("Reviewer independent context",
+                     "yes" if m["reviewer_independent_context"] else "no")
     mpl = m.get("models_per_lens")
     if isinstance(mpl, dict) and mpl:
         items = "".join(
@@ -149,10 +155,23 @@ def _deliberation_html(moves) -> str:
             mid = m.get("move_id")
             mid_html = f'<span class="mv-id mono">{e(mid)}</span>' if mid else ""
             effect_html = _move_effect_html(m.get("effect"))
+            disposition = m.get("disposition")
+            dcls, dlbl = _DISPOSITION_TAG.get(
+                str(disposition).lower(), (None, None)) if disposition else (None, None)
+            disposition_html = (
+                f'<span class="tag {dcls}">{e(_label_for(DISPOSITION_LABELS, disposition))}</span>'
+                if dcls else "")
+            responds_to = m.get("responds_to")
+            responds_html = (
+                f'<p class="mv-responds">&#8618; responds to {refs([responds_to]).strip()}</p>'
+                if responds_to else "")
             meta = _field_details((
                 ("round", m.get("round")),
                 ("move", m.get("move") or m.get("move_type")),
                 ("move_id", mid),
+                ("responds_to", responds_to),
+                ("disputed_evidence", m.get("disputed_evidence")),
+                ("disposition", disposition),
                 ("effect", m.get("effect")),
                 ("created_at", m.get("created_at")),
             ), "Move metadata")
@@ -160,8 +179,9 @@ def _deliberation_html(moves) -> str:
                     f'{mid_html}'
                     f'<span class="mv-lens">{e(lens)}</span>'
                     f'<span class="tag {mcls}">{e(mlbl)}</span>'
+                    f'{disposition_html}'
                     f'<span class="mv-target">{target}</span></div>'
-                    f'<div class="mv-text">{text_refs(text)}{effect_html}{meta}</div></div>')
+                    f'<div class="mv-text">{responds_html}{text_refs(text)}{effect_html}{meta}</div></div>')
         out += "</div>"
     return out
 

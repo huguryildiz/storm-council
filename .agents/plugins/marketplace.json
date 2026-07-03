@@ -1,0 +1,20 @@
+{
+  "name": "storm-council-local",
+  "interface": {
+    "displayName": "Storm Council Local"
+  },
+  "plugins": [
+    {
+      "name": "storm-council",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    }
+  ]
+}

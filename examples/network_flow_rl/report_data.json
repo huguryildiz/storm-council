@@ -13,6 +13,7 @@
   },
   "status": {
     "level": "source_checked",
+    "provenance_class": "live_web",
     "pill": "LIVE SOURCES",
     "headline": "Live retrieval performed; production-replacement evidence remains insufficient.",
     "detail": "Semantic Scholar Graph API, Crossref, direct PDFs, OR-Tools, and RFC Editor were retrieved in this run. Publication identity was partly checked through DOI/source retrieval, not through the optional metadata adapter.",

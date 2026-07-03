@@ -1801,5 +1801,215 @@ class FullTextCoverageTest(unittest.TestCase):
         self.assertEqual(gate["status"], "REVISE")
 
 
+class DeliberationMoveAuditabilityTest(unittest.TestCase):
+    """08.2: 04_council_deliberation.jsonl is optional, advisory-only. Every
+    move needs a `disposition`; `disputed_evidence`/`responds_to` are optional
+    but must resolve when present."""
+
+    def _basic_run(self, tmp):
+        base = Path(tmp)
+        _write_run(
+            base,
+            claims=[{"claim_id": "C-001", "perspective": "academic", "claim_text": "Claim.",
+                     "claim_type": "fact", "evidence_status": "supported", "source_ids": ["S-001"]}],
+            sources=[{"source_id": "S-001", "title": "Source",
+                      "url": "https://developers.google.com/optimization", "source_type": "peer_reviewed",
+                      "credibility_notes": "ok"}],
+            evidence=[{"evidence_id": "E-001", "source_id": "S-001"}],
+            contradictions=[],
+        )
+        return base
+
+    def _write_moves(self, base, moves):
+        (base / "04_council_deliberation.jsonl").write_text(
+            "\n".join(json.dumps(m) for m in moves) + "\n", encoding="utf-8")
+
+    def _deliberation_minors(self, gate):
+        return [m for m in gate["minor_issues"]
+                if "disposition" in m or "disputed_evidence" in m or "responds_to" in m]
+
+    def test_absent_file_produces_no_new_issues(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            gate = verify_mod.verify(base)
+            self.assertEqual(self._deliberation_minors(gate), [])
+
+    def test_complete_move_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            self._write_moves(base, [
+                {"move_id": "M-001", "round": "round_1", "lens": "skeptic",
+                 "target_id": "C-001", "move": "challenge", "statement": "Challenge.",
+                 "disputed_evidence": ["E-001"], "disposition": "unresolved"},
+            ])
+            gate = verify_mod.verify(base)
+            self.assertEqual(self._deliberation_minors(gate), [])
+
+    def test_missing_disposition_is_flagged_minor_not_blocking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            self._write_moves(base, [
+                {"move_id": "M-001", "round": "round_1", "lens": "skeptic",
+                 "target_id": "C-001", "move": "challenge", "statement": "Challenge."},
+            ])
+            gate = verify_mod.verify(base)
+            self.assertEqual(gate["blocking_issues"], [])
+            self.assertTrue(any("disposition" in m for m in gate["minor_issues"]))
+
+    def test_invalid_disposition_value_is_flagged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            self._write_moves(base, [
+                {"move_id": "M-001", "round": "round_1", "lens": "skeptic",
+                 "target_id": "C-001", "move": "challenge", "statement": "Challenge.",
+                 "disposition": "resolved"},
+            ])
+            gate = verify_mod.verify(base)
+            self.assertTrue(any("disposition" in m for m in gate["minor_issues"]))
+
+    def test_disputed_evidence_must_resolve(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            self._write_moves(base, [
+                {"move_id": "M-001", "round": "round_1", "lens": "skeptic",
+                 "target_id": "C-001", "move": "challenge", "statement": "Challenge.",
+                 "disposition": "unresolved", "disputed_evidence": ["E-999"]},
+            ])
+            gate = verify_mod.verify(base)
+            self.assertTrue(any("disputed_evidence" in m and "E-999" in m
+                                for m in gate["minor_issues"]))
+
+    def test_responds_to_must_resolve_within_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            self._write_moves(base, [
+                {"move_id": "M-001", "round": "round_1", "lens": "academic",
+                 "target_id": "C-001", "move": "support", "statement": "Support.",
+                 "disposition": "upheld"},
+                {"move_id": "M-002", "round": "round_1", "lens": "skeptic",
+                 "target_id": "C-001", "move": "challenge", "statement": "Challenge.",
+                 "disposition": "unresolved", "responds_to": "M-999"},
+            ])
+            gate = verify_mod.verify(base)
+            self.assertTrue(any("responds_to" in m and "M-999" in m for m in gate["minor_issues"]))
+
+    def test_valid_responds_to_chain_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            self._write_moves(base, [
+                {"move_id": "M-001", "round": "round_1", "lens": "academic",
+                 "target_id": "C-001", "move": "support", "statement": "Support.",
+                 "disposition": "upheld"},
+                {"move_id": "M-002", "round": "round_1", "lens": "skeptic",
+                 "target_id": "C-001", "move": "challenge", "statement": "Challenge.",
+                 "disposition": "revised", "responds_to": "M-001"},
+            ])
+            gate = verify_mod.verify(base)
+            self.assertEqual(self._deliberation_minors(gate), [])
+
+
+class HumanReviewTest(unittest.TestCase):
+    """08.3: an optional human_review block in 06_quality_gate.json. verify.py
+    never writes its content, only round-trips it and validates its shape."""
+
+    def _basic_run(self, tmp):
+        base = Path(tmp)
+        _write_run(
+            base,
+            claims=[{"claim_id": "C-001", "perspective": "academic", "claim_text": "Claim.",
+                     "claim_type": "fact", "evidence_status": "supported", "source_ids": ["S-001"]}],
+            sources=[{"source_id": "S-001", "title": "Source",
+                      "url": "https://developers.google.com/optimization", "source_type": "peer_reviewed",
+                      "credibility_notes": "ok"}],
+            contradictions=[],
+            report={},
+        )
+        return base
+
+    def test_absent_human_review_produces_no_new_issues_and_no_key(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            gate = verify_mod.verify(base)
+            self.assertNotIn("human_review", gate)
+
+    def test_existing_human_review_round_trips_through_verify_and_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            gate1 = verify_mod.verify(base)
+            verify_mod._write_quality_gate(base, gate1)
+            existing = json.loads((base / "06_quality_gate.json").read_text(encoding="utf-8"))
+            existing["human_review"] = {
+                "reviewer": "J. Reviewer", "override_verdict": "STRUCTURAL_PASS_WITH_CAVEATS",
+                "rationale": "Caveats are acceptable given the stakes.", "at": "2026-07-04T00:00:00+00:00",
+            }
+            (base / "06_quality_gate.json").write_text(json.dumps(existing), encoding="utf-8")
+
+            # Re-running verify.py --write must not discard the human's block, and
+            # the machine-computed status must remain independent of it.
+            gate2 = verify_mod.verify(base)
+            self.assertEqual(gate2["human_review"], existing["human_review"])
+            machine_status_before = gate2["status"]
+            verify_mod._write_quality_gate(base, gate2)
+            written = json.loads((base / "06_quality_gate.json").read_text(encoding="utf-8"))
+            self.assertEqual(written["human_review"], existing["human_review"])
+            self.assertEqual(written["status"], machine_status_before)
+
+            report = json.loads((base / "report_data.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["review"]["human_review"], existing["human_review"])
+            self.assertEqual(report["status"]["verdict"], machine_status_before)
+
+    def test_malformed_human_review_is_flagged_minor_not_blocking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._basic_run(tmp)
+            verify_mod._write_quality_gate(base, verify_mod.verify(base))
+            existing = json.loads((base / "06_quality_gate.json").read_text(encoding="utf-8"))
+            existing["human_review"] = {"reviewer": "", "override_verdict": "MAYBE", "rationale": ""}
+            (base / "06_quality_gate.json").write_text(json.dumps(existing), encoding="utf-8")
+
+            gate = verify_mod.verify(base)
+            self.assertEqual(gate["blocking_issues"], [])
+            issues = " ".join(gate["minor_issues"])
+            self.assertIn("human_review.reviewer", issues)
+            self.assertIn("human_review.override_verdict", issues)
+            self.assertIn("human_review.rationale", issues)
+            self.assertIn("human_review.at", issues)
+
+
+class ProvenanceClassTest(unittest.TestCase):
+    """08.4: status.provenance_class complements status.level. verify.py only
+    validates the enum shape; it never computes or requires the field."""
+
+    def _run_with_provenance_class(self, tmp, value):
+        base = Path(tmp)
+        _write_run(
+            base,
+            claims=[{"claim_id": "C-001", "perspective": "academic", "claim_text": "Claim.",
+                     "claim_type": "fact", "evidence_status": "supported", "source_ids": ["S-001"]}],
+            sources=[{"source_id": "S-001", "title": "Source",
+                      "url": "https://developers.google.com/optimization", "source_type": "peer_reviewed",
+                      "credibility_notes": "ok"}],
+            contradictions=[],
+            report={"status": {"provenance_class": value}} if value is not None else {},
+        )
+        return verify_mod.verify(base)
+
+    def test_absent_provenance_class_produces_no_new_issue(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run_with_provenance_class(tmp, None)
+            self.assertFalse(any("provenance_class" in m for m in gate["minor_issues"]))
+
+    def test_each_valid_value_is_clean(self):
+        for value in ("live_web", "offline_corpus", "user_provided", "synthetic", "not_retrieved"):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                gate = self._run_with_provenance_class(tmp, value)
+                self.assertFalse(any("provenance_class" in m for m in gate["minor_issues"]))
+
+    def test_invalid_value_is_flagged_minor_not_blocking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run_with_provenance_class(tmp, "vibes")
+            self.assertEqual(gate["blocking_issues"], [])
+            self.assertTrue(any("provenance_class" in m for m in gate["minor_issues"]))
+
+
 if __name__ == "__main__":
     unittest.main()

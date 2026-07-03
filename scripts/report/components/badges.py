@@ -39,6 +39,16 @@ _MOVE_TAG = {
 }
 
 
+# Council Mode move disposition (08.2) — what happened to this specific move,
+# distinct from _MOVE_TAG (what kind of move it was).
+_DISPOSITION_TAG = {
+    "upheld": ("done", "upheld"),
+    "revised": ("part", "revised"),
+    "unresolved": ("open", "unresolved"),
+    "escalated": ("kind", "escalated"),
+}
+
+
 _SOURCE_CLASS_LABELS = {
     "peer_reviewed": "peer-reviewed",
     "preprint": "preprint",

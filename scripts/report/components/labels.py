@@ -97,6 +97,21 @@ STATUS_LEVEL_LABELS = {
     "UNVERIFIED": "Unverified",
 }
 
+DISPOSITION_LABELS = {
+    "upheld": "Upheld",
+    "revised": "Revised",
+    "unresolved": "Unresolved",
+    "escalated": "Escalated",
+}
+
+PROVENANCE_CLASS_LABELS = {
+    "live_web": "Live Web Retrieval",
+    "offline_corpus": "Offline Corpus (Cached/Repeatable)",
+    "user_provided": "User-Provided Sources",
+    "synthetic": "Synthetic (No Retrieval)",
+    "not_retrieved": "Not Retrieved",
+}
+
 
 def _label_for(mapping: dict, value) -> str:
     """Look up ``value`` in one of the label dicts above. An unknown or future

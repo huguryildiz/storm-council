@@ -57,10 +57,23 @@ examples use `examples/network_flow_rl/` and `examples/ai_jobs_policy/`.
 
 ## Using with Codex
 
-Codex has no plugin install, but the workflow is portable: point Codex at
-`skills/storm-council/SKILL.md` and run the six stages manually — the local
-scripts are agent-agnostic stdlib Python. See
+Storm Council also ships Codex plugin metadata. In Codex, open the plugin
+browser from this repository, choose the **Storm Council Local** marketplace,
+install `storm-council`, then start a new thread and ask Codex to use Storm
+Council. You can still run it manually by pointing Codex at
+`skills/storm-council/SKILL.md`. See
 [`docs/using-with-codex.md`](using-with-codex.md).
+
+## ChatGPT MCP MVP
+
+The ChatGPT path is a hosted MCP server. Locally:
+
+```bash
+python3 apps/chatgpt/server/server.py --host 127.0.0.1 --port 8765
+```
+
+Expose `/mcp` through HTTPS before connecting it from ChatGPT Developer Mode. See
+[`docs/chatgpt-mcp-mvp.md`](chatgpt-mcp-mvp.md).
 
 ## Verify and Render
 

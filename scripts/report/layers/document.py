@@ -11,7 +11,9 @@ from report.components.badges import _CONFLICT, _STRENGTH, _source_class_badges,
 from report.components.base import _ANCHORS, _EMITTED_CLAIM_TARGETS, _fmt_datetime_html, _md_block, e, refs, text_refs
 from report.components.bib import _parse_bibtex
 from report.components.icons import _logo_svg
-from report.components.labels import CRITICALITY_LABELS, QUALITY_GATE_VERDICT_LABELS, _label_for
+from report.components.labels import (
+    CRITICALITY_LABELS, PROVENANCE_CLASS_LABELS, QUALITY_GATE_VERDICT_LABELS, _label_for,
+)
 from report.components.legend import legend_html
 from report.layers.argument_map import _argument_map_interactive_html
 from report.layers.claims import _claims_table_html
@@ -520,9 +522,32 @@ def build(data: dict, layer: str = "all") -> str:
                 for c in checks)
             crow = f'<div class="checks">{chips}</div>'
         integrity_html = "" if _layer_visible(layer, "appendix") else _integrity_line_html(data)
-        a('<div class="status %s"><span class="pill">%s</span><b>%s</b><p>%s</p>%s%s%s</div>' % (
+        # 08.4: provenance_class complements status.level (what kind of evidence
+        # base backed this run, not just whether it was verified) — a second,
+        # small line under the banner, never replacing status.level.
+        provenance_class = st.get("provenance_class")
+        provenance_html = (
+            f'<p class="provenance-line"><b>Evidence basis</b> '
+            f'{e(_label_for(PROVENANCE_CLASS_LABELS, provenance_class))}</p>'
+            if provenance_class else "")
+        # 08.3: a human's own review, added by hand into 06_quality_gate.json and
+        # carried here by verify.py's --write patch of report_data.json. It sits
+        # beside the machine verdict as a labeled second opinion — never an
+        # override of the machine-computed `status` above.
+        review = data.get("review") if isinstance(data.get("review"), dict) else {}
+        hr = review.get("human_review") if isinstance(review.get("human_review"), dict) else None
+        human_review_html = ""
+        if hr and hr.get("reviewer") and hr.get("override_verdict") and hr.get("rationale"):
+            human_review_html = (
+                '<p class="human-review-line"><b>Human review (not an override, an additional '
+                'opinion)</b> %s &middot; %s%s</p>'
+                % (e(hr["reviewer"]),
+                   e(_label_for(QUALITY_GATE_VERDICT_LABELS, hr["override_verdict"])),
+                   f' &mdash; {text_refs(hr["rationale"])}' if hr.get("rationale") else "")
+            )
+        a('<div class="status %s"><span class="pill">%s</span><b>%s</b><p>%s</p>%s%s%s%s%s</div>' % (
             cls, e(st.get("pill", "STATUS")), e(st.get("headline", "")), text_refs(st.get("detail", "")),
-            crow, srow, integrity_html))
+            crow, srow, integrity_html, provenance_html, human_review_html))
 
     howto = data.get("how_to_read") or [
         "<b>The panel is author-constructed.</b> Where the lenses agree, treat it as a strong hypothesis, not independent proof.",
