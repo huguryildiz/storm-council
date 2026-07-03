@@ -106,17 +106,19 @@ LEGEND_GROUPS = [
 
 
 def legend_html() -> str:
-    """Render the collapsed chip-legend `<details>` block."""
-    groups = []
+    """Render the collapsed chip-legend `<details>` block as a two-column table
+    (chip swatch | meaning) so the meaning column aligns; each family is a spanning
+    header row."""
+    body = []
     for title, rows in LEGEND_GROUPS:
-        row_html = "".join(
-            f'<div class="legend-row"><span class="tag {tone}">{e(label)}</span>'
-            f'<span class="legend-gloss">{e(gloss)}</span></div>'
-            for tone, label, gloss in rows
-        )
-        groups.append(f'<div class="legend-group"><h4>{e(title)}</h4>{row_html}</div>')
+        body.append(f'<tr class="legend-head"><th colspan="2">{e(title)}</th></tr>')
+        for tone, label, gloss in rows:
+            body.append(
+                f'<tr><td class="legend-chip"><span class="tag {tone}">{e(label)}</span></td>'
+                f'<td class="legend-gloss">{e(gloss)}</td></tr>'
+            )
     return (
-        '<details class="legend"><summary>Chip legend — what the status labels mean</summary>'
-        + "".join(groups)
-        + "</details>"
+        '<details class="legend"><summary>What the status labels mean</summary>'
+        '<table class="legend-table">' + "".join(body) + "</table>"
+        "</details>"
     )

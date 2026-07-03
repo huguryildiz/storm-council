@@ -354,8 +354,11 @@
     .lens-radar{ grid-template-columns:1fr; } .lens-radar-chart{ max-width:230px; } .lens-row{ grid-template-columns:1fr auto; }
     .lens-stance{ grid-column:1 / -1; padding-left:14px; } .charter .ch-grid{ grid-template-columns:1fr; } }
   .legend summary{ cursor:pointer; font-weight:600; }
-  .legend-group{ margin:12px 0; }
-  .legend-group h4{ margin:0 0 5px; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
-  .legend-row{ display:flex; gap:9px; align-items:baseline; margin:4px 0; }
-  .legend-row .tag{ flex:0 0 auto; }
+  .legend-table{ width:100%; border-collapse:collapse; margin-top:10px; }
+  .legend-table td{ padding:4px 10px 4px 0; vertical-align:baseline; border-top:1px solid var(--line); }
+  .legend-table tr:first-child td{ border-top:0; }
+  .legend-head th{ text-align:left; padding:16px 0 5px; font-size:11px; text-transform:uppercase;
+    letter-spacing:.04em; color:var(--muted); font-weight:700; border-bottom:1px solid var(--line); }
+  .legend-table tr.legend-head:first-child th{ padding-top:4px; }
+  .legend-chip{ white-space:nowrap; width:1%; }
   .legend-gloss{ font-size:13px; color:var(--muted); }
