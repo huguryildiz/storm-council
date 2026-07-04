@@ -78,6 +78,15 @@ recommendation is objectively true.
 /plugin install storm-council@huguryildiz
 ```
 
+**Codex:** start Codex in a local clone, open the plugin browser, and install
+`storm-council` from the repo-local marketplace — see
+[`docs/using-with-codex.md`](docs/using-with-codex.md).
+
+**ChatGPT / Claude Desktop:** connect the hosted MCP server at
+`https://storm-council.vercel.app/api/mcp` — see
+[`docs/chatgpt-mcp-mvp.md`](docs/chatgpt-mcp-mvp.md) and
+[`docs/claude-desktop-mcp-mvp.md`](docs/claude-desktop-mcp-mvp.md).
+
 Local clone:
 
 ```bash
