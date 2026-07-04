@@ -6,8 +6,8 @@ from __future__ import annotations
 from report.components.badges import _DISPOSITION_TAG, _MOVE_TAG
 from report.components.base import _field_details, _fmt_datetime_html, e, refs, text_refs
 from report.components.labels import (
-    APPROX_EFFORT_LABELS, DECISION_IMPACT_LABELS, DISPOSITION_LABELS,
-    RESOLUTION_STATUS_LABELS, _label_for,
+    APPROX_COST_LABELS, APPROX_EFFORT_LABELS, APPROX_TIMELINE_LABELS,
+    DECISION_IMPACT_LABELS, DISPOSITION_LABELS, RESOLUTION_STATUS_LABELS, _label_for,
 )
 
 
@@ -232,6 +232,46 @@ def _resolution_plan_inner(plan) -> str:
     status = plan.get("status")
     if isinstance(status, str) and status.strip():
         rows += f'<p class="rp-status">Plan status: {e(status)}</p>'
+    rows += _pilot_design_inner(plan.get("pilot_design"))
+    return rows
+
+
+def _pilot_design_inner(pilot) -> str:
+    """Render a resolution_plan's optional pilot_design sub-block (09.2): the
+    proposed experiment, ordinal cost/timeline chips, stop/go criteria, and
+    rationale. Returns "" when absent — a plan without a pilot_design renders
+    nothing new, same discipline as _resolution_plan_inner."""
+    if not isinstance(pilot, dict):
+        return ""
+    rows = ""
+    summary = pilot.get("experiment_summary")
+    if isinstance(summary, str) and summary.strip():
+        rows += f'<p class="rp-line"><span class="rp-k">Pilot</span> {text_refs(summary)}</p>'
+    threshold = pilot.get("success_threshold")
+    if isinstance(threshold, str) and threshold.strip():
+        rows += (f'<p class="rp-line"><span class="rp-k">Success threshold</span> '
+                  f'{text_refs(threshold)}</p>')
+    chips = ""
+    cost = pilot.get("approx_cost")
+    if isinstance(cost, str) and cost.strip():
+        chips += (f'<span class="rp-chip rp-effort rp-effort-{e(cost)}">'
+                  f'{e(_label_for(APPROX_COST_LABELS, cost))}</span>')
+    timeline = pilot.get("approx_timeline")
+    if isinstance(timeline, str) and timeline.strip():
+        chips += f'<span class="rp-chip">{e(_label_for(APPROX_TIMELINE_LABELS, timeline))}</span>'
+    if chips:
+        rows += f'<p class="rp-chips">{chips}</p>'
+    criteria = pilot.get("stop_go_criteria")
+    if isinstance(criteria, dict):
+        go_if = criteria.get("go_if")
+        if isinstance(go_if, str) and go_if.strip():
+            rows += f'<p class="rp-line"><span class="rp-k">Go if</span> {text_refs(go_if)}</p>'
+        stop_if = criteria.get("stop_if")
+        if isinstance(stop_if, str) and stop_if.strip():
+            rows += f'<p class="rp-line"><span class="rp-k">Stop if</span> {text_refs(stop_if)}</p>'
+    rationale = pilot.get("rationale")
+    if isinstance(rationale, str) and rationale.strip():
+        rows += f'<p class="rp-line"><span class="rp-k">Why</span> {text_refs(rationale)}</p>'
     return rows
 
 

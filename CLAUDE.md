@@ -5,6 +5,7 @@
 A **Claude Code plugin** that runs a six-stage, contradiction-aware research workflow.
 One question -> five functional research lenses -> explicit contradiction ledger -> decision-ready brief + HTML report.
 The core local scripts require no API key. Optional retrieval tools may use MCP servers and optional API keys for rate limits.
+The five lenses are the default; optional domain-specific lens packs (medicine, cybersecurity, OR/optimization) are documented in `SKILL.md` under "Domain-specific lens packs."
 
 ## Repository layout
 
@@ -33,7 +34,7 @@ docs/                                  # methodology, safety-and-limitations, cl
 | 1 Decision Frame | `01_decision_frame.md` (+ optional `decision_tripwires.json`: flat `T-###` revisit conditions bound to real claims/options; `manual_watch` is human-only, `auto_recheckable` requires a source ID/DOI metadata event) |
 | 2 Perspective Scan | `02_perspective_scan.md`, `02_perspective_scan.json` |
 | 3 Evidence | `03_evidence_plan.md`, `03_claims.jsonl`, `03_sources.bib`, `03_source_registry.csv` |
-| 4 Contradiction Ledger | `04_contradiction_ledger.md`, `04_contradictions.json` (+ `04_council_deliberation.*` in Council Mode) (+ optional `resolution_plan` on any non-`resolved` record: ordinal evidence-acquisition plan — `evidence_type_needed`, experiment/`data_source`, `approx_effort` low/medium/high, `decision_impact` would_flip/might_flip/unlikely_to_change; no numeric VOI, `would_flip` only when a linked claim is 07c-pivotal) |
+| 4 Contradiction Ledger | `04_contradiction_ledger.md`, `04_contradictions.json` (+ `04_council_deliberation.*` in Council Mode) (+ optional `resolution_plan` on any non-`resolved` record: ordinal evidence-acquisition plan — `evidence_type_needed`, experiment/`data_source`, `approx_effort` low/medium/high, `decision_impact` would_flip/might_flip/unlikely_to_change, required `rationale`; no numeric VOI, `would_flip` only when a linked claim is 07c-pivotal; + optional nested `pilot_design` when a real experiment/pilot is proposed — ordinal `approx_cost`/`approx_timeline`, qualitative `success_threshold`, `stop_go_criteria`, required `rationale`; inconsistent when `decision_impact` is `unlikely_to_change`) |
 | 5 Synthesis | `05_synthesis.md`, `05_argument_map.mmd`, `05_decision_brief.md` (+ optional `decision_criticality.json`: ordinal `pivotal/contributing/peripheral` load-bearing ranking from `options[]` + `05_argument_map.mmd`; no numeric score, never reads confidence) |
 | 6 Adversarial Review | `06_adversarial_review.md`, `06_quality_gate.json` |
 | Final | `report_data.json` → `storm_council_report.html` |
@@ -125,7 +126,14 @@ Prefer `/opt/homebrew/bin/python3.12`. Never use `/opt/anaconda3/bin/python3` (R
 ## Two interaction modes
 
 - **Hub-and-Spoke** — lenses research independently, assembled centrally. Use for narrow / low-stakes questions.
-- **Council Mode** — lenses cross-examine each other's claims in bounded rounds (≤2 rounds, ≤5 items per lens). Auto-select for contested evidence, policy, finance, medicine, safety, security, institutional decisions.
+- **Council Mode** — lenses cross-examine each other's claims on an escalation budget (baseline 2 rounds / ~5 items per lens, extendable to a hard ceiling of 4 rounds / 10 items — see `SKILL.md` §6). Auto-select for contested evidence, policy, finance, medicine, safety, security, institutional decisions.
+
+These two modes sit inside a broader **three-tier work mode** (`SKILL.md` §6,
+"Three work tiers"): Quick Scan (lightweight, Hub-and-Spoke only), Evidence Review
+(today's full six-stage default, Hub-and-Spoke), and Council Decision Review (full
+six stages, Council Mode expected). The tier can be recorded as an optional,
+self-declared `work_tier` field in `run_manifest.json`; `verify.py` only checks it
+against the artifacts actually present, never scores it.
 
 ## Hard rules (never violate these)
 

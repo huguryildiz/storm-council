@@ -1,5 +1,6 @@
 {
   "generated_at": "2026-06-30T22:45:00+00:00",
+  "work_tier": "council_decision_review",
   "dispatch_mode": "independent_subagents",
   "independent_contexts": true,
   "models_per_lens": {
@@ -19,5 +20,5 @@
   },
   "schema_version": "1.1",
   "generator_version": "storm-council",
-  "_schema_notes": "Minimal run manifest emitted at run end and rendered in the appendix. dispatch_mode in {independent_subagents, single_context}. It attests the CLAIM of independent lens contexts and the tools invoked - not proof of independent reasoning. An empty retrieval_tools_used means no retrieval ran, so claims must be marked unsupported. `reviewer_independent_context` is OPTIONAL, additive: true when Stage 6 ran as its own subagent dispatch without seeing the Stage 5 synthesis conversation's reasoning trace; false when it ran in the same context (e.g. a single-context Hub-and-Spoke run) -- record false honestly rather than omitting the field."
+  "_schema_notes": "Minimal run manifest emitted at run end and rendered in the appendix. dispatch_mode in {independent_subagents, single_context}. It attests the CLAIM of independent lens contexts and the tools invoked - not proof of independent reasoning. An empty retrieval_tools_used means no retrieval ran, so claims must be marked unsupported. `reviewer_independent_context` is OPTIONAL, additive: true when Stage 6 ran as its own subagent dispatch without seeing the Stage 5 synthesis conversation's reasoning trace; false when it ran in the same context (e.g. a single-context Hub-and-Spoke run) -- record false honestly rather than omitting the field. `work_tier` is OPTIONAL, additive (SKILL.md #6, 'Three work tiers'): quick_scan|evidence_review|council_decision_review, self-declared like dispatch_mode -- verify.py only validates the enum and cross-checks it against whether Council Mode artifacts (04_council_deliberation.*/escalation_log) actually exist, it never assigns the tier or lets it move a score."
 }

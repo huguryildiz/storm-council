@@ -68,6 +68,18 @@ DECISION_IMPACT_LABELS = {
     "unlikely_to_change": "Unlikely to Change the Decision",
 }
 
+APPROX_COST_LABELS = {
+    "low": "Low Cost",
+    "medium": "Medium Cost",
+    "high": "High Cost",
+}
+
+APPROX_TIMELINE_LABELS = {
+    "days": "Days",
+    "weeks": "Weeks",
+    "months": "Months",
+}
+
 CHANGE_CLASS_LABELS = {
     "not_rechecked": "Not Re-checked",
     "unchanged": "No Change",

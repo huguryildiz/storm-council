@@ -2336,5 +2336,196 @@ class EscalationBudgetTest(unittest.TestCase):
             self.assertTrue(any("stop_reason 'gave_up'" in m for m in gate["minor_issues"]))
 
 
+class PilotDesignTest(unittest.TestCase):
+    """09.2: resolution_plan.pilot_design is optional, nested, ordinal-only, and
+    never gates the score -- same discipline as resolution_plan itself."""
+
+    def _run(self, tmp, contradictions):
+        base = Path(tmp)
+        _write_run(
+            base,
+            claims=[{"claim_id": "C-001", "perspective": "academic", "claim_text": "c",
+                     "claim_type": "inference", "evidence_status": "supported",
+                     "source_ids": ["S-001"]}],
+            sources=[{"source_id": "S-001", "title": "t", "url": "https://openalex.org/W1",
+                      "source_type": "peer_reviewed", "source_class": "peer_reviewed",
+                      "full_text_status": "full_text"}],
+            contradictions=contradictions,
+            report={"options": [{"name": "A", "strength": "strong"}]},
+        )
+        return verify_mod.verify(base)
+
+    def _plan(self, pilot_design=None, **over):
+        p = dict(evidence_type_needed="head_to_head_benchmark",
+                 proposed_experiment_or_source="Run the benchmark.",
+                 approx_effort="medium", decision_impact="might_flip",
+                 linked_claims=["C-001"], rationale="Medium effort, might flip.")
+        p.update(over)
+        if pilot_design is not None:
+            p["pilot_design"] = pilot_design
+        return p
+
+    def _pilot(self, **over):
+        p = dict(experiment_summary="Run a small A/B pilot on the affected cohort.",
+                 success_threshold="A clear majority of participants prefer option A.",
+                 approx_cost="medium", approx_timeline="weeks",
+                 stop_go_criteria={"go_if": "Preference holds across two cohorts.",
+                                   "stop_if": "No clear preference emerges."},
+                 rationale="Cheapest test that would settle the preference question.")
+        p.update(over)
+        return p
+
+    def _cx(self, **over):
+        x = dict(id="X-001", claim_ids=["C-001"], resolution_status="unresolved")
+        x.update(over)
+        return x
+
+    def _pilot_minors(self, gate):
+        return [m for m in gate["minor_issues"] if "pilot_design" in m]
+
+    def test_absent_is_silent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [self._cx(resolution_plan=self._plan())])
+            self.assertEqual(self._pilot_minors(gate), [])
+
+    def test_missing_experiment_summary_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [self._cx(resolution_plan=self._plan(
+                pilot_design=self._pilot(experiment_summary="")))])
+            self.assertTrue(any("missing experiment_summary" in m for m in gate["minor_issues"]))
+
+    def test_missing_rationale_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [self._cx(resolution_plan=self._plan(
+                pilot_design=self._pilot(rationale="")))])
+            self.assertTrue(any("pilot_design is missing rationale" in m
+                                for m in gate["minor_issues"]))
+
+    def test_missing_stop_go_criteria_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [self._cx(resolution_plan=self._plan(
+                pilot_design=self._pilot(stop_go_criteria={"go_if": "x"})))])
+            self.assertTrue(any("stop_go_criteria is missing stop_if" in m
+                                for m in gate["minor_issues"]))
+
+    def test_invalid_approx_cost_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [self._cx(resolution_plan=self._plan(
+                pilot_design=self._pilot(approx_cost="astronomical")))])
+            self.assertTrue(any("approx_cost is invalid" in m for m in gate["minor_issues"]))
+
+    def test_invalid_approx_timeline_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [self._cx(resolution_plan=self._plan(
+                pilot_design=self._pilot(approx_timeline="fortnights")))])
+            self.assertTrue(any("approx_timeline is invalid" in m for m in gate["minor_issues"]))
+
+    def test_pilot_design_with_unlikely_to_change_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [self._cx(resolution_plan=self._plan(
+                decision_impact="unlikely_to_change", pilot_design=self._pilot()))])
+            self.assertTrue(any("is inconsistent" in m for m in gate["minor_issues"]))
+
+    def test_clean_pilot_design_is_silent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [self._cx(resolution_plan=self._plan(
+                pilot_design=self._pilot()))])
+            self.assertEqual(self._pilot_minors(gate), [])
+
+    def test_rejects_numeric_field_inside_pilot_design(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [self._cx(resolution_plan=self._plan(
+                pilot_design=self._pilot(expected_value=0.6)))])
+            self.assertTrue(any("VOI field (expected_value)" in m for m in gate["minor_issues"]))
+
+    def test_never_moves_verdict_or_scores(self):
+        keys = ("status", "blocking_issues", "coverage_score", "traceability_score",
+                "argument_support_score",
+                "contradiction_handling_score", "recommendation_support_score")
+        broken = self._plan(pilot_design=self._pilot(
+            experiment_summary="", rationale="", approx_cost="huge", approx_timeline="soon"))
+        clean = self._plan(pilot_design=self._pilot())
+        with tempfile.TemporaryDirectory() as tmp_b, tempfile.TemporaryDirectory() as tmp_c:
+            gb = self._run(tmp_b, [self._cx(resolution_plan=broken)])
+            gc = self._run(tmp_c, [self._cx(resolution_plan=clean)])
+            self.assertEqual(gb["blocking_issues"], [])
+            for k in keys:
+                self.assertEqual(gb[k], gc[k], f"{k} moved between broken and clean pilot_design")
+
+
+class WorkTierTest(unittest.TestCase):
+    """09.1: run_manifest.json's work_tier is self-declared and never scored --
+    verify.py only validates the enum and cross-checks it against whether Council
+    Mode artifacts actually exist (SKILL.md #6, 'Three work tiers')."""
+
+    def _run(self, tmp, manifest, *, council_md=False, council_jsonl=False):
+        base = Path(tmp)
+        _write_run(base, claims=[], sources=[], contradictions=[], report={})
+        (base / "run_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        if council_md:
+            (base / "04_council_deliberation.md").write_text("x", encoding="utf-8")
+        if council_jsonl:
+            (base / "04_council_deliberation.jsonl").write_text("", encoding="utf-8")
+        return verify_mod.verify(base)
+
+    def _tier_minors(self, gate):
+        return [m for m in gate["minor_issues"] if "work_tier" in m]
+
+    def test_absent_field_is_silent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {})
+            self.assertEqual(self._tier_minors(gate), [])
+
+    def test_invalid_enum_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"work_tier": "deep_dive"})
+            self.assertTrue(any("work_tier 'deep_dive'" in m for m in gate["minor_issues"]))
+
+    def test_evidence_review_has_no_consistency_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"work_tier": "evidence_review"})
+            self.assertEqual(self._tier_minors(gate), [])
+
+    def test_council_decision_review_without_artifacts_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"work_tier": "council_decision_review"})
+            self.assertTrue(any("no Council Mode deliberation record" in m
+                                for m in gate["minor_issues"]))
+
+    def test_council_decision_review_with_deliberation_md_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"work_tier": "council_decision_review"}, council_md=True)
+            self.assertEqual(self._tier_minors(gate), [])
+
+    def test_council_decision_review_with_escalation_log_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"work_tier": "council_decision_review",
+                                   "escalation_log": {"rounds_used": 2,
+                                                       "items_used_per_lens": {},
+                                                       "stop_reason": "dry_round"}})
+            self.assertEqual(self._tier_minors(gate), [])
+
+    def test_quick_scan_with_council_artifacts_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"work_tier": "quick_scan"}, council_jsonl=True)
+            self.assertTrue(any("consider labeling this evidence_review" in m
+                                for m in gate["minor_issues"]))
+
+    def test_quick_scan_without_council_artifacts_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"work_tier": "quick_scan"})
+            self.assertEqual(self._tier_minors(gate), [])
+
+    def test_never_moves_verdict_or_scores(self):
+        keys = ("status", "blocking_issues", "coverage_score", "traceability_score",
+                "argument_support_score",
+                "contradiction_handling_score", "recommendation_support_score")
+        with tempfile.TemporaryDirectory() as tmp_a, tempfile.TemporaryDirectory() as tmp_b:
+            ga = self._run(tmp_a, {"work_tier": "council_decision_review"})
+            gb = self._run(tmp_b, {})
+            for k in keys:
+                self.assertEqual(ga[k], gb[k], f"{k} moved when work_tier was set")
+
+
 if __name__ == "__main__":
     unittest.main()

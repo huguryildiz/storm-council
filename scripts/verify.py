@@ -89,6 +89,10 @@ _CRITICALITY_VALUES = {"pivotal", "contributing", "peripheral"}
 _EFFORT_VALUES = {"low", "medium", "high"}
 _DECISION_IMPACT_VALUES = {"would_flip", "might_flip", "unlikely_to_change"}
 _OPEN_STATUSES = {"unresolved", "open", "leaning"}
+
+# resolution_plan.pilot_design.approx_timeline (09.2, schema §7.10). Ordinal-only,
+# like approx_effort/approx_cost — no days/weeks-as-numbers anywhere.
+_PILOT_TIMELINE_VALUES = {"days", "weeks", "months"}
 # 07d rejects "VOI theater": any key matching these (case-insensitive, at any nesting
 # depth inside resolution_plan) is a fabricated expected-value-of-information field.
 _VOI_BANNED_KEYS = {"evsi", "evpi", "evppi", "enbs", "expected_value",
@@ -144,6 +148,10 @@ _WEAK_CONTRADICTION_BALANCES = {"insufficient"}
 _ESCALATION_STOP_REASONS = {"dry_round", "budget_exhausted", "ceiling_reached"}
 _ESCALATION_ROUND_CEILING = 4
 _ESCALATION_ITEM_CEILING = 10
+
+# Three work tiers (09.1, SKILL.md #6 "Three work tiers"). Self-declared, never
+# scored — verify.py only checks the label against what actually ran.
+_WORK_TIER_VALUES = {"quick_scan", "evidence_review", "council_decision_review"}
 
 # Content verification statuses (schema v2).
 _DIRECT = "direct_support"
@@ -799,13 +807,18 @@ def _resolution_plan_minor_issues(contradictions, claim_ids: set, pivotal_ids: s
 
     1. enum membership (approx_effort, decision_impact, evidence_type_needed,
        at-least-one-experiment-or-source, non-empty rationale — 08.1);
+    1b. pilot_design (09.2, optional, nested inside resolution_plan): required
+       experiment_summary/rationale/stop_go_criteria.go_if/stop_if when present,
+       enum membership for approx_cost/approx_timeline, and a consistency check
+       (a pilot_design on a decision_impact: unlikely_to_change record is flagged);
     2. reference integrity (linked_claims -> real C-###; linked_tripwires -> a real
        tripwire ONLY when decision_tripwires.json exists; linked_options shape only);
     3. 07c consistency (would_flip => at least one linked/own claim is pivotal), one-
        directional and only when decision_criticality.json exists;
     4. gap advisory (an unresolved/open/leaning contradiction with no plan at all);
     5. VOI-theater rejection (fabricated EVSI/EVPI/probability/… fields, or a numeric
-       decision_impact/approx_effort).
+       decision_impact/approx_effort — this walk already covers pilot_design since
+       it is nested inside plan).
 
     ``tripwire_ids`` is None when decision_tripwires.json is absent (skip check 2's
     tripwire arm entirely); ``dc_present`` gates check 3."""
@@ -849,6 +862,44 @@ def _resolution_plan_minor_issues(contradictions, claim_ids: set, pivotal_ids: s
             issues.append(
                 f"{xid} resolution_plan is missing rationale (08.1: why this "
                 "approx_effort/decision_impact — required whenever resolution_plan is present)")
+
+        # Rule 1b (09.2): pilot_design — optional, nested inside resolution_plan.
+        # Same discipline as Rule 1: required sub-fields when present, ordinal-only,
+        # never gates the score. See templates/contradiction_record.json.
+        pilot = plan.get("pilot_design")
+        if isinstance(pilot, dict):
+            for field in ("experiment_summary", "rationale"):
+                val = pilot.get(field)
+                if not (isinstance(val, str) and val.strip()):
+                    issues.append(f"{xid} resolution_plan.pilot_design is missing {field}")
+            criteria = pilot.get("stop_go_criteria")
+            if not isinstance(criteria, dict):
+                issues.append(f"{xid} resolution_plan.pilot_design is missing stop_go_criteria")
+            else:
+                for field in ("go_if", "stop_if"):
+                    val = criteria.get(field)
+                    if not (isinstance(val, str) and val.strip()):
+                        issues.append(
+                            f"{xid} resolution_plan.pilot_design.stop_go_criteria is "
+                            f"missing {field}")
+            cost = pilot.get("approx_cost")
+            if cost is not None and not (isinstance(cost, str) and cost in _EFFORT_VALUES):
+                issues.append(
+                    f"{xid} resolution_plan.pilot_design.approx_cost is invalid "
+                    "(expected low|medium|high)")
+            timeline = pilot.get("approx_timeline")
+            if timeline is not None and not (
+                    isinstance(timeline, str) and timeline in _PILOT_TIMELINE_VALUES):
+                issues.append(
+                    f"{xid} resolution_plan.pilot_design.approx_timeline is invalid "
+                    "(expected days|weeks|months)")
+            if impact == "unlikely_to_change":
+                issues.append(
+                    f"{xid} resolution_plan.pilot_design is present but decision_impact "
+                    "is unlikely_to_change — designing a pilot for a claim that would not "
+                    "change the decision is inconsistent")
+        elif pilot is not None:
+            issues.append(f"{xid} resolution_plan.pilot_design is not an object")
 
         # Rule 2: reference integrity.
         for cid in plan.get("linked_claims") or []:
@@ -1246,6 +1297,50 @@ def _escalation_log_issues(d: Path) -> tuple[list, list]:
             f"escalation_log.stop_reason '{log.get('stop_reason')}' is not one of "
             "dry_round|budget_exhausted|ceiling_reached")
     return major, minor
+
+
+def _work_tier_issues(d: Path) -> list:
+    """MINOR-only checks for the optional run_manifest.json `work_tier` (09.1,
+    SKILL.md #6 'Three work tiers'). verify.py never assigns this label — it only
+    validates the enum and cross-checks the declared tier against whether Council
+    Mode artifacts (04_council_deliberation.*/escalation_log) actually exist, so
+    the tier claim is auditable instead of a bare self-report. Never touches
+    blocking/major or any score."""
+    minor: list = []
+    f = d / "run_manifest.json"
+    if not f.exists():
+        return minor
+    try:
+        manifest = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:
+        return minor
+    if not isinstance(manifest, dict):
+        return minor
+    tier = manifest.get("work_tier")
+    if tier is None:
+        return minor
+    if tier not in _WORK_TIER_VALUES:
+        minor.append(
+            f"run_manifest.json work_tier '{tier}' is not one of "
+            "quick_scan|evidence_review|council_decision_review")
+        return minor
+    council_artifacts = (
+        (d / "04_council_deliberation.md").exists()
+        or (d / "04_council_deliberation.jsonl").exists()
+        or isinstance(manifest.get("escalation_log"), dict)
+    )
+    if tier == "council_decision_review" and not council_artifacts:
+        minor.append(
+            "run_manifest.json work_tier is council_decision_review but no Council "
+            "Mode deliberation record (04_council_deliberation.md/.jsonl) or "
+            "escalation_log was found — confirm this actually ran Council Mode "
+            "rather than Hub-and-Spoke")
+    if tier == "quick_scan" and council_artifacts:
+        minor.append(
+            "run_manifest.json work_tier is quick_scan but Council Mode "
+            "deliberation artifacts are present — consider labeling this "
+            "evidence_review or council_decision_review instead")
+    return minor
 
 
 def _load_existing_high_stakes(d: Path):
@@ -1867,6 +1962,11 @@ def verify(d: Path) -> dict:
     esc_major, esc_minor = _escalation_log_issues(d)
     major += esc_major
     minor += esc_minor
+
+    # --- three work tiers (09.1) ---------------------------------------------- #
+    # Advisory-only: verify.py never assigns work_tier, only cross-checks the
+    # self-declared label against artifacts that actually exist.
+    minor += _work_tier_issues(d)
 
     # --- verdict ------------------------------------------------------------ #
     if evidence_absent:

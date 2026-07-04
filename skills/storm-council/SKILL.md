@@ -53,6 +53,44 @@ that they answer in parallel.
 
 Each lens is also shipped as a **subagent** (`storm-council:practitioner`, `…:academic`, `…:skeptic`, `…:economist`, `…:historian`). In Council Mode you may dispatch each as its own subagent so they research and reason in independent contexts before cross-examining one another; then assemble their claims into the shared ledger. If you do not dispatch independent subagents, do not claim independent lens contexts; record the actual dispatch mode in `run_manifest.json` when present.
 
+### Domain-specific lens packs (optional)
+
+The five default lenses above suit technology-strategy and policy questions. For
+other domains, swap in one of these packs (or design your own following the same
+table format) in `02_perspective_scan.md` instead of the defaults.
+
+**Medicine**
+
+| Lens | Focus | Likely blind spot |
+| --- | --- | --- |
+| clinician | Patient-facing efficacy, real-world practice patterns | Overweighting personal case experience |
+| methodologist | Trial design, statistical validity, bias | Underweighting clinical urgency/context |
+| patient_safety | Adverse events, harm/benefit balance | Excess caution against any net-positive intervention |
+| ethics_regulatory | Consent, equity, regulatory approval pathway | Treating compliance as sufficient for ethical soundness |
+
+**Cybersecurity**
+
+| Lens | Focus | Likely blind spot |
+| --- | --- | --- |
+| attacker | Exploitability, attack surface, adversary incentives | Ignoring defender-side operational constraints |
+| defender | Detection, mitigation cost, operational burden | Underestimating attacker creativity |
+| threat_modeler | Asset/trust-boundary mapping, systemic risk | Missing novel attack classes outside the model |
+| incident_responder | Real-world breach patterns, containment cost | Overfitting to past incidents |
+
+**OR / Optimization**
+
+| Lens | Focus | Likely blind spot |
+| --- | --- | --- |
+| or_modeler | Formulation validity, solver behavior, optimality gap | Model assumptions that don't hold in practice |
+| domain_engineer | Physical/operational feasibility, constraints | Under-modeling soft/organizational constraints |
+| data_measurement | Data quality, measurement error, sample bias | Treating clean data as ground truth |
+| deployment_owner | Rollout risk, monitoring, rollback cost | Discounting model improvements not yet operational |
+
+These packs are documentation-only role charters, not shipped subagents (unlike
+the default five in `agents/`). If you dispatch them as independent subagents, use
+the general-purpose subagent per lens and follow the rule above: do not claim
+independent lens contexts you did not actually dispatch.
+
 ## The six stages — run in order
 
 This is the runbook. Execute the stages in sequence; each writes its artifact(s)
@@ -137,7 +175,7 @@ Create these in the user's chosen output folder:
 | 2 Perspective Scan | `02_perspective_scan.md`, `02_perspective_scan.json` |
 | 3 Evidence | `03_evidence_plan.md`, `03_claims.jsonl`, `03_sources.bib`, `03_source_registry.csv`, `03_evidence.jsonl`, `03_support_packets.jsonl`, `source_material/` |
 | 3b Passage Support Audit | `03_evidence_verdicts.jsonl` (+ optional `evidence_appraisal` per verdict: `methodological_risk`/`inference_type`/`independent_replication`/`currency` with required `rationale` — advisory only, never affects any score) |
-| 4 Contradiction Ledger | `04_contradiction_ledger.md`, `04_contradictions.json` (+ `04_council_deliberation.md`/`.jsonl` in Council Mode — each move carries a required `disposition` (`upheld`/`revised`/`unresolved`/`escalated`), plus optional `disputed_evidence` (`E-###`) and `responds_to` (`M-###`) to chain a reply to the move it answers) (+ optional `resolution_plan` on any non-`resolved` record, now with a required `rationale`) |
+| 4 Contradiction Ledger | `04_contradiction_ledger.md`, `04_contradictions.json` (+ `04_council_deliberation.md`/`.jsonl` in Council Mode — each move carries a required `disposition` (`upheld`/`revised`/`unresolved`/`escalated`), plus optional `disputed_evidence` (`E-###`) and `responds_to` (`M-###`) to chain a reply to the move it answers) (+ optional `resolution_plan` on any non-`resolved` record, now with a required `rationale`, plus optional nested `pilot_design`: ordinal experiment summary/success threshold/cost/timeline/stop-go criteria, required `rationale`) |
 | 5 Synthesis | `05_synthesis.md`, `05_argument_map.mmd`, `05_decision_brief.md` (+ optional `decision_criticality.json`: ordinal `pivotal/contributing/peripheral` load-bearing ranking, `pivotal`/`contributing` require `rule_trace`; + optional `option_robustness` per option, derived from the ranking's own counts) |
 | 6 Adversarial Review | `06_adversarial_review.md`, `06_quality_gate.json` (+ optional `human_review` block: a human's own reviewer/override_verdict/rationale, added by hand, sitting beside — never overriding — the machine-computed verdict) |
 
@@ -303,6 +341,25 @@ disputes a specific evidence record, cite it in `disputed_evidence` (`E-###`);
 when a move answers an earlier move in the round, cite that move's `move_id`
 in `responds_to` so replies read as a chain. See
 [`templates/deliberation_move.json`](templates/deliberation_move.json).
+
+### Three work tiers
+
+Hub-and-Spoke vs. Council Mode governs how lenses interact within Stage 4; a
+separate, coarser choice is how much of the six-stage pipeline a question needs
+at all. Pick one of three tiers before Stage 1:
+
+| Tier | When | Stage depth |
+| --- | --- | --- |
+| **Quick Scan** | Narrow, low-stakes, fast exploration | Lightweight Stage 1 + Stage 3 (the full support-packet ladder is not required) + a short Stage 5 brief. Write Stage 4/6 only if a real contradiction actually surfaces. Hub-and-Spoke only, never Council Mode. |
+| **Evidence Review** | Literature/evidence-weighted look | Today's default: all six stages, Hub-and-Spoke. Escalate to Council Mode only if the triggers above fire. |
+| **Council Decision Review** | High-stakes, multi-stakeholder, hard-to-reverse decisions | All six stages, Council Mode expected, escalation budget engaged as needed. |
+
+Record the tier as `work_tier` in `run_manifest.json` (`quick_scan` |
+`evidence_review` | `council_decision_review`) when present — self-declared, like
+`dispatch_mode` and `provenance_class`. `verify.py` validates the enum and checks
+it against what actually ran (e.g. `council_decision_review` with no Council Mode
+deliberation record at all is flagged) but never assigns the tier itself and never
+lets it move a score.
 
 ## 7. Never fake retrieval
 

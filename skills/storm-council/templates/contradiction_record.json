@@ -28,6 +28,18 @@
     "linked_tripwires": ["T-003"],
     "rationale": "REQUIRED, non-empty. One sentence: why this approx_effort/decision_impact pair, given the evidence gap.",
     "status": "proposed|in_progress|done|abandoned",
+    "pilot_design": {
+      "experiment_summary": "One or two sentences: the smallest real experiment/pilot that would settle this, if evidence_type_needed calls for one (not just a literature lookup).",
+      "success_threshold": "Ordinal/qualitative definition of what result counts as confirming vs. disconfirming — a description, never a number or percentage.",
+      "approx_cost": "low|medium|high",
+      "approx_timeline": "days|weeks|months",
+      "stop_go_criteria": {
+        "go_if": "Condition(s) under which the option this claim supports proceeds.",
+        "stop_if": "Condition(s) under which the pilot is stopped / the option is abandoned or reconsidered."
+      },
+      "rationale": "REQUIRED, non-empty. Why this design/threshold/cost — not a restatement of the fields above.",
+      "_note": "OPTIONAL, additive, nested inside resolution_plan. Fill in only when evidence_type_needed calls for an actual experiment/pilot (not a literature lookup or benchmark lookup) — otherwise resolution_plan's existing fields are enough. Ordinal-only, same discipline as approx_effort/decision_impact: no numeric success rate, cost figure, or expected-value calculation anywhere. rationale is REQUIRED whenever pilot_design is present. Designing a pilot for a contradiction whose resolution_plan.decision_impact is unlikely_to_change is inconsistent (verify.py flags it as MINOR)."
+    },
     "_note": "OPTIONAL, additive. Attach to any contradiction NOT `resolved` — a structured evidence-acquisition plan, sibling of `resolution` (never nested inside it). `evidence_type_needed` is free text (non-empty). At least one of `proposed_experiment_or_source`/`data_source` must be present. `approx_effort`/`decision_impact` are ORDINAL enums — no hours, currency, probabilities, or expected-value (EVSI/EVPI) numbers anywhere. `rationale` is REQUIRED whenever `resolution_plan` is present — the ordinal labels' auditable \"why,\" not a restatement of the label. `decision_impact: would_flip` requires a linked claim ranked `pivotal` in decision_criticality.json (07c). `linked_claims` ⊆ this record's `claim_ids`. `linked_tripwires` point at Phase 8's decision_tripwires.json when it exists. `status` is bookkeeping only — `done` NEVER implies the contradiction became `resolved`."
   },
   "human_review_required": true,

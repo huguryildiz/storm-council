@@ -73,11 +73,27 @@ For every genuine conflict, write a record:
   - `status` — optional bookkeeping (`proposed` | `in_progress` | `done` |
     `abandoned`). It tracks the *plan*, never the contradiction: `done` does **not**
     mean the contradiction became `resolved`.
+  - `pilot_design` — **optional, additive, nested inside `resolution_plan`.** Fill
+    this in only when `evidence_type_needed` calls for an actual experiment or
+    pilot (not a literature/benchmark lookup) — otherwise the fields above are
+    enough. Same ordinal discipline as `approx_effort`/`decision_impact`:
+    - `experiment_summary` — one or two sentences: the smallest real experiment
+      that would settle this.
+    - `success_threshold` — a qualitative description of what result counts as
+      confirming vs. disconfirming. Never a number or percentage.
+    - `approx_cost` / `approx_timeline` — ordinal `low`/`medium`/`high` and
+      `days`/`weeks`/`months`. Never currency figures or calendar dates.
+    - `stop_go_criteria.go_if` / `.stop_if` — the condition(s) under which you
+      proceed with, or abandon/reconsider, the option this claim supports.
+    - `rationale` — **required, non-empty** when `pilot_design` is present.
+    - Do not add `pilot_design` when `decision_impact` is `unlikely_to_change` —
+      designing a pilot for a claim that would not change the decision is
+      inconsistent (`verify.py` flags this).
   - **Never invent value-of-information numbers.** Do not add `evsi`, `evpi`,
     `expected_value`, `probability`, `prior`, `utility`, `payoff`, or any numeric
     decision-value field — Storm Council has no decision model, utility function, or
     probability elicitation, so such a number would be a fabricated statistic. Use
-    the ordinal enums only.
+    the ordinal enums only. This applies inside `pilot_design` too.
 - `human_review_required` — true/false flag for conflicts a person must adjudicate.
 
 For `evidence_gap`, populate `decisive_missing_evidence` with the specific
