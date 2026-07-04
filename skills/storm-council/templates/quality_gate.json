@@ -28,5 +28,12 @@
     "rationale": "required, non-empty -- why the human's read differs from (or confirms) the machine verdict",
     "at": "ISO-8601 timestamp"
   },
+  "high_stakes_assessment": {
+    "_note": "OPTIONAL (08.7). A real high-stakes classification + recommendation posture, so 'caveat high-stakes output' (SKILL.md #10) is an enforced state, not prose after a confident recommendation. verify.py never authors is_high_stakes/domain/recommendation_posture -- only Stage 6 (or a human) judges those -- but it DOES enforce one consistency rule: is_high_stakes:true plus a pivotal claim/contradiction with weak evidence (contested/unsupported/partially_supported/insufficient) requires an abstain_* posture; full_recommendation in that state is a MINOR issue.",
+    "is_high_stakes": false,
+    "domain": "medicine|policy|finance|safety|security|institutional|architecture|other",
+    "recommendation_posture": "full_recommendation|conditional_recommendation|abstain_pending_evidence|abstain_requires_expert_signoff",
+    "rationale": "required, non-empty -- why this posture, given the pivotal claims' evidence strength"
+  },
   "review_summary": "One paragraph: what passed, what is caveated, what is missing."
 }

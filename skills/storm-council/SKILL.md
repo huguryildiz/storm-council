@@ -136,9 +136,9 @@ Create these in the user's chosen output folder:
 | 1 Decision Frame | `01_decision_frame.md` (+ optional `decision_tripwires.json`: flat `T-###` revisit conditions bound to real claims/options) |
 | 2 Perspective Scan | `02_perspective_scan.md`, `02_perspective_scan.json` |
 | 3 Evidence | `03_evidence_plan.md`, `03_claims.jsonl`, `03_sources.bib`, `03_source_registry.csv`, `03_evidence.jsonl`, `03_support_packets.jsonl`, `source_material/` |
-| 3b Passage Support Audit | `03_evidence_verdicts.jsonl` |
-| 4 Contradiction Ledger | `04_contradiction_ledger.md`, `04_contradictions.json` (+ `04_council_deliberation.md`/`.jsonl` in Council Mode — each move carries a required `disposition` (`upheld`/`revised`/`unresolved`/`escalated`), plus optional `disputed_evidence` (`E-###`) and `responds_to` (`M-###`) to chain a reply to the move it answers) (+ optional `resolution_plan` on any non-`resolved` record) |
-| 5 Synthesis | `05_synthesis.md`, `05_argument_map.mmd`, `05_decision_brief.md` (+ optional `decision_criticality.json`: ordinal `pivotal/contributing/peripheral` load-bearing ranking) |
+| 3b Passage Support Audit | `03_evidence_verdicts.jsonl` (+ optional `evidence_appraisal` per verdict: `methodological_risk`/`inference_type`/`independent_replication`/`currency` with required `rationale` — advisory only, never affects any score) |
+| 4 Contradiction Ledger | `04_contradiction_ledger.md`, `04_contradictions.json` (+ `04_council_deliberation.md`/`.jsonl` in Council Mode — each move carries a required `disposition` (`upheld`/`revised`/`unresolved`/`escalated`), plus optional `disputed_evidence` (`E-###`) and `responds_to` (`M-###`) to chain a reply to the move it answers) (+ optional `resolution_plan` on any non-`resolved` record, now with a required `rationale`) |
+| 5 Synthesis | `05_synthesis.md`, `05_argument_map.mmd`, `05_decision_brief.md` (+ optional `decision_criticality.json`: ordinal `pivotal/contributing/peripheral` load-bearing ranking, `pivotal`/`contributing` require `rule_trace`; + optional `option_robustness` per option, derived from the ranking's own counts) |
 | 6 Adversarial Review | `06_adversarial_review.md`, `06_quality_gate.json` (+ optional `human_review` block: a human's own reviewer/override_verdict/rationale, added by hand, sitting beside — never overriding — the machine-computed verdict) |
 
 Use the JSON shapes in [`templates/`](templates/). Keep IDs consistent across
@@ -273,9 +273,28 @@ Two interaction modes:
   finance, medicine, safety, research design, institutional decisions, or system
   architecture.
 
-Council Mode is **bounded**: at most ~2 rounds, ~5 cross-examination items per
-perspective, and stop when no new high-impact contradiction appears. Record the
-exchanges in `04_council_deliberation.md`/`.jsonl`. Never loop indefinitely.
+Council Mode runs on an **escalation budget**, not a flat cap (this replaces a
+fixed "~2 rounds, ~5 items" rule that made "no new high-impact contradiction"
+self-reported and ungameable-in-name-only):
+
+- **Baseline:** 2 rounds, ~5 cross-examination items per perspective.
+- **Extend by one round** (up to the hard ceiling below) only when the round
+  just finished surfaced at least one contradiction that is both *new*
+  (not raised in an earlier round) and *high-impact* — high-impact means
+  either the contradiction is tied to a claim ranked `pivotal` in
+  `decision_criticality.json` (Stage 5's 07c artifact, if it exists yet), or
+  it carries `evidence_balance: mixed` or changes an option's `strength`.
+- **Hard ceiling:** 4 rounds total, 10 items per perspective. Never exceeded,
+  regardless of how the extension condition is read — this is the
+  safety net that keeps escalation from becoming an unbounded loop.
+- **Stop** ("dry round") the first round that adds no new high-impact
+  contradiction, even before the ceiling.
+
+Record the exchanges in `04_council_deliberation.md`/`.jsonl` and the actual
+rounds/items used plus the stop reason in `run_manifest.json`'s
+`escalation_log` (`rounds_used`, `items_used_per_lens`, `stop_reason`:
+`dry_round` | `budget_exhausted` | `ceiling_reached`) — this makes the stop
+decision auditable instead of a self-report. Never loop indefinitely.
 
 **Council Mode auditability.** Every move must name a `disposition` —
 `upheld` | `revised` | `unresolved` | `escalated` — so a reader can tell what
@@ -453,6 +472,16 @@ with an exact locator (page/section/table/figure/equation/clause/paragraph hint)
 Relevance is not entailment: a real paper or similar title is not proof that the
 source supports the specific atomic claim.
 
+**Evidence appraisal (optional, additive).** Entailment (§7's `verdict`) says
+whether a passage supports a claim; it says nothing about the *source study's*
+quality. When useful, add an `evidence_appraisal` block to
+`03_evidence_verdicts.jsonl` grading `methodological_risk`, `inference_type`,
+`independent_replication`, and `currency` (ordinal, each optional, `rationale`
+required whenever the block exists — see
+[`templates/evidence_verdict.json`](templates/evidence_verdict.json)). This is
+**advisory only** — `verify.py` checks its shape, never lets it change any
+score, gate, or verdict.
+
 ## 9. End with a quality gate
 
 Run an independent review (do not let the synthesis grade itself). Check for:
@@ -489,6 +518,23 @@ overwritten by it — the report shows both, clearly labeled, side by side.
 Do not present output as professional, legal, medical, financial, or policy
 advice. State that the brief supports — and does not replace — domain expertise,
 source verification, and accountable human decision-making.
+
+**Make it a real gate, not just a caveat (optional, additive).** Stage 6 may add
+`high_stakes_assessment` to `06_quality_gate.json`: `is_high_stakes`, `domain`
+(the same policy/finance/medicine/safety/security/institutional/architecture
+set that triggers Council Mode in §6), a `recommendation_posture`
+(`full_recommendation` | `conditional_recommendation` |
+`abstain_pending_evidence` | `abstain_requires_expert_signoff`), and a required
+`rationale`. `verify.py` never classifies these fields itself — that is a
+judgment call — but it does enforce one consistency rule: if `is_high_stakes`
+is true and a `pivotal` claim/contradiction (per `decision_criticality.json`)
+rests on weak evidence (`contested`/`unsupported`/`partially_supported`/
+`insufficient`), `recommendation_posture` must be one of the `abstain_*` values
+— staying at `full_recommendation` in that state is flagged. When posture is
+`abstain_*`, `05_decision_brief.md` must say so plainly ("this recommendation
+is withheld pending stronger evidence / expert sign-off"), not bury it under a
+confident bottom line. See
+[`templates/quality_gate.json`](templates/quality_gate.json).
 
 ---
 

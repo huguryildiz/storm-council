@@ -49,6 +49,8 @@
   .verdict-divider{ width:1px; height:28px; background:rgba(0,0,0,.1); flex-shrink:0; }
   .provenance-line{ margin:8px 0 0; font-size:12.5px; color:#4a4636; }
   .human-review-line{ margin:8px 0 0; padding:8px 10px; border-left:3px solid rgba(0,0,0,.12); font-size:12.5px; color:#4a4636; background:rgba(255,255,255,.4); border-radius:0 6px 6px 0; }
+  .high-stakes-line{ margin:8px 0 0; padding:8px 10px; border-left:3px solid rgba(0,0,0,.12); font-size:12.5px; color:#4a4636; background:rgba(255,255,255,.4); border-radius:0 6px 6px 0; }
+  .high-stakes-line.abstain{ border-left-color:var(--red); background:#fdecea; color:var(--red); font-weight:600; }
   .verdict-scores{ display:flex; flex-wrap:wrap; gap:6px; }
   .vscore{ display:flex; flex-direction:column; align-items:center; background:rgba(255,255,255,.7); border:1px solid rgba(0,0,0,.08); border-radius:8px; padding:6px 10px; min-width:68px; }
   .vscore-val{ font-family:ui-monospace,Menlo,monospace; font-size:17px; font-weight:800; line-height:1; color:var(--ink); }
@@ -232,6 +234,9 @@
   .claim-chip.claim-crit-peripheral{ background:#eef0f3; color:var(--muted); }
   .bottom-line-card.pivotal-card{ background:#fdecea; box-shadow:inset 4px 0 0 var(--red); }
   .pivotal-card .pivotal-trace{ font-size:14px; line-height:1.6; font-weight:400; color:var(--muted); margin:10px 0 0; }
+  .option-robustness-list{ list-style:none; margin:8px 0 0; padding:0; }
+  .option-robustness-list li{ margin:0 0 8px; line-height:1.6; }
+  .option-robustness-list .pivotal-trace{ display:block; font-size:13px; color:var(--muted); margin-top:2px; }
   /* 07d contradiction-resolution planner */
   .rp-brief{ font-size:13px; color:var(--muted); margin:10px 0 0; }
   .rp-intro{ font-size:14px; color:var(--muted); line-height:1.6; margin:0 0 14px; }
@@ -256,6 +261,7 @@
   .verdict-list{ display:flex; flex-direction:column; gap:4px; min-width:130px; }
   .verdict-row{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
   .verdict-rationale{ display:block; color:var(--faint); font-size:11.5px; line-height:1.35; margin-top:1px; }
+  .appraisal-row{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:3px; padding-top:3px; border-top:1px dashed var(--border, #ddd); }
   .verdict-bad{ background:#fdecea; color:var(--red); }
   .verdict-warn{ background:#fef3e2; color:#9a6a1e; }
   .verdict-ok{ background:#e7f6ee; color:var(--green); }

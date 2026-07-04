@@ -11,6 +11,12 @@
   },
   "retrieval_tools_used": ["semantic-scholar/paper_relevance_search", "web_search"],
   "reviewer_independent_context": true,
+  "escalation_log": {
+    "rounds_used": 2,
+    "items_used_per_lens": {"academic": 4, "skeptic": 5},
+    "stop_reason": "dry_round|budget_exhausted|ceiling_reached",
+    "_note": "OPTIONAL, additive (08.8). Present only for Council Mode runs. rounds_used <= 4 and every items_used_per_lens value <= 10 are hard ceilings verify.py enforces as MAJOR issues if exceeded -- Council Mode must never loop past them regardless of how the escalation condition (SKILL.md #6) is read. stop_reason: dry_round (a round added no new high-impact contradiction), budget_exhausted (hit the baseline without extension), or ceiling_reached (hit the hard cap)."
+  },
   "schema_version": "1.1",
   "generator_version": "storm-council",
   "_schema_notes": "Minimal run manifest emitted at run end and rendered in the appendix. dispatch_mode in {independent_subagents, single_context}. It attests the CLAIM of independent lens contexts and the tools invoked - not proof of independent reasoning. An empty retrieval_tools_used means no retrieval ran, so claims must be marked unsupported. `reviewer_independent_context` is OPTIONAL, additive: true when Stage 6 ran as its own subagent dispatch without seeing the Stage 5 synthesis conversation's reasoning trace; false when it ran in the same context (e.g. a single-context Hub-and-Spoke run) -- record false honestly rather than omitting the field."

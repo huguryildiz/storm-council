@@ -83,7 +83,9 @@ numeric score. Apply this fixed rule and record it verbatim:
   - `pivotal` — the flip changes *which* option wins (`flips_recommendation: true`,
     always with a non-empty `rule_trace`).
   - `contributing` — the flip changes the winning option's *tier* but the same
-    option still wins (`flips_recommendation: false`).
+    option still wins (`flips_recommendation: false`, always with a non-empty
+    `rule_trace` — same auditability requirement as `pivotal`: a tier-changing
+    flip still needs its "why" on record).
   - `peripheral` — no path to any option, or the flip changes neither
     (`flips_recommendation: false`). Unranked claims are simply omitted.
 - `most_load_bearing` = the `pivotal` entry closest to the root question `Q`
@@ -92,6 +94,22 @@ numeric score. Apply this fixed rule and record it verbatim:
 - **Forbidden:** any numeric importance/weight/probability; a `pivotal` label
   without `flips_recommendation: true` and a `rule_trace`; inventing a ranking
   when `options[]` or the argument map is missing (skip the file entirely).
+
+`option_robustness` (optional, additive to `decision_criticality.json`, only when
+`rankings` is non-empty) — a *counted, deterministic* view of how distributed
+each option's support is, so the brief does not rest on a single "most
+load-bearing" claim alone. For every option in `options[]`:
+
+- Count `supporting_pivotal_count` and `supporting_contributing_count` = the
+  number of `pivotal`/`contributing` `rankings[]` entries whose
+  `affects_options` names this option. Do not estimate — count the entries.
+- Derive `robustness` from those two counts, in this order (first match wins):
+  `robust` (`supporting_pivotal_count >= 2`) > `single_point_of_failure`
+  (`supporting_pivotal_count == 1`) > `fragile` (`supporting_pivotal_count == 0`
+  and `supporting_contributing_count >= 1`) > `unsupported` (both zero).
+- `rationale` — one sentence naming the claim IDs behind the count.
+- `most_load_bearing` is unchanged and still required for a `pivotal` entry to
+  exist — `option_robustness` supplements it, it does not replace it.
 
 Copy each ranking's `{criticality, flips_recommendation, affects_options}`
 verbatim onto the matching `03_claims.jsonl` / `04_contradictions.json` record as

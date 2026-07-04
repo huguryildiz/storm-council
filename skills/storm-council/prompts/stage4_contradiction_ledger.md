@@ -66,6 +66,10 @@ For every genuine conflict, write a record:
   - `linked_options` — free-text option label(s) the resolution would help decide.
   - `linked_tripwires` — `T-###` from Phase 8's `decision_tripwires.json` when it
     exists; omit otherwise.
+  - `rationale` — **required, non-empty**, one sentence: why this specific
+    `approx_effort`/`decision_impact` pair, not just what they are. Ordinal
+    labels without a stated reason are unauditable — this is the label's "why,"
+    not a restatement of the label itself.
   - `status` — optional bookkeeping (`proposed` | `in_progress` | `done` |
     `abandoned`). It tracks the *plan*, never the contradiction: `done` does **not**
     mean the contradiction became `resolved`.
@@ -105,10 +109,17 @@ must state its **`effect`** — what it changed — using
 | `withdrawn`, the `field` it moved, `before`/`after` values, and the `resolves`
 list of `X-###` it (partially) settles. A move with no real consequence uses
 `change_type: none`. When a move settles a contradiction, cite that `move_id`
-in the contradiction's `resolution.move_ids`. Keep it **bounded**: ≤2 rounds,
-≤5 items per lens, and stop when no new high-impact contradiction appears. Log
-the exchange in `04_council_deliberation.md`/`.jsonl`. Never force consensus —
-an honest "unresolved" is a valid outcome.
+in the contradiction's `resolution.move_ids`. Run on an **escalation budget**:
+baseline 2 rounds / ≤5 items per lens; extend by one round (up to a hard
+ceiling of 4 rounds / 10 items per lens — never exceeded) only when the round
+just finished surfaced a contradiction that is both new (not raised earlier)
+and high-impact (tied to a `pivotal` claim once `decision_criticality.json`
+exists, or carries `evidence_balance: mixed`, or changes an option's
+`strength`); stop the first round that adds nothing meeting that bar. Log the
+exchange in `04_council_deliberation.md`/`.jsonl`, and record the actual
+rounds/items used plus the stop reason in `run_manifest.json`'s
+`escalation_log` (`rounds_used`, `items_used_per_lens`, `stop_reason`). Never
+force consensus — an honest "unresolved" is a valid outcome.
 
 **Auditability (required per move).** Every move must also set `disposition` —
 `upheld` (the challenge was found valid and something changed), `revised` (the

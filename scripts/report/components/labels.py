@@ -112,6 +112,57 @@ PROVENANCE_CLASS_LABELS = {
     "not_retrieved": "Not Retrieved",
 }
 
+OPTION_ROBUSTNESS_LABELS = {
+    "robust": "Robust - Multiple Independent Claims",
+    "single_point_of_failure": "Single Point of Failure",
+    "fragile": "Fragile - No Pivotal Claim",
+    "unsupported": "Unsupported",
+}
+
+METHODOLOGICAL_RISK_LABELS = {
+    "low": "Low Methodological Risk",
+    "moderate": "Moderate Methodological Risk",
+    "high": "High Methodological Risk",
+    "unclear": "Methodological Risk Unclear",
+}
+
+INFERENCE_TYPE_LABELS = {
+    "descriptive": "Descriptive",
+    "correlational": "Correlational",
+    "mechanistic": "Mechanistic",
+    "causal": "Causal",
+}
+
+REPLICATION_LABELS = {
+    "replicated": "Independently Replicated",
+    "single_study": "Single Study",
+    "unknown": "Replication Unknown",
+}
+
+CURRENCY_LABELS = {
+    "current": "Current",
+    "dated": "Dated",
+    "superseded_or_unknown": "Superseded or Unknown",
+}
+
+HIGH_STAKES_DOMAIN_LABELS = {
+    "medicine": "Medicine",
+    "policy": "Policy",
+    "finance": "Finance",
+    "safety": "Safety",
+    "security": "Security",
+    "institutional": "Institutional",
+    "architecture": "System Architecture",
+    "other": "Other High-Stakes Domain",
+}
+
+RECOMMENDATION_POSTURE_LABELS = {
+    "full_recommendation": "Full Recommendation",
+    "conditional_recommendation": "Conditional Recommendation",
+    "abstain_pending_evidence": "Withheld - Pending Stronger Evidence",
+    "abstain_requires_expert_signoff": "Withheld - Requires Expert Sign-Off",
+}
+
 
 def _label_for(mapping: dict, value) -> str:
     """Look up ``value`` in one of the label dicts above. An unknown or future

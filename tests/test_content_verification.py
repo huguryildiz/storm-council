@@ -54,7 +54,9 @@ class ContentVerificationFixtureTest(unittest.TestCase):
             "packet_id", "claim_atoms", "entailed_atoms", "unsupported_atoms",
             "judge_type", "judge_prompt_version",
         }
-        self.assertEqual(set(template), v2_required)
+        # evidence_appraisal (08.3) is OPTIONAL, additive — not part of the
+        # required field list, but the template documents it as a top-level key.
+        self.assertEqual(set(template), v2_required | {"evidence_appraisal"})
 
         fixture = verify_mod._read_jsonl(
             ROOT / "tests/fixtures/content/wrong-paper/wrong-claim/03_evidence_verdicts.jsonl"

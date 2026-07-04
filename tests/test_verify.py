@@ -2011,5 +2011,330 @@ class ProvenanceClassTest(unittest.TestCase):
             self.assertTrue(any("provenance_class" in m for m in gate["minor_issues"]))
 
 
+class ResolutionPlanRationaleTest(unittest.TestCase):
+    """08.1: resolution_plan.rationale is required whenever resolution_plan is
+    present, and decision_criticality contributing rankings require rule_trace
+    (extended from pivotal-only) -- the Stage 3 fork decision (rationale text,
+    not numeric ranges)."""
+
+    def _run(self, tmp, contradictions):
+        base = Path(tmp)
+        _write_run(
+            base,
+            claims=[{"claim_id": "C-001", "perspective": "academic", "claim_text": "c",
+                     "claim_type": "inference", "evidence_status": "supported",
+                     "source_ids": ["S-001"]}],
+            sources=[{"source_id": "S-001", "title": "t", "url": "https://openalex.org/W1",
+                      "source_type": "peer_reviewed", "source_class": "peer_reviewed",
+                      "full_text_status": "full_text"}],
+            contradictions=contradictions,
+            report={"options": [{"name": "A", "strength": "strong"}]},
+        )
+        return verify_mod.verify(base)
+
+    def test_missing_rationale_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [{
+                "id": "X-001", "claim_ids": ["C-001"], "resolution_status": "unresolved",
+                "resolution_plan": {
+                    "evidence_type_needed": "head_to_head_benchmark",
+                    "proposed_experiment_or_source": "Run it.",
+                    "approx_effort": "medium", "decision_impact": "might_flip",
+                },
+            }])
+            self.assertTrue(any("resolution_plan is missing rationale" in m
+                                for m in gate["minor_issues"]))
+            self.assertEqual(gate["blocking_issues"], [])
+
+    def test_present_rationale_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, [{
+                "id": "X-001", "claim_ids": ["C-001"], "resolution_status": "unresolved",
+                "resolution_plan": {
+                    "evidence_type_needed": "head_to_head_benchmark",
+                    "proposed_experiment_or_source": "Run it.",
+                    "approx_effort": "medium", "decision_impact": "might_flip",
+                    "rationale": "Medium effort because the benchmark suite already exists.",
+                },
+            }])
+            self.assertFalse(any("missing rationale" in m for m in gate["minor_issues"]))
+
+    def test_contributing_ranking_without_rule_trace_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            _write_run(
+                base,
+                claims=[{"claim_id": "C-001", "perspective": "academic", "claim_text": "c",
+                         "claim_type": "inference", "evidence_status": "supported",
+                         "source_ids": ["S-001"]}],
+                sources=[{"source_id": "S-001", "title": "t", "url": "https://openalex.org/W1",
+                          "source_type": "peer_reviewed", "source_class": "peer_reviewed"}],
+                contradictions=[],
+                report={"options": [{"name": "A", "strength": "strong"}]},
+            )
+            (base / "decision_criticality.json").write_text(json.dumps({
+                "schema_version": 1,
+                "options_considered": [{"name": "A", "strength": "strong"}],
+                "recommendation_rule": _DC_RULE,
+                "rankings": [{"claim_id": "C-001", "criticality": "contributing",
+                              "affects_options": ["A"], "flips_recommendation": False}],
+            }), encoding="utf-8")
+            gate = verify_mod.verify(base)
+            self.assertTrue(any("contributing ranking C-001 cites no rule_trace" in m
+                                for m in gate["minor_issues"]))
+
+
+class OptionRobustnessTest(unittest.TestCase):
+    """08.5: option_robustness must be a faithful recount of rankings[] -- not a
+    fresh judgment call -- so verify.py can fully re-derive and cross-check it."""
+
+    def _run(self, tmp, rankings, option_robustness):
+        base = Path(tmp)
+        _write_run(
+            base,
+            claims=[{"claim_id": cid, "perspective": "academic", "claim_text": "c",
+                     "claim_type": "inference", "evidence_status": "supported",
+                     "source_ids": ["S-001"]} for cid in ("C-001", "C-002", "C-003")],
+            sources=[{"source_id": "S-001", "title": "t", "url": "https://openalex.org/W1",
+                      "source_type": "peer_reviewed", "source_class": "peer_reviewed"}],
+            contradictions=[],
+            report={"options": [{"name": "A", "strength": "strong"}]},
+        )
+        (base / "decision_criticality.json").write_text(json.dumps({
+            "schema_version": 1,
+            "options_considered": [{"name": "A", "strength": "strong"}],
+            "recommendation_rule": _DC_RULE,
+            "rankings": rankings,
+            "option_robustness": option_robustness,
+        }), encoding="utf-8")
+        return verify_mod.verify(base)
+
+    def test_correct_recount_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(
+                tmp,
+                rankings=[
+                    {"claim_id": "C-001", "criticality": "pivotal", "affects_options": ["A"],
+                     "flips_recommendation": True, "rule_trace": "x"},
+                    {"claim_id": "C-002", "criticality": "pivotal", "affects_options": ["A"],
+                     "flips_recommendation": True, "rule_trace": "y"},
+                ],
+                option_robustness=[{"option": "A", "supporting_pivotal_count": 2,
+                                    "supporting_contributing_count": 0,
+                                    "robustness": "robust", "rationale": "Two independent pivotal claims."}],
+            )
+            self.assertFalse(any("option_robustness" in m for m in gate["minor_issues"]))
+
+    def test_wrong_count_is_flagged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(
+                tmp,
+                rankings=[{"claim_id": "C-001", "criticality": "pivotal", "affects_options": ["A"],
+                          "flips_recommendation": True, "rule_trace": "x"}],
+                option_robustness=[{"option": "A", "supporting_pivotal_count": 2,
+                                    "supporting_contributing_count": 0,
+                                    "robustness": "robust", "rationale": "wrong"}],
+            )
+            self.assertTrue(any("must be a faithful recount" in m for m in gate["minor_issues"]))
+
+    def test_wrong_label_for_correct_count_is_flagged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(
+                tmp,
+                rankings=[{"claim_id": "C-001", "criticality": "pivotal", "affects_options": ["A"],
+                          "flips_recommendation": True, "rule_trace": "x"}],
+                option_robustness=[{"option": "A", "supporting_pivotal_count": 1,
+                                    "supporting_contributing_count": 0,
+                                    "robustness": "robust", "rationale": "wrong label"}],
+            )
+            self.assertTrue(any("derive 'single_point_of_failure'" in m for m in gate["minor_issues"]))
+
+    def test_zero_counts_is_unsupported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(
+                tmp, rankings=[],
+                option_robustness=[{"option": "A", "supporting_pivotal_count": 0,
+                                    "supporting_contributing_count": 0,
+                                    "robustness": "unsupported", "rationale": "no claims"}],
+            )
+            self.assertFalse(any("option_robustness" in m for m in gate["minor_issues"]))
+
+
+class EvidenceAppraisalTest(unittest.TestCase):
+    """08.6: evidence_appraisal is purely advisory -- enum shape + required
+    rationale only, never gates any score."""
+
+    def _run(self, tmp, appraisal):
+        base = Path(tmp)
+        verdict = {"claim_id": "C-001", "evidence_id": "E-001", "verdict": "entails",
+                   "scope_preserved": "yes", "rationale": "supports it",
+                   "human_review_required": False}
+        if appraisal is not None:
+            verdict["evidence_appraisal"] = appraisal
+        _write_run(
+            base,
+            claims=[{"claim_id": "C-001", "perspective": "academic", "claim_text": "c",
+                     "claim_type": "inference", "evidence_status": "supported",
+                     "source_ids": ["S-001"], "evidence_ids": ["E-001"]}],
+            evidence=[{"evidence_id": "E-001", "source_id": "S-001"}],
+            sources=[{"source_id": "S-001", "title": "t", "url": "https://openalex.org/W1",
+                      "source_type": "peer_reviewed", "source_class": "peer_reviewed"}],
+            contradictions=[],
+            verdicts=[verdict],
+            report={},
+        )
+        return verify_mod.verify(base)
+
+    def test_absent_appraisal_is_silent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, None)
+            self.assertFalse(any("evidence_appraisal" in m for m in gate["minor_issues"]))
+
+    def test_missing_rationale_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"methodological_risk": "low"})
+            self.assertTrue(any("evidence_appraisal is missing rationale" in m
+                                for m in gate["minor_issues"]))
+
+    def test_invalid_enum_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"methodological_risk": "vibes", "rationale": "x"})
+            self.assertTrue(any("evidence_appraisal.methodological_risk" in m
+                                for m in gate["minor_issues"]))
+
+    def test_valid_appraisal_never_moves_scores(self):
+        with tempfile.TemporaryDirectory() as tmp_a, tempfile.TemporaryDirectory() as tmp_b:
+            g_with = self._run(tmp_a, {"methodological_risk": "high",
+                                       "inference_type": "correlational",
+                                       "independent_replication": "single_study",
+                                       "currency": "dated", "rationale": "small n, one lab."})
+            g_without = self._run(tmp_b, None)
+            for k in ("status", "coverage_score", "traceability_score",
+                     "argument_support_score", "contradiction_handling_score",
+                     "recommendation_support_score"):
+                self.assertEqual(g_with[k], g_without[k])
+
+
+class HighStakesAssessmentTest(unittest.TestCase):
+    """08.7: verify.py never classifies is_high_stakes/domain/posture itself --
+    only shape + the one consistency rule (weak pivotal evidence forbids
+    full_recommendation)."""
+
+    def _run(self, tmp, hsa, *, pivotal_claim_status="unsupported"):
+        base = Path(tmp)
+        _write_run(
+            base,
+            claims=[{"claim_id": "C-001", "perspective": "academic", "claim_text": "c",
+                     "claim_type": "inference", "evidence_status": pivotal_claim_status,
+                     "source_ids": ["S-001"]}],
+            sources=[{"source_id": "S-001", "title": "t", "url": "https://openalex.org/W1",
+                      "source_type": "peer_reviewed", "source_class": "peer_reviewed"}],
+            contradictions=[],
+            report={"options": [{"name": "A", "strength": "strong"}]},
+        )
+        (base / "decision_criticality.json").write_text(json.dumps({
+            "schema_version": 1,
+            "options_considered": [{"name": "A", "strength": "strong"}],
+            "recommendation_rule": _DC_RULE,
+            "rankings": [{"claim_id": "C-001", "criticality": "pivotal", "affects_options": ["A"],
+                          "flips_recommendation": True, "rule_trace": "x"}],
+        }), encoding="utf-8")
+        verify_mod._write_quality_gate(base, verify_mod.verify(base))
+        existing = json.loads((base / "06_quality_gate.json").read_text(encoding="utf-8"))
+        existing["high_stakes_assessment"] = hsa
+        (base / "06_quality_gate.json").write_text(json.dumps(existing), encoding="utf-8")
+        return verify_mod.verify(base)
+
+    def test_absent_block_is_silent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            _write_run(base, claims=[], sources=[], contradictions=[], report={})
+            gate = verify_mod.verify(base)
+            self.assertNotIn("high_stakes_assessment", gate)
+
+    def test_full_recommendation_with_weak_pivotal_evidence_is_flagged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {
+                "is_high_stakes": True, "domain": "medicine",
+                "recommendation_posture": "full_recommendation",
+                "rationale": "should have abstained",
+            }, pivotal_claim_status="contested")
+            self.assertTrue(any("expected an abstain_pending_evidence" in m
+                                for m in gate["minor_issues"]))
+
+    def test_abstain_posture_with_weak_pivotal_evidence_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {
+                "is_high_stakes": True, "domain": "medicine",
+                "recommendation_posture": "abstain_pending_evidence",
+                "rationale": "pivotal claim is contested",
+            }, pivotal_claim_status="contested")
+            self.assertFalse(any("expected an abstain" in m for m in gate["minor_issues"]))
+
+    def test_full_recommendation_with_strong_pivotal_evidence_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {
+                "is_high_stakes": True, "domain": "medicine",
+                "recommendation_posture": "full_recommendation",
+                "rationale": "pivotal claim is well supported",
+            }, pivotal_claim_status="supported")
+            self.assertFalse(any("expected an abstain" in m for m in gate["minor_issues"]))
+
+    def test_invalid_domain_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {
+                "is_high_stakes": False, "domain": "astrology",
+                "recommendation_posture": "full_recommendation", "rationale": "x",
+            })
+            self.assertTrue(any("high_stakes_assessment.domain" in m for m in gate["minor_issues"]))
+
+
+class EscalationBudgetTest(unittest.TestCase):
+    """08.8: escalation_log ceiling breaches are MAJOR (hard rule 5's concrete
+    check); shape issues are MINOR; absence is silent."""
+
+    def _run(self, tmp, escalation_log):
+        base = Path(tmp)
+        _write_run(base, claims=[], sources=[], contradictions=[], report={})
+        manifest = {"escalation_log": escalation_log} if escalation_log is not None else {}
+        (base / "run_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        return verify_mod.verify(base)
+
+    def test_absent_manifest_is_silent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            _write_run(base, claims=[], sources=[], contradictions=[], report={})
+            gate = verify_mod.verify(base)
+            self.assertFalse(any("escalation_log" in m
+                                 for m in gate["minor_issues"] + gate["major_issues"]))
+
+    def test_within_ceiling_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"rounds_used": 3, "items_used_per_lens": {"academic": 5},
+                                   "stop_reason": "dry_round"})
+            self.assertFalse(any("escalation_log" in m
+                                 for m in gate["minor_issues"] + gate["major_issues"]))
+
+    def test_rounds_over_ceiling_is_major(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"rounds_used": 5, "items_used_per_lens": {},
+                                   "stop_reason": "ceiling_reached"})
+            self.assertTrue(any("rounds_used (5) exceeds the hard ceiling" in m
+                                for m in gate["major_issues"]))
+
+    def test_items_over_ceiling_is_major(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"rounds_used": 2, "items_used_per_lens": {"skeptic": 11},
+                                   "stop_reason": "budget_exhausted"})
+            self.assertTrue(any("items_used_per_lens[skeptic] (11) exceeds" in m
+                                for m in gate["major_issues"]))
+
+    def test_invalid_stop_reason_is_minor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = self._run(tmp, {"rounds_used": 2, "items_used_per_lens": {},
+                                   "stop_reason": "gave_up"})
+            self.assertTrue(any("stop_reason 'gave_up'" in m for m in gate["minor_issues"]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,10 @@ from __future__ import annotations
 
 
 from report.components.base import e, refs, text_refs
-from report.components.labels import EVIDENCE_STATUS_LABELS, EVIDENCE_VERDICT_LABELS, _label_for
+from report.components.labels import (
+    CURRENCY_LABELS, EVIDENCE_STATUS_LABELS, EVIDENCE_VERDICT_LABELS, INFERENCE_TYPE_LABELS,
+    METHODOLOGICAL_RISK_LABELS, REPLICATION_LABELS, _label_for,
+)
 
 
 _STRENGTH = {"strong": ("s-strong", "evidence: strong"), "moderate": ("s-mod", "evidence: moderate"),
@@ -167,8 +170,34 @@ def _verdict_badge_html(v: dict) -> str:
             (
                 (f'<span class="verdict-rationale">Judged: {text_refs(judged)}</span>' if judged else "")
                 + (f'<span class="verdict-rationale">{text_refs(rationale)}</span>' if rationale else "")
+                + _evidence_appraisal_html(v.get("evidence_appraisal"))
             ),
         )
+    )
+
+
+def _evidence_appraisal_html(appraisal) -> str:
+    """08.3: small secondary badge row for source/study quality ratings. Purely
+    advisory in the schema, so absence renders nothing (never a placeholder)."""
+    if not isinstance(appraisal, dict):
+        return ""
+    chips = []
+    for field, mapping in (
+        ("methodological_risk", METHODOLOGICAL_RISK_LABELS),
+        ("inference_type", INFERENCE_TYPE_LABELS),
+        ("independent_replication", REPLICATION_LABELS),
+        ("currency", CURRENCY_LABELS),
+    ):
+        val = appraisal.get(field)
+        if val:
+            chips.append(f'<span class="tag kind">{e(_label_for(mapping, val))}</span>')
+    if not chips:
+        return ""
+    rationale = appraisal.get("rationale") or ""
+    return (
+        '<div class="appraisal-row">' + "".join(chips)
+        + (f'<span class="verdict-rationale">{text_refs(rationale)}</span>' if rationale else "")
+        + '</div>'
     )
 
 

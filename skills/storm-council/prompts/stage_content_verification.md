@@ -62,6 +62,28 @@ Separately judge whether the claim preserves the source's scope:
   deployment, association -> causation, or short-term -> long-term.
 - `uncertain` — scope cannot be judged from available material.
 
+## Step 4: Evidence appraisal (optional, additive)
+
+Separately from entailment/scope above, grade the *source/study* this evidence
+comes from — this is about the study's quality, not whether its passage
+supports the claim:
+
+- `methodological_risk` — `low`/`moderate`/`high`/`unclear`: how strong is the
+  study design (e.g. controlled comparison vs. single case/anecdote/opinion)?
+- `inference_type` — `descriptive`/`correlational`/`mechanistic`/`causal`: what
+  kind of claim does the *source study itself* support, independent of how the
+  claim is worded?
+- `independent_replication` — `replicated`/`single_study`/`unknown`: has this
+  finding been reproduced elsewhere, to your knowledge?
+- `currency` — `current`/`dated`/`superseded_or_unknown`: is this still the
+  best available evidence for this topic, or has it likely been superseded?
+
+Any subset of these four may be rated — do not force a rating you cannot
+support. Whenever you include this block at all, write a required `rationale`
+(one sentence). Never invent a numeric confidence, weight, or probability for
+any of these four — ordinal ratings only. This block is advisory: it is never
+used to gate or change any score.
+
 ## Required output
 
 Write `03_evidence_verdicts.jsonl`, one JSON object per support packet that you

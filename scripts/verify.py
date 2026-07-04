@@ -94,6 +94,13 @@ _OPEN_STATUSES = {"unresolved", "open", "leaning"}
 _VOI_BANNED_KEYS = {"evsi", "evpi", "evppi", "enbs", "expected_value",
                     "probability", "prior", "utility", "payoff"}
 
+# Evidence-appraisal ordinal enums (08.6). Advisory-only, like full_text_status --
+# these grade source/study quality, not entailment (which `verdict` already covers).
+_METHODOLOGICAL_RISK_VALUES = {"low", "moderate", "high", "unclear"}
+_INFERENCE_TYPE_VALUES = {"descriptive", "correlational", "mechanistic", "causal"}
+_REPLICATION_VALUES = {"replicated", "single_study", "unknown"}
+_CURRENCY_VALUES = {"current", "dated", "superseded_or_unknown"}
+
 # Decision tripwires (08, schema §7.11 / S12). Advisory-only: malformed or
 # decorative tripwires are minor issues and never move any quality score.
 _TRIPWIRE_ID_RE = re.compile(r"^T-\d{3}$")
@@ -117,6 +124,26 @@ _HUMAN_REVIEW_VERDICTS = {
 _PROVENANCE_CLASSES = {
     "live_web", "offline_corpus", "user_provided", "synthetic", "not_retrieved",
 }
+
+# Real high-stakes gate (08.7, schema §7.15). Optional; verify.py never classifies
+# is_high_stakes/domain/recommendation_posture itself, only validates them and
+# enforces one consistency rule (see _high_stakes_issues).
+_HIGH_STAKES_DOMAINS = {
+    "medicine", "policy", "finance", "safety", "security", "institutional",
+    "architecture", "other",
+}
+_RECOMMENDATION_POSTURES = {
+    "full_recommendation", "conditional_recommendation",
+    "abstain_pending_evidence", "abstain_requires_expert_signoff",
+}
+_WEAK_CLAIM_EVIDENCE_STATUSES = {"contested", "unsupported", "partially_supported"}
+_WEAK_CONTRADICTION_BALANCES = {"insufficient"}
+
+# Council Mode escalation budget (08.8, schema §7.16). The hard ceiling below is
+# the anti-infinite-loop backstop (SKILL.md #6, hard rule 5) — never advisory.
+_ESCALATION_STOP_REASONS = {"dry_round", "budget_exhausted", "ceiling_reached"}
+_ESCALATION_ROUND_CEILING = 4
+_ESCALATION_ITEM_CEILING = 10
 
 # Content verification statuses (schema v2).
 _DIRECT = "direct_support"
@@ -564,7 +591,9 @@ def _decision_criticality_minor_issues(dc, claim_ids: set, contra_ids: set) -> l
     renderer parses); it validates shape, ID resolution, the ordinal-only rule, and
     the pivotal<->flips_recommendation pairing that makes a wrong `pivotal` catchable.
     A wrong `pivotal` is the single most dangerous failure this feature can produce,
-    so that pairing (check 4) and `most_load_bearing` (check 3) get dedicated checks."""
+    so that pairing (check 4) and `most_load_bearing` (check 3) get dedicated checks.
+    Check 7 (08.5) fully re-derives `option_robustness` from `rankings[]` counts —
+    it is a faithful recount, not a fresh judgment, so verify.py can catch drift."""
     issues: list = []
     if not isinstance(dc, dict):
         return issues
@@ -613,6 +642,11 @@ def _decision_criticality_minor_issues(dc, claim_ids: set, contra_ids: set) -> l
             issues.append(
                 f"decision_criticality {rid} is {crit} but flips_recommendation is true "
                 "(only a pivotal entry may flip the recommendation)")
+        if crit == "contributing" and not (
+                isinstance(r.get("rule_trace"), str) and r.get("rule_trace").strip()):
+            issues.append(
+                f"decision_criticality contributing ranking {rid} cites no rule_trace — "
+                "a tier-changing flip still needs its reasoning on record (08.1)")
         # check 5: no numeric score fields — this feature is ordinal-only
         for k, v in r.items():
             if isinstance(v, bool):
@@ -640,6 +674,49 @@ def _decision_criticality_minor_issues(dc, claim_ids: set, contra_ids: set) -> l
             issues.append(
                 "decision_criticality has rankings but no recommendation_rule — "
                 "the ranking cannot be audited")
+    # check 7 (08.5): option_robustness must be a faithful recount of rankings[],
+    # not a fresh judgment call — this is what makes it safe to add without a
+    # numeric score: verify.py can fully re-derive it.
+    orb = dc.get("option_robustness")
+    if isinstance(orb, list):
+        pivotal_counts: dict = {}
+        contributing_counts: dict = {}
+        for r in rankings:
+            if not isinstance(r, dict):
+                continue
+            crit = str(r.get("criticality") or "").lower()
+            if crit not in ("pivotal", "contributing"):
+                continue
+            for opt in r.get("affects_options") or []:
+                bucket = pivotal_counts if crit == "pivotal" else contributing_counts
+                bucket[opt] = bucket.get(opt, 0) + 1
+        for entry in orb:
+            if not isinstance(entry, dict):
+                issues.append("option_robustness entry is not an object")
+                continue
+            opt = entry.get("option")
+            exp_pivotal = pivotal_counts.get(opt, 0)
+            exp_contributing = contributing_counts.get(opt, 0)
+            got_pivotal = entry.get("supporting_pivotal_count")
+            got_contributing = entry.get("supporting_contributing_count")
+            if got_pivotal != exp_pivotal or got_contributing != exp_contributing:
+                issues.append(
+                    f"option_robustness for '{opt}' reports "
+                    f"pivotal={got_pivotal}/contributing={got_contributing} but "
+                    f"rankings[] counts to pivotal={exp_pivotal}/contributing={exp_contributing} — "
+                    "must be a faithful recount, not a fresh estimate")
+            if exp_pivotal >= 2:
+                exp_label = "robust"
+            elif exp_pivotal == 1:
+                exp_label = "single_point_of_failure"
+            elif exp_contributing >= 1:
+                exp_label = "fragile"
+            else:
+                exp_label = "unsupported"
+            if entry.get("robustness") != exp_label:
+                issues.append(
+                    f"option_robustness for '{opt}' has robustness "
+                    f"'{entry.get('robustness')}' but the counts derive '{exp_label}'")
     return issues
 
 
@@ -678,6 +755,42 @@ def _voi_offenders(plan) -> list:
     return hits
 
 
+def _evidence_appraisal_minor_issues(verdicts: list) -> list:
+    """08.6 evidence-appraisal validation. ALL issues are MINOR advisories — this
+    block grades source/study quality (methodological risk, inference type,
+    replication, currency), a judgment call verify.py cannot independently
+    confirm, so it never gates any score/verdict, only enum shape + required
+    rationale (mirrors _resolution_plan_minor_issues's Rule 1)."""
+    issues: list = []
+    for v in verdicts:
+        if not isinstance(v, dict):
+            continue
+        appraisal = v.get("evidence_appraisal")
+        if appraisal is None:
+            continue
+        vid = f"{v.get('claim_id', '?')}->{v.get('evidence_id', '?')}"
+        if not isinstance(appraisal, dict):
+            issues.append(f"Evidence verdict {vid} has non-object evidence_appraisal")
+            continue
+        for field, allowed in (
+            ("methodological_risk", _METHODOLOGICAL_RISK_VALUES),
+            ("inference_type", _INFERENCE_TYPE_VALUES),
+            ("independent_replication", _REPLICATION_VALUES),
+            ("currency", _CURRENCY_VALUES),
+        ):
+            val = appraisal.get(field)
+            if val is not None and val not in allowed:
+                issues.append(
+                    f"Evidence verdict {vid} evidence_appraisal.{field} has invalid "
+                    f"value '{val}'")
+        rationale = appraisal.get("rationale")
+        if not (isinstance(rationale, str) and rationale.strip()):
+            issues.append(
+                f"Evidence verdict {vid} evidence_appraisal is missing rationale "
+                "(required whenever the block is present)")
+    return issues
+
+
 def _resolution_plan_minor_issues(contradictions, claim_ids: set, pivotal_ids: set,
                                   tripwire_ids, dc_present: bool) -> list:
     """07d contradiction-resolution planner validation (schema §7.10 / S11). ALL
@@ -685,7 +798,7 @@ def _resolution_plan_minor_issues(contradictions, claim_ids: set, pivotal_ids: s
     touches blocking/major. Each rule fires only when its data is present:
 
     1. enum membership (approx_effort, decision_impact, evidence_type_needed,
-       at-least-one-experiment-or-source);
+       at-least-one-experiment-or-source, non-empty rationale — 08.1);
     2. reference integrity (linked_claims -> real C-###; linked_tripwires -> a real
        tripwire ONLY when decision_tripwires.json exists; linked_options shape only);
     3. 07c consistency (would_flip => at least one linked/own claim is pivotal), one-
@@ -731,6 +844,11 @@ def _resolution_plan_minor_issues(contradictions, claim_ids: set, pivotal_ids: s
         if not (has_exp or has_src):
             issues.append(
                 f"{xid} resolution_plan names no proposed experiment or data source")
+        rationale = plan.get("rationale")
+        if not (isinstance(rationale, str) and rationale.strip()):
+            issues.append(
+                f"{xid} resolution_plan is missing rationale (08.1: why this "
+                "approx_effort/decision_impact — required whenever resolution_plan is present)")
 
         # Rule 2: reference integrity.
         for cid in plan.get("linked_claims") or []:
@@ -1088,6 +1206,114 @@ def _lens_source_overlap(claims: list) -> dict:
     return overlap
 
 
+def _escalation_log_issues(d: Path) -> tuple[list, list]:
+    """(major, minor) issues for the optional run_manifest.json escalation_log
+    (08.8, schema §7.16). Ceiling breaches are MAJOR — they are the concrete
+    check for hard rule 5 (Council Mode never loops indefinitely); everything
+    else (shape, stop_reason enum) is MINOR advisory."""
+    major: list = []
+    minor: list = []
+    f = d / "run_manifest.json"
+    if not f.exists():
+        return major, minor
+    try:
+        manifest = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:
+        return major, minor
+    log = manifest.get("escalation_log") if isinstance(manifest, dict) else None
+    if not isinstance(log, dict):
+        return major, minor
+    rounds_used = log.get("rounds_used")
+    if not isinstance(rounds_used, int) or isinstance(rounds_used, bool) or rounds_used < 0:
+        minor.append("escalation_log.rounds_used is missing/non-integer")
+    elif rounds_used > _ESCALATION_ROUND_CEILING:
+        major.append(
+            f"escalation_log.rounds_used ({rounds_used}) exceeds the hard ceiling of "
+            f"{_ESCALATION_ROUND_CEILING} rounds — Council Mode must never loop past it")
+    items = log.get("items_used_per_lens")
+    if not isinstance(items, dict):
+        minor.append("escalation_log.items_used_per_lens is missing/non-object")
+    else:
+        for lens, count in items.items():
+            if not isinstance(count, int) or isinstance(count, bool) or count < 0:
+                minor.append(f"escalation_log.items_used_per_lens[{lens}] is non-integer")
+            elif count > _ESCALATION_ITEM_CEILING:
+                major.append(
+                    f"escalation_log.items_used_per_lens[{lens}] ({count}) exceeds the hard "
+                    f"ceiling of {_ESCALATION_ITEM_CEILING} items")
+    if log.get("stop_reason") not in _ESCALATION_STOP_REASONS:
+        minor.append(
+            f"escalation_log.stop_reason '{log.get('stop_reason')}' is not one of "
+            "dry_round|budget_exhausted|ceiling_reached")
+    return major, minor
+
+
+def _load_existing_high_stakes(d: Path):
+    """Read 06_quality_gate.json's ``high_stakes_assessment`` block, if any, so
+    a re-run of verify.py --write never erases it — verify.py never authors
+    this block itself. Returns None when absent/missing/malformed."""
+    gf = d / "06_quality_gate.json"
+    if not gf.exists():
+        return None
+    try:
+        existing = json.loads(gf.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+    hsa = existing.get("high_stakes_assessment") if isinstance(existing, dict) else None
+    return hsa if isinstance(hsa, dict) else None
+
+
+def _pivotal_has_weak_evidence(pivotal_ids: set, claims_by_id: dict, contradictions: list) -> bool:
+    """True when any claim/contradiction ranked pivotal in decision_criticality.json
+    rests on weak evidence (contested/unsupported/partially_supported for a claim;
+    insufficient evidence_balance for a contradiction) — the trigger for 08.7's
+    full_recommendation-vs-abstain consistency rule."""
+    for cid in pivotal_ids:
+        c = claims_by_id.get(cid)
+        if c and c.get("evidence_status") in _WEAK_CLAIM_EVIDENCE_STATUSES:
+            return True
+    for x in contradictions:
+        if (_contradiction_id(x) in pivotal_ids
+                and str(x.get("evidence_balance") or "").lower() in _WEAK_CONTRADICTION_BALANCES):
+            return True
+    return False
+
+
+def _high_stakes_issues(hsa, pivotal_ids: set, claims_by_id: dict, contradictions: list) -> list:
+    """Shape + one consistency check for the optional high_stakes_assessment
+    block (08.7, schema §7.15). ALL issues are MINOR — verify.py never classifies
+    is_high_stakes/domain/recommendation_posture itself (that needs judgment
+    verify.py cannot make), it only validates them and makes SKILL.md #10's
+    caveat-high-stakes-output rule an enforced state rather than prose: a
+    high-stakes run with weak pivotal evidence cannot quietly stay at
+    full_recommendation."""
+    issues: list = []
+    if hsa is None:
+        return issues
+    if not isinstance(hsa.get("is_high_stakes"), bool):
+        issues.append("high_stakes_assessment.is_high_stakes is missing/non-boolean")
+    if hsa.get("domain") not in _HIGH_STAKES_DOMAINS:
+        issues.append(
+            f"high_stakes_assessment.domain '{hsa.get('domain')}' is not one of "
+            "medicine|policy|finance|safety|security|institutional|architecture|other")
+    posture = hsa.get("recommendation_posture")
+    if posture not in _RECOMMENDATION_POSTURES:
+        issues.append(
+            f"high_stakes_assessment.recommendation_posture '{posture}' is not one of "
+            "full_recommendation|conditional_recommendation|abstain_pending_evidence|"
+            "abstain_requires_expert_signoff")
+    if not (isinstance(hsa.get("rationale"), str) and hsa.get("rationale").strip()):
+        issues.append("high_stakes_assessment.rationale is missing/empty")
+    if (hsa.get("is_high_stakes") is True and posture == "full_recommendation"
+            and _pivotal_has_weak_evidence(pivotal_ids, claims_by_id, contradictions)):
+        issues.append(
+            "high_stakes_assessment is_high_stakes:true with a pivotal claim/contradiction "
+            "resting on weak evidence (contested/unsupported/partially_supported/"
+            "insufficient) but recommendation_posture is full_recommendation — expected "
+            "an abstain_pending_evidence or abstain_requires_expert_signoff posture")
+    return issues
+
+
 def _load_existing_human_review(d: Path):
     """Read 06_quality_gate.json's ``human_review`` block, if any, so a
     re-run of verify.py --write never erases what a human added by hand —
@@ -1132,6 +1358,7 @@ def _human_review_issues(hr) -> list:
 def verify(d: Path) -> dict:
     claims, evidence, support_packets, verdicts, contradictions, sources, report, tripwires = _load(d)
     human_review = _load_existing_human_review(d)
+    high_stakes = _load_existing_high_stakes(d)
     claim_ids = {c.get("claim_id") for c in claims}
     claims_by_id = {c.get("claim_id"): c for c in claims if c.get("claim_id")}
     src_ids = {s.get("source_id") for s in sources}
@@ -1222,6 +1449,9 @@ def verify(d: Path) -> dict:
         blocking.extend(issues.get("blocking") or [])
         major.extend(issues.get("major") or [])
         minor.extend(issues.get("minor") or [])
+
+    # --- evidence appraisal (08.6) — advisory-only source/study quality grading
+    minor.extend(_evidence_appraisal_minor_issues(verdicts))
 
     # --- anti-rubber-stamp: identical rationales --------------------------- #
     # A verifier that reuses one rationale string across many verdicts is not
@@ -1625,6 +1855,19 @@ def verify(d: Path) -> dict:
     # 06_quality_gate.json; verify.py never authors this block's content.
     minor += _human_review_issues(human_review)
 
+    # --- real high-stakes gate (08.7) ---------------------------------------- #
+    # Advisory-only shape + consistency check on whatever Stage 6 (or a human)
+    # already wrote into 06_quality_gate.json; verify.py never classifies
+    # is_high_stakes/domain/recommendation_posture itself.
+    minor += _high_stakes_issues(high_stakes, pivotal_ids, claims_by_id, contradictions)
+
+    # --- Council Mode escalation budget (08.8) ------------------------------- #
+    # Ceiling breaches are MAJOR (hard rule 5: never loop indefinitely); shape
+    # issues are MINOR. Both gated on run_manifest.json's escalation_log existing.
+    esc_major, esc_minor = _escalation_log_issues(d)
+    major += esc_major
+    minor += esc_minor
+
     # --- verdict ------------------------------------------------------------ #
     if evidence_absent:
         verdict = "BLOCKED_PENDING_EVIDENCE"
@@ -1680,6 +1923,10 @@ def verify(d: Path) -> dict:
     # so that verify.py --write cannot silently discard it.
     if human_review is not None:
         gate["human_review"] = human_review
+    # high_stakes_assessment is likewise never computed here — it round-trips
+    # whatever Stage 6 (or a human) already wrote (see _load_existing_high_stakes).
+    if high_stakes is not None:
+        gate["high_stakes_assessment"] = high_stakes
     return gate
 
 
@@ -2250,6 +2497,9 @@ def _write_quality_gate(d: Path, gate: dict) -> None:
         # alongside the machine verdict above, never in place of it.
         if "human_review" in gate:
             report["review"]["human_review"] = gate["human_review"]
+        # high_stakes_assessment (08.7) surfaces beside the same verdict, same rule.
+        if "high_stakes_assessment" in gate:
+            report["review"]["high_stakes_assessment"] = gate["high_stakes_assessment"]
         rf.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

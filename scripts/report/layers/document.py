@@ -12,7 +12,8 @@ from report.components.base import _ANCHORS, _EMITTED_CLAIM_TARGETS, _fmt_dateti
 from report.components.bib import _parse_bibtex
 from report.components.icons import _logo_svg
 from report.components.labels import (
-    CRITICALITY_LABELS, PROVENANCE_CLASS_LABELS, QUALITY_GATE_VERDICT_LABELS, _label_for,
+    CRITICALITY_LABELS, HIGH_STAKES_DOMAIN_LABELS, OPTION_ROBUSTNESS_LABELS,
+    PROVENANCE_CLASS_LABELS, QUALITY_GATE_VERDICT_LABELS, RECOMMENDATION_POSTURE_LABELS, _label_for,
 )
 from report.components.legend import legend_html
 from report.layers.argument_map import _argument_map_interactive_html
@@ -545,9 +546,28 @@ def build(data: dict, layer: str = "all") -> str:
                    e(_label_for(QUALITY_GATE_VERDICT_LABELS, hr["override_verdict"])),
                    f' &mdash; {text_refs(hr["rationale"])}' if hr.get("rationale") else "")
             )
-        a('<div class="status %s"><span class="pill">%s</span><b>%s</b><p>%s</p>%s%s%s%s%s</div>' % (
+        # 08.7: a real high-stakes classification + recommendation posture, so
+        # "caveat high-stakes output" is an enforced, visible state rather than
+        # prose after a confident recommendation. Never computed by verify.py —
+        # only round-tripped from Stage 6/human input.
+        hsa = review.get("high_stakes_assessment") if isinstance(review.get("high_stakes_assessment"), dict) else None
+        high_stakes_html = ""
+        if hsa and hsa.get("is_high_stakes") and hsa.get("recommendation_posture"):
+            posture = hsa["recommendation_posture"]
+            abstain = posture in ("abstain_pending_evidence", "abstain_requires_expert_signoff")
+            high_stakes_html = (
+                '<p class="high-stakes-line %s"><b>%s</b> %s &middot; %s%s</p>'
+                % (
+                    "abstain" if abstain else "",
+                    "Recommendation withheld" if abstain else "High-stakes domain",
+                    e(_label_for(HIGH_STAKES_DOMAIN_LABELS, hsa.get("domain"))),
+                    e(_label_for(RECOMMENDATION_POSTURE_LABELS, posture)),
+                    f' &mdash; {text_refs(hsa["rationale"])}' if hsa.get("rationale") else "",
+                )
+            )
+        a('<div class="status %s"><span class="pill">%s</span><b>%s</b><p>%s</p>%s%s%s%s%s%s</div>' % (
             cls, e(st.get("pill", "STATUS")), e(st.get("headline", "")), text_refs(st.get("detail", "")),
-            crow, srow, integrity_html, provenance_html, human_review_html))
+            crow, srow, integrity_html, provenance_html, human_review_html, high_stakes_html))
 
     howto = data.get("how_to_read") or [
         "<b>The panel is author-constructed.</b> Where the lenses agree, treat it as a strong hypothesis, not independent proof.",
@@ -606,6 +626,30 @@ def build(data: dict, layer: str = "all") -> str:
                 body += f'<p class="pivotal-trace">{e(trace)}</p>'
             body += '</div>'
             bottom_parts.append('<p class="sec-kicker">If this is wrong</p>' + body)
+
+    # 08.2: option_robustness — how distributed each option's support is, so the
+    # brief does not rest on the single most_load_bearing claim above alone.
+    orb = dc.get("option_robustness") if isinstance(dc, dict) else None
+    if isinstance(orb, list) and orb:
+        rows = []
+        for entry in orb:
+            if not isinstance(entry, dict):
+                continue
+            label = str(entry.get("robustness") or "")
+            rows.append(
+                '<li><span class="claim-chip claim-crit-%s">%s</span> %s'
+                '<span class="pivotal-trace">%s</span></li>' % (
+                    e(label),
+                    e(_label_for(OPTION_ROBUSTNESS_LABELS, label)),
+                    e(entry.get("option") or ""),
+                    e(str(entry.get("rationale") or "")),
+                )
+            )
+        if rows:
+            bottom_parts.append(
+                '<p class="sec-kicker">How distributed is the support</p>'
+                '<ul class="option-robustness-list">' + "".join(rows) + '</ul>'
+            )
 
     # 07b: "What changed since" panel — rendered only when refresh_diff.json was
     # folded in. Absent ⇒ nothing (no panel, no placeholder, no "never rechecked"

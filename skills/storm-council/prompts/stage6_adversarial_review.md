@@ -85,3 +85,26 @@ recommendation-support), writes `06_quality_gate.json` with one verdict —
 verified, mark the run `ILLUSTRATIVE` / `UNVERIFIED`. Never fake a verification
 badge, and never talk the reviewer into approving weak work — the verdict is
 computed, not negotiated.
+
+## Real high-stakes gate (optional, additive)
+
+If the topic falls in the domains that trigger Council Mode (policy, finance,
+medicine, safety, security, institutional decisions, system architecture),
+add `high_stakes_assessment` to `06_quality_gate.json` by hand (verify.py
+never authors it, only validates it):
+
+- `is_high_stakes` — your honest classification, true/false.
+- `domain` — one of `medicine|policy|finance|safety|security|institutional|architecture|other`.
+- `recommendation_posture` — `full_recommendation` when the pivotal evidence
+  is solid; `conditional_recommendation` when the recommendation depends on a
+  stated condition; `abstain_pending_evidence` or
+  `abstain_requires_expert_signoff` when a `pivotal` claim/contradiction (per
+  `decision_criticality.json`) rests on weak evidence
+  (`contested`/`unsupported`/`partially_supported`/`insufficient`) — running
+  `verify.py --write` flags `full_recommendation` in that state as an issue.
+- `rationale` — required, non-empty: why this posture given the pivotal
+  claims' evidence strength.
+
+When posture is one of the `abstain_*` values, `05_decision_brief.md` must say
+so plainly — "this recommendation is withheld pending [stronger evidence /
+expert sign-off]" — not bury it under a confident bottom line.

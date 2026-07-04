@@ -11,5 +11,13 @@
   "rationale": "One concise sentence explaining the verdict from the cited passage.",
   "human_review_required": true,
   "judge_type": "llm_assisted|human",
-  "judge_prompt_version": "stage_content_verification.v2"
+  "judge_prompt_version": "stage_content_verification.v2",
+  "evidence_appraisal": {
+    "methodological_risk": "low|moderate|high|unclear",
+    "inference_type": "descriptive|correlational|mechanistic|causal",
+    "independent_replication": "replicated|single_study|unknown",
+    "currency": "current|dated|superseded_or_unknown",
+    "rationale": "REQUIRED, non-empty. One sentence: why these ratings, given the source and claim.",
+    "_note": "OPTIONAL, additive (08.6). Assesses the SOURCE/STUDY quality behind this verdict -- methodological strength, inference type, replication, freshness -- which entailment (verdict/scope_preserved above) does not cover. Any subset of the four rating fields may be present; `rationale` is required whenever the block exists at all. ADVISORY ONLY: verify.py validates enum membership and the required rationale, but never lets this block change any score, gate, or verdict -- these are judgment calls verify.py cannot independently confirm, unlike full_text_coverage's deterministic counts."
+  }
 }
