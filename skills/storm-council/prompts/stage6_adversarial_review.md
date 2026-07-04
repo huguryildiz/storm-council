@@ -58,7 +58,7 @@ contradiction IDs as evidence:
 Then compute the verdict **deterministically** — do not hand-set the scores:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/verify.py" <output_dir> --write
+python3 scripts/verify.py <output_dir> --write
 ```
 
 If the run includes `03_support_packets.jsonl` and `03_evidence_verdicts.jsonl`,

@@ -4,7 +4,7 @@
   "sealed_at": "2026-07-01T14:32:07+00:00",
   "tool": { "name": "verify.py", "invocation": "seal" },
   "verdict_at_seal_time": {
-    "status": "PASS_WITH_CAVEATS",
+    "status": "STRUCTURAL_PASS_WITH_CAVEATS",
     "coverage_score": 100,
     "traceability_score": 92,
     "argument_support_score": 64,

@@ -57,7 +57,7 @@
     }
   ],
   "gate_before": {
-    "status": "PASS_WITH_CAVEATS",
+    "status": "STRUCTURAL_PASS_WITH_CAVEATS",
     "coverage_score": 100,
     "traceability_score": 100,
     "argument_support_score": 64,

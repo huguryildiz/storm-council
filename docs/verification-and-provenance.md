@@ -34,8 +34,11 @@ It also reports an advisory-only `full_text_coverage` block — per-tier counts
 of sources and support packets (`full_text` / `abstract_only` /
 `metadata_only` / undeclared) plus the share of declared sources held as full
 text. This measures how much of the evidence base was actually read (the
-outcome of the full-text acquisition ladder in SKILL.md §7.1); it never
-changes scores or the verdict.
+outcome of the full-text acquisition ladder in SKILL.md §7.1). It never changes
+scores; the one verdict exception is a ceiling rule: if load-bearing support is
+below the full-text threshold, `STRUCTURAL_PASS` is capped to
+`STRUCTURAL_PASS_WITH_CAVEATS` and disclosed through
+`full_text_coverage.verdict_capped_by_coverage`.
 
 ## What It Does Not Prove
 
