@@ -56,7 +56,10 @@ Stage 4 compares claims across lenses and classifies each conflict:
 - **contradiction / tension** — the claims genuinely disagree;
 - **scope_difference** — they are about different parts of the problem;
 - **definition_conflict** — they use a key term differently;
-- **evidence_gap** — the comparison that would settle it has not been done.
+- **evidence_gap** — the comparison that would settle it has not been done;
+- **evidence_conflict** — sources point in different directions;
+- **version_conflict** — preprint / accepted manuscript / publisher versions
+  differ, or one source is corrected, superseded, or retracted.
 
 Each conflict carries an evidence balance, a resolution status, a next question,
 and a human-review flag. Consensus is never forced; an honest "unresolved" is a

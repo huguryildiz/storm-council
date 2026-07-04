@@ -67,7 +67,7 @@ Per arm, over audited claim-citation pairs:
 - **misattribution_rate** — `does_not_entail` / pairs with a resolved source
 - **overclaim_rate** — `overclaimed` / pairs with a scope judgement
 - **full_text_share** — audits performed at `full_text` access / resolved pairs
-- **uncited_claim_share** — factual claims with no citation / all claims
+- **uncited_claim_share** — claims with no citation / all claims
 - **uncertain_share** — `uncertain` entailments / pairs with a resolved source
   (an honesty denominator: high uncertainty means the audit, not the arm, is the
   bottleneck)

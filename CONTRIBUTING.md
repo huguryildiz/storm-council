@@ -11,7 +11,8 @@ that strengthen those properties are especially welcome.
 - [`skills/storm-council/templates/`](skills/storm-council/templates/) — the
   JSON/Markdown shapes for each artifact.
 - [`skills/storm-council/prompts/`](skills/storm-council/prompts/) — per-stage
-  prompt templates (stages 1–6). Each file maps to one stage of the workflow.
+  prompt templates (stages 1–6, plus `stage_content_verification.md` for the
+  stage 3b passage support audit). Each file maps to one stage of the workflow.
 - [`agents/`](agents/) — the five research lens subagents (`academic`,
   `economist`, `historian`, `practitioner`, `skeptic`). Each is a Claude Code
   subagent file usable independently in Council Mode via `storm-council:<lens>`.

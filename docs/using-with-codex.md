@@ -39,7 +39,12 @@ You can also use the repository directly without installing the plugin:
   `.codex-plugin/plugin.json`, with marketplace metadata in
   `.agents/plugins/marketplace.json`.
 - **Claude Code only:** Claude's `/plugin marketplace add` and `/plugin install`
-  commands. Codex uses its own plugin browser and marketplace format.
+  commands, and the `storm-council:<lens>` subagent dispatch syntax that
+  SKILL.md and the stage prompts use for parallel lens contexts — that is Claude
+  Code plugin-subagent naming. Under Codex, run the lenses sequentially in one
+  context using `agents/*.md` as role charters, and record
+  `dispatch_mode: single_context` in `run_manifest.json` instead of
+  `independent_subagents`.
 - **Retrieval** is optional and environment-dependent under either agent. Record
   the tools that actually returned evidence and mark unavailable evidence
   honestly — never invent citations.

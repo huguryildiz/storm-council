@@ -229,9 +229,10 @@ neither is hand-asserted by the model. After stage 6:
      }
    }
    ```
-   The renderer displays the posture list only when this field is present, and it
-   never infers posture from prose. It renders no numbers — any `score`/`scale_label`
-   field is ignored, so don't invent posture decimals.
+   The renderer displays the posture list only when this field is present with at
+   least three lenses, and it never infers posture from prose. It renders no
+   numbers — any `score`/`scale_label` field is ignored, so don't invent posture
+   decimals.
 2. **Verify + score** (pure stdlib — no network, no LLM, no API key):
 
    ```bash
@@ -308,8 +309,8 @@ Two interaction modes:
   one structured move each (support / challenge / qualification /
   request-for-evidence / reframing). Use when evidence is contested, trade-offs
   are significant, a recommendation is requested, or the topic involves policy,
-  finance, medicine, safety, research design, institutional decisions, or system
-  architecture.
+  finance, medicine, safety, security, research design, institutional decisions,
+  or system architecture.
 
 Council Mode runs on an **escalation budget**, not a flat cap (this replaces a
 fixed "~2 rounds, ~5 items" rule that made "no new high-impact contradiction"
@@ -578,8 +579,9 @@ source verification, and accountable human decision-making.
 
 **Make it a real gate, not just a caveat (optional, additive).** Stage 6 may add
 `high_stakes_assessment` to `06_quality_gate.json`: `is_high_stakes`, `domain`
-(the same policy/finance/medicine/safety/security/institutional/architecture
-set that triggers Council Mode in §6), a `recommendation_posture`
+(one of `policy`, `finance`, `medicine`, `safety`, `security`, `institutional`,
+`architecture`, or `other` — the set `verify.py` validates; §6 triggers that
+fall outside it, such as research design, map to `other`), a `recommendation_posture`
 (`full_recommendation` | `conditional_recommendation` |
 `abstain_pending_evidence` | `abstain_requires_expert_signoff`), and a required
 `rationale`. `verify.py` never classifies these fields itself — that is a

@@ -18,7 +18,9 @@ Storm Council separates artifact integrity from factual truth.
 - abstract-only sources cannot directly support strong claims;
 - comparative claims include scope fields such as metric, baseline, and dataset;
 - obvious overclaiming language is surfaced for review;
-- recommendations and next actions point back to evidence or conflict IDs.
+- recommendations and next actions point back to specific IDs (any claim
+  `C-###`, source `S-###`, contradiction `X-###`, or evidence `E-###`
+  reference counts).
 
 It computes `coverage_score`, `traceability_score`,
 `argument_support_score`, `contradiction_handling_score`,
@@ -125,7 +127,9 @@ is available, adapters are offline, or cache-only mode has no usable response.
 It must not be described as unchanged.
 
 Recheck can change the computed gate and can surface weakened claims when a
-source becomes retracted, superseded, corrected, unavailable, or not rechecked.
+source becomes retracted, superseded, corrected, or unavailable. `not_rechecked`
+never produces a weakened-claim entry — it is carried forward as unresolved
+uncertainty, not treated as a negative change.
 It does not rewrite claim text, evidence status, contradiction status, or
 recommendations. A human or a fresh Storm Council run must decide whether to
 update the analysis.

@@ -152,8 +152,8 @@ the synthesis avoids one-sided presentation.
 Recommendations are first-class claim types and decision options. The reviewer's
 `recommendation_support_score` measures whether options carry an explicit
 evidence-strength label and whether recommended actions reference specific
-findings (claim/conflict IDs). Recommendations that float free of evidence are
-flagged.
+findings (any `C-###`, `S-###`, `X-###`, or `E-###` ID). Recommendations that
+float free of evidence are flagged.
 
 ## Integrity and freshness artifacts
 
