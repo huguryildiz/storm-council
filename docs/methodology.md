@@ -71,8 +71,11 @@ examination. To avoid "agents talk forever", deliberation is bounded:
   contested, or low-confidence first);
 - each message is a single structured move — support, challenge, qualification,
   request-for-evidence, or reframing;
-- there is a hard cap on rounds (default 2) and items per perspective (default
-  5), and deliberation stops when no new high-impact contradiction appears.
+- deliberation runs on an **escalation budget**, not a flat cap: a baseline of
+  2 rounds / ~5 items per lens, extendable to a hard ceiling of 4 rounds / 10
+  items when a new high-impact contradiction keeps appearing (see `SKILL.md`
+  §6). It stops earlier — a "dry round" — as soon as no new high-impact
+  contradiction appears.
 
 ## 6. Source-mapped synthesis
 
@@ -88,8 +91,8 @@ Stage 6 is an independent, deterministic artifact reviewer. It audits citation i
 overconfident wording, missing perspectives, source-concentration bias,
 dependence on low-quality sources, contradictions hidden by the synthesis,
 unjustified recommendations, missing time sensitivity, and smuggled value
-judgements. It issues `PASS`, `PASS_WITH_CAVEATS`, `REVISE`, or
-`BLOCKED_PENDING_EVIDENCE`, with explicit scores. Because the verdict is computed
+judgements. It issues `STRUCTURAL_PASS`, `STRUCTURAL_PASS_WITH_CAVEATS`, `REVISE`,
+or `BLOCKED_PENDING_EVIDENCE`, with explicit scores. Because the verdict is computed
 rather than generated, the model does not hand-set the final quality gate.
 
 The deterministic verifier is intentionally limited: it checks structural and

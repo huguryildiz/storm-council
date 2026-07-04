@@ -77,7 +77,7 @@ language, and presence/shape/outcome of LLM-assisted or human evidence
 verdicts). It does **not** decide semantic entailment itself. It computes five
 scores (coverage, traceability, argument-support, contradiction-handling,
 recommendation-support), writes `06_quality_gate.json` with one verdict —
-`PASS` · `PASS_WITH_CAVEATS` · `REVISE` ·
+`STRUCTURAL_PASS` · `STRUCTURAL_PASS_WITH_CAVEATS` · `REVISE` ·
 `BLOCKED_PENDING_EVIDENCE` — and patches `report_data.json`.
 
 **Honesty rule:** the report's status banner may show a green / `PASS` state

@@ -32,13 +32,15 @@ The five research lens subagents in `agents/` (`academic`, `economist`,
 project. They reference no third-party content and carry no separate license
 beyond the Apache 2.0 license that covers this repository.
 
-## Synthetic data notice
+## Example runs notice
 
-The bundled university-timetabling example is produced by a **deterministic mock
-adapter**, not by live retrieval. It cites real, well-known works for realism and
-**one explicitly synthetic source (`S-010`)** used to exercise the review stage.
-Every artifact carries a banner saying so. Treat all example sources as
-illustrative and verify them independently before relying on anything.
+The two bundled example runs (`examples/network_flow_rl/`, `examples/ai_jobs_policy/`)
+were produced with live retrieval tools, not a mock adapter — check each run's
+`run_manifest.json` for the `retrieval_tools_used` it actually recorded. They are
+still illustrative of the workflow's *output shape*, not a guarantee that any
+individual claim is currently accurate: sources age, and a quality-gate verdict
+of `REVISE` or `STRUCTURAL_PASS_WITH_CAVEATS` (see each run's `06_quality_gate.json`)
+means open issues remain by design. Verify anything you rely on independently.
 
 ## Dependencies
 

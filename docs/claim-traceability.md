@@ -7,7 +7,7 @@ back to its evidence, or is clearly marked as lacking it.
 
 Each claim has a stable `claim_id` of the form `C-001`. Claims never reference
 sources or other claims by prose — only by ID. This makes the whole graph
-machine-checkable (`validators.link_errors`).
+machine-checkable — enforced by `scripts/verify.py`'s link-integrity pass.
 
 ## Source IDs
 
@@ -25,6 +25,7 @@ Each source has a stable `source_id` of the form `S-001` and a `source_type`
 | `partially_supported` | Some support; gaps remain |
 | `unsupported` | Asserted without evidence (must be labelled) |
 | `contested` | Sources or perspectives conflict |
+| `source_needed_hypothesis` | A potentially useful idea flagged as awaiting a source — distinct from `unsupported` |
 
 A `supported` fact or inference **must** cite at least one source — enforced in
 the schema, re-checked by the reviewer.
@@ -135,8 +136,10 @@ comparative, quantitative, or safety-critical claims. It should be treated as
 
 `confidence` is a 0.0–1.0 subjective strength of belief. It is intentionally
 distinct from evidence status: a high-confidence *forecast* is still a forecast.
-The reviewer flags `confidence >= 0.8` on anything not `supported` as possible
-overconfidence.
+`scripts/verify.py` flags a `supported` claim with `confidence >= 0.85` as
+possible overconfidence when it contains overclaiming language and has no
+evidence locator — the opposite direction from "unsupported with high
+confidence," and only when overclaiming language is actually present.
 
 ## Counter-evidence
 

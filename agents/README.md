@@ -25,7 +25,7 @@ Every lens returns 3–6 structured claims in the Storm Council claim shape:
 {
   "claim_id": "C-001",
   "claim_type": "fact | inference | forecast | assumption | recommendation",
-  "evidence_status": "supported | partially_supported | unsupported | contested",
+  "evidence_status": "supported | partially_supported | unsupported | contested | source_needed_hypothesis",
   "confidence": 0.85,
   "source_ids": ["S-001"],
   "counterevidence_ids": [],
@@ -55,7 +55,7 @@ Lenses cross-examine one another's claims. After an initial research pass, selec
 | `request_for_evidence` | The claim is unverified and needs a specific source type |
 | `reframing` | The claim frames the question in a way that obscures a more important issue |
 
-Council Mode runs at most **2 cross-examination rounds** and surfaces a new contradiction only when it is high-impact. Lenses do not loop indefinitely.
+Council Mode runs on an **escalation budget**, not a flat cap: a baseline of 2 cross-examination rounds / ~5 items per lens, extendable to a hard ceiling of 4 rounds / 10 items when a new high-impact contradiction keeps appearing. It stops as soon as no new high-impact contradiction appears. Lenses do not loop indefinitely.
 
 Use Council Mode automatically for: contested evidence, policy, finance, medicine, safety, security, institutional decisions.
 

@@ -64,9 +64,12 @@ are carried into the final brief.
 ## 🚫 What It Does Not Do
 
 Storm Council is not a truth engine, guaranteed fact-checker, autonomous
-decision-maker, hosted SaaS product, MCP server, or multi-model consensus system.
-The verifier checks artifact integrity and deterministic guardrails; it does not
-prove that a recommendation is objectively true.
+decision-maker, or multi-model consensus system. The core skill is not itself an
+MCP server; optional MCP-bridge apps exist for ChatGPT and Claude Desktop (see
+[`docs/chatgpt-mcp-mvp.md`](docs/chatgpt-mcp-mvp.md),
+[`docs/claude-desktop-mcp-mvp.md`](docs/claude-desktop-mcp-mvp.md)). The verifier
+checks artifact integrity and deterministic guardrails; it does not prove that a
+recommendation is objectively true.
 
 ## ⚡ Quickstart
 
@@ -118,8 +121,8 @@ rate limits, never gate the workflow. Never commit secrets.
 
 | Example | Claims | Sources | Evidence | Contradictions | Gate |
 | --- | ---: | ---: | ---: | ---: | --- |
-| [`network_flow_rl`](examples/network_flow_rl/) | 28 | 9 | 20 records / 48 verdicts | 8 | `PASS_WITH_CAVEATS` |
-| [`ai_jobs_policy`](examples/ai_jobs_policy/) | 26 | 12 | 26 records / 43 verdicts | 8 | `PASS_WITH_CAVEATS` |
+| [`network_flow_rl`](examples/network_flow_rl/) | 28 | 9 | 20 records / 48 verdicts | 8 | `REVISE` |
+| [`ai_jobs_policy`](examples/ai_jobs_policy/) | 26 | 12 | 26 records / 43 verdicts | 8 | `STRUCTURAL_PASS_WITH_CAVEATS` |
 
 Render an example:
 
@@ -136,8 +139,9 @@ synthesis, argument map, decision brief, quality gate, `report_data.json`, and
 `storm_council_report.html`.
 
 Optional files include `run_manifest.json`, `decision_tripwires.json`,
-`metadata_verification.jsonl`, `source_versions.jsonl`, `retrieval_log.jsonl`,
-`provenance_manifest.json`, `refresh_diff.json`, and `refresh_report.md`.
+`decision_criticality.json`, `metadata_verification.jsonl`, `source_versions.jsonl`,
+`retrieval_log.jsonl`, `provenance_manifest.json`, `refresh_diff.json`, and
+`refresh_report.md`.
 
 See [`docs/output-bundle.md`](docs/output-bundle.md).
 
@@ -169,6 +173,9 @@ metadata (the outcome of the full-text acquisition ladder in
 | `scripts/metadata_adapters.py` | Publication identity adapters |
 | `scripts/render_report.py`, `scripts/report/` | HTML renderer |
 | `scripts/ablation.py`, `benchmarks/ablation/` | Honesty benchmark (bare vs. search vs. full workflow) |
+| `scripts/storm_council.py`, `./storm-council` | CLI: scaffold a run, or an illustrative OpenAI-backed draft |
+| `api/`, `apps/chatgpt/`, `apps/claude-desktop/` | Vercel-hosted MCP servers for ChatGPT / Claude Desktop |
+| `.codex-plugin/` | Codex plugin manifest |
 | `tests/` | Offline regression suite |
 
 See [`docs/architecture.md`](docs/architecture.md).

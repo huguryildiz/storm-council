@@ -41,8 +41,8 @@ numbers alone hide.
 
 Both example bundles carry the same defect class: the paper resolves (DOI,
 title, content all correct) but the **author list stored in
-`03_source_registry.csv` is wrong** — S-001/Teal in network_flow_rl (9 claims
-affected) and S-006/IMF note in ai_jobs_policy (9 claims affected, plus a
+`03_source_registry.csv` is wrong** — S-001/Teal in network_flow_rl (11 claims
+affected) and S-006/IMF note in ai_jobs_policy (10 claims affected, plus a
 transliterated author name on S-011). This is precisely the failure the
 SKILL.md §7.1 Semantic Scholar × OpenAlex metadata double-check targets; these
 bundles predate that rule.

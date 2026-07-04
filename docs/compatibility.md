@@ -42,3 +42,8 @@ executables`, so validate it in your own environment before relying on it.
 
 Treat MCP retrieval as optional throughout. Runs must record the retrieval tools
 actually used rather than assume every configured MCP was available.
+
+This section covers retrieval MCP servers only. Storm Council also ships its
+*own* MCP servers (exposing the workflow itself to ChatGPT and Claude Desktop) —
+see [`docs/chatgpt-mcp-mvp.md`](chatgpt-mcp-mvp.md) and
+[`docs/claude-desktop-mcp-mvp.md`](claude-desktop-mcp-mvp.md).

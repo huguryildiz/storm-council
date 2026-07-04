@@ -45,7 +45,7 @@ quality in the source record.
 - Produce 3–6 claims about the question from your lens.
 - For each claim, use the Storm Council claim shape: `claim_id` (e.g. `C-001`),
   `claim_type` (fact | inference | forecast | assumption | recommendation),
-  `evidence_status` (supported | partially_supported | unsupported | contested),
+  `evidence_status` (supported | partially_supported | unsupported | contested | source_needed_hypothesis),
   `claim_strength`, `confidence` (0.0–1.0), `source_ids` (e.g. `S-001`),
   `evidence_ids`, `content_verification`, `support_scope`, `counterevidence_ids`,
   and `limitations`. See `skills/storm-council/templates/claim_record.json`.

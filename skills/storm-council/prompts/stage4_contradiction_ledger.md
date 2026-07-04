@@ -34,7 +34,8 @@ For every genuine conflict, write a record:
 - `why_it_matters` — why this disagreement affects the decision.
 - `evidence_balance` — `supports_a` | `supports_b` | `mixed` | `insufficient`.
 - `resolution_status` — `open` | `leaning` | `resolved` | `partially_resolved` |
-  `unresolvable_now`.
+  `unresolvable_now` | `unresolved`. An honest `unresolved` is a valid outcome —
+  use it, not `open`, when the contradiction is simply not settled.
 - `resolution` — required when status is `resolved`/`partially_resolved`. Give
   `basis` (`evidence` | `deliberation` | `concession` | `none`), the
   `evidence_ids` (`E-###`) and/or `move_ids` (`M-###`) that settled it, and a
@@ -90,7 +91,8 @@ For every genuine conflict, write a record:
       designing a pilot for a claim that would not change the decision is
       inconsistent (`verify.py` flags this).
   - **Never invent value-of-information numbers.** Do not add `evsi`, `evpi`,
-    `expected_value`, `probability`, `prior`, `utility`, `payoff`, or any numeric
+    `evppi`, `enbs`, `expected_value`, `probability`, `prior`, `utility`,
+    `payoff`, or any numeric
     decision-value field — Storm Council has no decision model, utility function, or
     probability elicitation, so such a number would be a fabricated statistic. Use
     the ordinal enums only. This applies inside `pilot_design` too.
@@ -119,11 +121,14 @@ exactly one structured move — **support**, **challenge**, **qualification**,
 **request_for_evidence**, or **reframing**. Challenges should ask whether the
 cited passage actually entails the atomic claim and whether the claim preserves
 source scope. Each move carries a stable `move_id` (`M-001`, `M-002`, …) and
-must state its **`effect`** — what it changed — using
+should record its **`effect`** — what it changed — using
 [`../templates/deliberation_move.json`](../templates/deliberation_move.json):
 `change_type` ∈ `none` | `confidence_delta` | `status_change` | `scope_narrowed`
 | `withdrawn`, the `field` it moved, `before`/`after` values, and the `resolves`
-list of `X-###` it (partially) settles. A move with no real consequence uses
+list of `X-###` it (partially) settles. Only `disposition`, `disputed_evidence`,
+and `responds_to` are checked by `verify.py`; the `effect` shape itself is not
+validated, so record it for the human trail rather than to pass a check. A move
+with no real consequence uses
 `change_type: none`. When a move settles a contradiction, cite that `move_id`
 in the contradiction's `resolution.move_ids`. Run on an **escalation budget**:
 baseline 2 rounds / ≤5 items per lens; extend by one round (up to a hard

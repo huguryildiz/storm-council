@@ -49,8 +49,8 @@ separate claims (`C-001`, `C-002`, …) so each can be verified independently.
 Every claim is a structured record:
 
 - `claim_id` — stable, e.g. `C-001`.
-- `lens` — which lens produced it.
-- `statement` — one sentence.
+- `perspective` — which lens produced it.
+- `claim_text` — one sentence.
 - `claim_type` — `fact` | `inference` | `forecast` | `assumption` |
   `recommendation`. Keep these distinct; never present a forecast or value
   judgement as a fact.
@@ -58,7 +58,8 @@ Every claim is a structured record:
   `recommendation`. Comparative, causal, and quantitative claims carry a higher
   evidence bar (see below).
 - `evidence_status` — `supported` | `partially_supported` | `unsupported` |
-  `contested`.
+  `contested` | `source_needed_hypothesis` (a flagged, potentially useful idea
+  awaiting a source — distinct from `unsupported`).
 - `confidence` — 0.0–1.0. This is the lens's subjective strength of belief, **not
   a calibrated probability** — nothing back-tests it, so never present the digits
   as if they were.
@@ -95,7 +96,8 @@ Every claim is a structured record:
   `time_horizon`, `deployment_context` (`deployment`/`simulation`), and
   `limitations`. **Comparative claims must fill `metric`, `comparison_baseline`,
   and `dataset_or_benchmark`.**
-- `counterevidence_ids` — sources or claim IDs that cut against it.
+- `counterevidence_ids` — claim IDs (`C-###`) only, that cut against it. Do not
+  put source IDs here — the verifier checks each entry against known claim IDs.
 - `limitations` — what would weaken or overturn the claim.
 
 Write claims to `03_claims.jsonl` (one JSON object per line).

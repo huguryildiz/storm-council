@@ -1,9 +1,11 @@
 # Claude Desktop MCP MVP
 
 Claude Desktop (unlike Claude Code) has no native skill/subagent mechanism, so
-it needs the same kind of MCP bridge that ChatGPT uses. This is a fork of
-`apps/chatgpt/server/server.py`: identical tool surface and storage-artifact
-logic, only the transport differs — Claude Desktop launches local MCP servers
+it needs the same kind of MCP bridge that ChatGPT uses. This wraps
+`apps/chatgpt/server/server.py`: it imports and reuses the same
+`StormCouncilMcpService`/`handle_mcp_request`, so the tool surface and
+storage-artifact logic can't silently drift apart — only the transport
+differs. Claude Desktop launches local MCP servers
 as a subprocess and speaks newline-delimited JSON-RPC over stdin/stdout,
 instead of MCP-over-HTTP.
 

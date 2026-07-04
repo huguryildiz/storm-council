@@ -1,8 +1,12 @@
 # Architecture
 
-Storm Council is a Claude Code plugin, not a standalone service. The repository
-contains prompt/runbook instructions, lens subagent instructions, artifact
-templates, deterministic verification utilities, and an HTML renderer.
+Storm Council's core workflow is a Claude Code plugin, not a standalone service.
+The repository contains prompt/runbook instructions, lens subagent instructions,
+artifact templates, deterministic verification utilities, and an HTML renderer.
+It also ships a `storm_council.py` CLI and optional Vercel-hosted MCP-bridge
+servers for ChatGPT and Claude Desktop (`api/`, `apps/chatgpt/`, `apps/claude-desktop/`)
+— those are separate delivery surfaces around the same core artifacts, not part
+of the Claude Code plugin skill itself.
 
 ## Runtime Model
 
@@ -31,6 +35,8 @@ User input
 | Provenance seal | `scripts/verify.py --seal`, `--check-seal` | Graded output directory | `provenance_manifest.json` and PASS/ALTERED check output | Refuses to seal without `06_quality_gate.json`; unsigned manifests are not authenticity proof | Implemented |
 | Recheck/refresh | `scripts/verify.py --recheck` | Finished output directory | `refresh_diff.json`, `refresh_report.md`, refreshed gate, reseal on `--write` | Offline mode reports `not_rechecked`; no automatic claim edits | Implemented |
 | Rendering | `scripts/render_report.py`, `scripts/report/` | `report_data.json` plus nearby artifacts | `storm_council_report.html` or layer-specific HTML | Invalid input JSON/path raises Python/CLI error | Implemented |
+| CLI entrypoint | `scripts/storm_council.py`, `./storm-council` | Decision question, optional `--provider openai` | Scaffolded (or OpenAI-drafted illustrative) output directory | OpenAI path never marks `status.level: PASS` | Implemented |
+| MCP bridges | `api/`, `apps/chatgpt/server/`, `apps/claude-desktop/server/` | MCP tool calls | Storm Council runs created/read over MCP | Same artifact/verifier guarantees as the CLI path | Implemented, opt-in deployment |
 
 ## Role Model
 

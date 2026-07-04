@@ -44,6 +44,7 @@
   },
   "scope_risk_flags": [],
   "counterevidence_ids": ["C-011"],
+  "limitations": [],
   "decision_criticality": {
     "criticality": "pivotal|contributing|peripheral",
     "flips_recommendation": false,

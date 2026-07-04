@@ -31,8 +31,10 @@ few, short. If I have already supplied an answer, do not re-ask it.
    state `direction` as `strengthens`, `weakens`, or `invalidates`, and keep
    `reversal_cost` to `low`, `medium`, or `high`. Use `manual_watch` unless the
    monitoring source is a real `S-###` or DOI that metadata adapters can later
-   re-check for retraction/supersession. Do not invent numeric thresholds,
-   probabilities, percentages, schedules, polling, or alerts.
+   re-check for retraction/supersession. Set `refresh_cadence` as a short free-text
+   note on how often a human (or a `--recheck` run) should revisit this tripwire —
+   not a schedule the tool enforces on its own. Do not invent numeric thresholds,
+   probabilities, percentages, polling, or alerts.
 6. **Known uncertainties.** What is already known to be unknown going in?
 
 Then write `01_decision_frame.md` covering: the decision question, why it

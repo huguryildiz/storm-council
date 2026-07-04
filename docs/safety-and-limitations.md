@@ -13,16 +13,18 @@ but it cannot guarantee a model did not invent a plausible-looking source.
 ## Retrieval quality risk
 
 If a retrieval adapter returns weak, outdated, or biased material, the
-downstream claims inherit those flaws. The reviewer flags low-credibility
-sources and source concentration, but garbage in still degrades the output.
+downstream claims inherit those flaws. The reviewer deterministically flags
+low-credibility sources; source concentration is only a qualitative question
+posed to the stage-6 review, not a guaranteed, deterministically-computed check.
+Garbage in still degrades the output.
 Configured MCP servers are optional runtime dependencies; a run should record
 which retrieval tools actually returned evidence.
 
 ## Source bias
 
 Over-reliance on a single publisher, venue, or viewpoint skews conclusions. The
-review stage reports the dominant source type and flags supported claims that
-lean on low-credibility sources.
+review stage asks whether one lens's voice dominated and flags supported claims
+that lean on low-credibility sources.
 
 ## False consensus
 
@@ -42,8 +44,9 @@ correct.
 
 ## Over-automation risk
 
-Scores are heuristic decision-support, not ground truth. A `PASS` means the
-artifacts cleared the integrity checks — not that the recommendation is correct.
+Scores are heuristic decision-support, not ground truth. A `STRUCTURAL_PASS`
+means the artifacts cleared the integrity checks — not that the recommendation
+is correct.
 Do not wire the quality gate to an automated action without human review.
 
 ## Domain-expert review

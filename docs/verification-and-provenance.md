@@ -23,7 +23,12 @@ Storm Council separates artifact integrity from factual truth.
 It computes `coverage_score`, `traceability_score`,
 `argument_support_score`, `contradiction_handling_score`,
 `recommendation_support_score`, `argument_support_status`, and a status:
-`PASS`, `PASS_WITH_CAVEATS`, `REVISE`, or `BLOCKED_PENDING_EVIDENCE`.
+`STRUCTURAL_PASS`, `STRUCTURAL_PASS_WITH_CAVEATS`, `REVISE`, or
+`BLOCKED_PENDING_EVIDENCE`. It always pairs the status with
+`epistemic_validity: "not_established"` — the `STRUCTURAL_` prefix and this
+paired field both exist to keep the gate from reading as a semantic "this
+recommendation is true" verdict; it only ever certifies artifact structure and
+integrity.
 
 It also reports an advisory-only `full_text_coverage` block — per-tier counts
 of sources and support packets (`full_text` / `abstract_only` /

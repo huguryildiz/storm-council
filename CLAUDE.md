@@ -18,12 +18,17 @@ scripts/verify.py                      # deterministic quality-gate scorer, seal
 scripts/metadata_adapters.py           # opt-in publication-identity adapters (stdlib, cache-backed network)
 scripts/render_report.py               # thin re-export shim; CLI + build() delegate to scripts/report/
 scripts/report/                        # HTML renderer package (components/, layers/, styles.css — pure stdlib)
+scripts/storm_council.py               # CLI entrypoint (also `./storm-council` wrapper): scaffold a run, or
+                                        # `run --provider openai` for an illustrative OpenAI-backed draft
 scripts/benchmark.py                   # verifier benchmark harness over tests/fixtures/benchmark/
 scripts/ablation.py                    # ablation-benchmark aggregator (pure stdlib; counts audit records)
 examples/                              # full example runs (network_flow_rl, ai_jobs_policy)
 benchmarks/ablation/                   # bare vs. search_lite vs. storm_council honesty benchmark (PROTOCOL.md, runs/, FINDINGS.md)
 tests/                                 # offline regression suite (unittest baseline; pytest optional)
 docs/                                  # methodology, safety-and-limitations, claim-traceability
+api/, apps/chatgpt/, apps/claude-desktop/  # Vercel-hosted MCP servers exposing Storm Council to ChatGPT and
+                                        # Claude Desktop (see docs/chatgpt-mcp-mvp.md, docs/claude-desktop-mcp-mvp.md)
+.codex-plugin/                         # Codex plugin manifest — repo is also a Codex plugin (docs/using-with-codex.md)
 .claude-plugin/plugin.json             # plugin manifest
 ```
 
@@ -56,6 +61,14 @@ source" rule — plus strict `T-###` tripwire-format validation. It does **not**
 regex-validate the literal `S-/C-/X-/E-/M-###` string shape of the other IDs.
 
 ## Running the scripts
+
+```bash
+# Scaffold a new run (no LLM call; creates the artifact skeleton under out/):
+./storm-council "QUESTION"
+
+# Or generate an illustrative OpenAI-backed draft (marked ILLUSTRATIVE, never PASS):
+./storm-council run "QUESTION" --provider openai
+```
 
 ```bash
 # Score and write the quality gate (after stage 6):
