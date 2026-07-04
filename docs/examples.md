@@ -38,6 +38,15 @@ verdicts · 8 explicit contradictions. Its recommendation: neither a blanket aut
 adjustment, but a targeted transition compact — `STRUCTURAL_PASS_WITH_CAVEATS`,
 with the disagreements kept on the record.
 
+## A note on the committed seals
+
+Both bundles include a `provenance_manifest.json`, but their gate/report files
+were regenerated after sealing (the verdict-rename release), so
+`verify.py --check-seal` currently reports `ALTERED` for both — expected for
+these snapshots, and itself a live demonstration of what the seal detects. See
+the sealing caveat in
+[`verification-and-provenance.md`](verification-and-provenance.md).
+
 ## What to read, in order (either example)
 
 1. `05_decision_brief.md` — the one-page answer.

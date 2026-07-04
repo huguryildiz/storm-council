@@ -11,7 +11,7 @@ The five lenses are the default; optional domain-specific lens packs (medicine, 
 
 ```text
 skills/storm-council/SKILL.md          # the skill definition (source of truth for the workflow)
-skills/storm-council/prompts/          # stage1–stage6 prompt templates
+skills/storm-council/prompts/          # stage1–stage6 prompt templates (+ stage_content_verification.md, the 3b passage support audit)
 skills/storm-council/templates/        # JSON/MD record templates for stage artifacts
 agents/                                # five lens subagents: academic, economist, historian, practitioner, skeptic
 scripts/verify.py                      # deterministic quality-gate scorer, seal, recheck (pure stdlib)
