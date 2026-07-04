@@ -44,6 +44,15 @@ SAFE_ARTIFACT_RE = re.compile(
 )
 
 
+def default_storage_root(root: Path = ROOT) -> Path:
+    configured = os.environ.get("STORM_COUNCIL_RUN_ROOT")
+    if configured:
+        return Path(configured)
+    if os.environ.get("VERCEL"):
+        return Path("/tmp/storm-council-runs")
+    return root / "apps/chatgpt/server/storage"
+
+
 def _content_text(text: str) -> list[dict]:
     return [{"type": "text", "text": text}]
 
@@ -330,6 +339,8 @@ def handle_mcp_request(payload: dict, service: StormCouncilMcpService) -> dict:
 
 class StormMcpHandler(BaseHTTPRequestHandler):
     service: StormCouncilMcpService
+    mcp_paths = frozenset({"/mcp", "/api/mcp"})
+    health_paths = frozenset({"/health", "/api/health"})
 
     def _send_json(self, status: int, payload: dict) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -349,7 +360,7 @@ class StormMcpHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
-        if parsed.path == "/health":
+        if parsed.path in self.health_paths:
             self._send_json(200, {"ok": True, "service": "storm-council-mcp"})
             return
         match = re.fullmatch(r"/runs/([a-z0-9][a-z0-9-]{0,80})/storm_council_report\.html", parsed.path)
@@ -370,7 +381,7 @@ class StormMcpHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
-        if parsed.path != "/mcp":
+        if parsed.path not in self.mcp_paths:
             self._send_json(404, {"error": "not found"})
             return
         try:
@@ -404,7 +415,7 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--storage-root",
         type=Path,
-        default=Path(os.environ.get("STORM_COUNCIL_RUN_ROOT", ROOT / "apps/chatgpt/server/storage")),
+        default=default_storage_root(ROOT),
     )
     args = parser.parse_args(argv)
     server = build_server(args.host, args.port, args.storage_root)

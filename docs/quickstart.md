@@ -75,6 +75,18 @@ python3 apps/chatgpt/server/server.py --host 127.0.0.1 --port 8765
 Expose `/mcp` through HTTPS before connecting it from ChatGPT Developer Mode. See
 [`docs/chatgpt-mcp-mvp.md`](chatgpt-mcp-mvp.md).
 
+For a Vercel beta deploy, use the included `api/mcp.py` function:
+
+```bash
+vercel
+```
+
+Then connect ChatGPT Developer Mode to:
+
+```text
+https://<project>.vercel.app/api/mcp
+```
+
 ## Verify and Render
 
 ```bash

@@ -20,6 +20,39 @@ For ChatGPT Developer Mode, expose that local endpoint through a secure tunnel
 or deploy it behind HTTPS, then use the public `/mcp` URL when creating the
 connector.
 
+## Vercel Beta Deploy
+
+Storm Council also includes a Vercel Python Function entrypoint:
+
+```text
+api/mcp.py
+```
+
+Deploy from the repository root:
+
+```bash
+vercel
+vercel --prod
+```
+
+The deployed MCP endpoint is:
+
+```text
+https://<project>.vercel.app/api/mcp
+```
+
+Health check:
+
+```text
+https://<project>.vercel.app/api/health
+```
+
+The Vercel beta path uses `STORM_COUNCIL_RUN_ROOT` when set. Without that env
+var, Vercel runs store temporary artifacts under `/tmp/storm-council-runs`.
+That is acceptable for smoke tests and Developer Mode trials, but it is not
+durable user storage. A public ChatGPT App needs persistent per-user storage
+such as Blob/Postgres plus auth/user isolation.
+
 ## Tools
 
 - `create_storm_council_run` - creates a scaffold bundle for a decision question.
