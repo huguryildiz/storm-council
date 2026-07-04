@@ -27,7 +27,7 @@ auditable.
 
 ## Current results
 
-Measured on 2026-07-02 with `python3 scripts/benchmark.py`:
+Measured on 2026-07-04 with `python3 scripts/benchmark.py`:
 
 | Metric | Result | Meaning |
 | --- | ---: | --- |
@@ -41,6 +41,12 @@ Measured on 2026-07-02 with `python3 scripts/benchmark.py`:
 | Passage quote integrity | 1/1 (100.0%) | A support packet whose quote is absent from local source material was caught. |
 | Metadata-only not passage-checked | 1/1 (100.0%) | DOI metadata without a support packet stayed `not_checked`. |
 | Contradiction carry-through | 1/1 (100.0%) | An unresolved contradiction stayed visible in the verifier output. |
+
+The `clean-passage-entails` fixture is labelled with expected verdict
+`STRUCTURAL_PASS`, but the current verifier returns
+`STRUCTURAL_PASS_WITH_CAVEATS` because its `full_text` support packet stores only
+a snippet-length passage. The benchmark still counts the passage-entailment
+check as detected; this is an advisory caveat, not a hard false block.
 
 ## Covered cases
 
@@ -59,7 +65,7 @@ Measured on 2026-07-02 with `python3 scripts/benchmark.py`:
 | `missing-locator` | `REVISE` | `missing_locator` |
 | `contradiction-carry-through` | `STRUCTURAL_PASS_WITH_CAVEATS` | `contradiction_carry_through` |
 | `metadata-only-real-doi` | `STRUCTURAL_PASS` | `metadata_only_real_doi` |
-| `clean-passage-entails` | `STRUCTURAL_PASS` | `clean_passage_entails` |
+| `clean-passage-entails` | `STRUCTURAL_PASS` (actual current run: `STRUCTURAL_PASS_WITH_CAVEATS`) | `clean_passage_entails` |
 | `quote-not-in-source` | `REVISE` | `quote_not_in_source` |
 | `abstract-only-overclaim` | `REVISE` | `abstract_only_overclaim` |
 | `real-paper-wrong-claim` | `REVISE` | `real_paper_wrong_claim_packet` |

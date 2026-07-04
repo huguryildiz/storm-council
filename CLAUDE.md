@@ -139,7 +139,7 @@ Prefer `/opt/homebrew/bin/python3.12`. Never use `/opt/anaconda3/bin/python3` (R
 ## Two interaction modes
 
 - **Hub-and-Spoke** — lenses research independently, assembled centrally. Use for narrow / low-stakes questions.
-- **Council Mode** — lenses cross-examine each other's claims on an escalation budget (baseline 2 rounds / ~5 items per lens, extendable to a hard ceiling of 4 rounds / 10 items — see `SKILL.md` §6). Auto-select for contested evidence, policy, finance, medicine, safety, security, institutional decisions.
+- **Council Mode** — lenses cross-examine each other's claims on an escalation budget (baseline 2 rounds / ~5 items per lens, extendable to a hard ceiling of 4 rounds / 10 items — see `SKILL.md` §6). Auto-select when evidence is contested, trade-offs are significant, a recommendation is requested, or the topic involves policy, finance, medicine, safety, security, research design, institutional decisions, or system architecture.
 
 These two modes sit inside a broader **three-tier work mode** (`SKILL.md` §6,
 "Three work tiers"): Quick Scan (lightweight, Hub-and-Spoke only), Evidence Review

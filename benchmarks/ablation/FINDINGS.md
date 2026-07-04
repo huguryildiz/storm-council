@@ -50,7 +50,9 @@ bundles predate that rule.
 **Correction applied (2026-07-03).** Author lists were re-verified against
 Crossref, Semantic Scholar, and OpenAlex, then fixed in each bundle's
 `03_source_registry.csv`, `03_sources.bib`, and (where present)
-`03_evidence_plan.md`, and the reports were re-rendered and re-sealed:
+`03_evidence_plan.md`, and the reports were re-rendered. The committed example
+seals are not currently intact; see `docs/examples.md` for the current
+`--check-seal` caveat.
 
 - **S-001 / Teal** → Zhiying Xu; Francis Y. Yan; Rachee Singh; Justin T. Chiu;
   Alexander M. Rush; Minlan Yu (was an unrelated 12-name list).

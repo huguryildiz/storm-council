@@ -57,7 +57,10 @@ Lenses cross-examine one another's claims. After an initial research pass, selec
 
 Council Mode runs on an **escalation budget**, not a flat cap: a baseline of 2 cross-examination rounds / ~5 items per lens, extendable to a hard ceiling of 4 rounds / 10 items when a new high-impact contradiction keeps appearing. It stops as soon as no new high-impact contradiction appears. Lenses do not loop indefinitely.
 
-Use Council Mode automatically for: contested evidence, policy, finance, medicine, safety, security, institutional decisions.
+Use Council Mode automatically when evidence is contested, trade-offs are
+significant, a recommendation is requested, or the topic involves policy,
+finance, medicine, safety, security, research design, institutional decisions,
+or system architecture.
 
 ## Subagent invocation
 

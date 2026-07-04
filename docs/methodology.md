@@ -27,9 +27,11 @@ Lenses are configuration, not fixed roles.
 
 Stage 3 records claims as structured data with an explicit `claim_type`
 (fact / inference / forecast / assumption / recommendation) and `evidence_status`
-(supported / partially_supported / unsupported / contested). Facts must cite a
-stable source ID; unsupported claims are labelled, never silently upgraded into
-conclusions. Negative evidence and *absence* of evidence are recorded explicitly.
+(supported / partially_supported / unsupported / contested /
+source_needed_hypothesis). Facts must cite a stable source ID; unsupported
+claims are labelled, never silently upgraded into conclusions. Negative evidence,
+run-scoped hypotheses still awaiting sources, and *absence* of evidence are
+recorded explicitly.
 
 Stage 3 also separates **publication identity** from **claim-to-source
 entailment**. A paper can exist and be topically relevant without supporting a

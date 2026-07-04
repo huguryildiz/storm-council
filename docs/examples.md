@@ -41,10 +41,11 @@ with the disagreements kept on the record.
 ## A note on the committed seals
 
 Both bundles include a `provenance_manifest.json`, but their gate/report files
-were regenerated after sealing (the verdict-rename release), so
-`verify.py --check-seal` currently reports `ALTERED` for both — expected for
-these snapshots, and itself a live demonstration of what the seal detects. See
-the sealing caveat in
+were regenerated after sealing (the verdict-rename release), and
+`network_flow_rl/03_source_registry.csv` was later corrected for the S-001 author
+list without resealing. `verify.py --check-seal` currently reports `ALTERED` for
+both snapshots — expected for these committed examples, and itself a live
+demonstration of what the seal detects. See the sealing caveat in
 [`verification-and-provenance.md`](verification-and-provenance.md).
 
 ## What to read, in order (either example)

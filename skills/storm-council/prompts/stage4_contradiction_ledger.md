@@ -114,9 +114,10 @@ Write the human-readable ledger to `04_contradiction_ledger.md` and the records
 to `04_contradictions.json`.
 
 **Council Mode** (use when evidence is contested, trade-offs are significant, a
-recommendation is requested, or the topic is policy/finance/medicine/safety/
-research-design/institutional/architecture): cross-examine the selected
-conflicts. Each lens responds to a targeted `claim_id` or `evidence_id` with
+recommendation is requested, or the topic involves policy, finance, medicine,
+safety, security, research design, institutional decisions, or system
+architecture): cross-examine the selected conflicts. Each lens responds to a
+targeted `claim_id` or `evidence_id` with
 exactly one structured move — **support**, **challenge**, **qualification**,
 **request_for_evidence**, or **reframing**. Challenges should ask whether the
 cited passage actually entails the atomic claim and whether the claim preserves

@@ -88,10 +88,11 @@ computed, not negotiated.
 
 ## Real high-stakes gate (optional, additive)
 
-If the topic falls in the domains that trigger Council Mode (policy, finance,
-medicine, safety, security, institutional decisions, system architecture),
-add `high_stakes_assessment` to `06_quality_gate.json` by hand (verify.py
-never authors it, only validates it):
+If the topic is high stakes under the quality-gate domain enum (policy, finance,
+medicine, safety, security, institutional decisions, system architecture, or
+another domain that should be recorded as `other`), add
+`high_stakes_assessment` to `06_quality_gate.json` by hand (verify.py never
+authors it, only validates it):
 
 - `is_high_stakes` — your honest classification, true/false.
 - `domain` — one of `medicine|policy|finance|safety|security|institutional|architecture|other`.
