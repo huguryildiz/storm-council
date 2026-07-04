@@ -44,13 +44,13 @@ SAFE_ARTIFACT_RE = re.compile(
 )
 
 
-def default_storage_root(root: Path = ROOT) -> Path:
+def default_storage_root(root: Path = ROOT, default_subdir: str = "apps/chatgpt/server/storage") -> Path:
     configured = os.environ.get("STORM_COUNCIL_RUN_ROOT")
     if configured:
         return Path(configured)
     if os.environ.get("VERCEL"):
         return Path("/tmp/storm-council-runs")
-    return root / "apps/chatgpt/server/storage"
+    return root / default_subdir
 
 
 def _content_text(text: str) -> list[dict]:

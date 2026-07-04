@@ -25,6 +25,7 @@ site/
 # Workflow output
 /out/
 apps/chatgpt/server/storage/
+apps/claude-desktop/server/storage/
 *.local.*
 
 # Ablation-audit byproduct: full-text PDFs fetched by auditor agents

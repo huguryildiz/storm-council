@@ -47,6 +47,13 @@ Health check:
 https://<project>.vercel.app/api/health
 ```
 
+Live instance (Vercel beta trial):
+
+```text
+https://storm-council.vercel.app/api/mcp
+https://storm-council.vercel.app/api/health
+```
+
 The Vercel beta path uses `STORM_COUNCIL_RUN_ROOT` when set. Without that env
 var, Vercel runs store temporary artifacts under `/tmp/storm-council-runs`.
 That is acceptable for smoke tests and Developer Mode trials, but it is not
