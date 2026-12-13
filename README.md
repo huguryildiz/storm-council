@@ -233,6 +233,12 @@ Prefer `/opt/homebrew/bin/python3.12`; avoid the Anaconda `x86_64` `python3`,
 which runs under Rosetta and is silently slow. `pytest` is only required for the
 `python3 -m pytest tests/` path.
 
+## Citation
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25146660.svg)](https://doi.org/10.5281/zenodo.25146660)
+
+Cite the [13 December 2026 snapshot](https://doi.org/10.5281/zenodo.25146661) to identify this exact archive. The [project DOI](https://doi.org/10.5281/zenodo.25146660) covers all versions.
+
 ## 🧬 Lineage and License
 
 Storm Council is independently developed and is inspired in part by
