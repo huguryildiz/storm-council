@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the software and the release or commit you used."
 type: software
 title: "Storm Council: Multi-Agent Evidence Review and Decision Support"
+doi: "10.5281/zenodo.25146660"
 authors:
   - family-names: "Yıldız"
     given-names: "Hüseyin Uğur"
